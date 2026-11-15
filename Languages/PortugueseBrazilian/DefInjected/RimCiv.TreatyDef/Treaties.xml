@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RimCiv_NonAggression.label>pacto de não agressão</RimCiv_NonAggression.label>
+  <RimCiv_NonAggression.description>Encerra as hostilidades entre vocês. Nenhum lado ataca o outro enquanto o pacto valer.</RimCiv_NonAggression.description>
+  <RimCiv_BorderRecognition.label>reconhecimento de fronteiras</RimCiv_BorderRecognition.label>
+  <RimCiv_BorderRecognition.description>Cada lado aceita as bases do outro. Fundar perto deles deixa de custar boa vontade.</RimCiv_BorderRecognition.description>
+  <RimCiv_TradeAgreement.label>acordo comercial</RimCiv_TradeAgreement.label>
+  <RimCiv_TradeAgreement.description>Permite contratos de entrega: escolha um bem, a quantidade e o intervalo, e eles enviam do estoque real. Os dois lados também enviam comida às comunidades um do outro que estiverem passando fome.</RimCiv_TradeAgreement.description>
+  <RimCiv_MigrationAccord.label>acordo de migração</RimCiv_MigrationAccord.label>
+  <RimCiv_MigrationAccord.description>Permite pedir imigrantes. São pessoas reais que deixam uma base da facção e caminham até você.</RimCiv_MigrationAccord.description>
+  <RimCiv_DefensiveAlliance.label>aliança defensiva</RimCiv_DefensiveAlliance.label>
+  <RimCiv_DefensiveAlliance.description>Quando um bando de guerra parte contra você, o aliado envia parte dos combatentes da base mais próxima. Eles precisam caminhar até aqui, então a distância importa.</RimCiv_DefensiveAlliance.description>
+</LanguageData>

@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <WorldObjectDef>
+    <defName>RimCiv_Band</defName>
+    <label>band</label>
+    <description>A group of people travelling across the world.</description>
+    <worldObjectClass>RimCiv.Band</worldObjectClass>
+    <texture>World/WorldObjects/Caravan</texture>
+    <useDynamicDrawer>true</useDynamicDrawer>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconTexture>World/WorldObjects/Expanding/Caravan</expandingIconTexture>
+    <expandingIconPriority>90</expandingIconPriority>
+    <expandMore>true</expandMore>
+    <inspectorTabs>
+      <li>RimCiv.WITab_Residents</li>
+    </inspectorTabs>
+  </WorldObjectDef>
+
+  <WorldObjectDef ParentName="StaticWorldObjectBase">
+    <defName>RimCiv_Hamlet</defName>
+    <label>hamlet</label>
+    <description>A small community of your people that runs itself. It feeds its own residents first and sends what little is left over home with a convoy.</description>
+    <worldObjectClass>RimCiv.Hamlet</worldObjectClass>
+    <texture>World/WorldObjects/TribalSettlement</texture>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconTexture>World/WorldObjects/Expanding/Caravan</expandingIconTexture>
+    <expandingIconPriority>9</expandingIconPriority>
+    <canHaveMap>false</canHaveMap>
+    <comps>
+      <li Class="RimCiv.CompProperties_Community" />
+    </comps>
+  </WorldObjectDef>
+
+  <HistoryEventDef>
+    <defName>RimCiv_TreatySigned</defName>
+    <label>signed a treaty</label>
+  </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>RimCiv_TreatyBroken</defName>
+    <label>broke a treaty</label>
+  </HistoryEventDef>
+
+  <RimCiv.TreatyDef>
+    <defName>RimCiv_NonAggression</defName>
+    <label>non-aggression pact</label>
+    <description>Ends hostilities between you. Neither side raids the other while the pact holds.</description>
+    <minGoodwill>-80</minGoodwill>
+    <durationDays>60</durationDays>
+    <baseCost>1500</baseCost>
+    <breakPenalty>40</breakPenalty>
+    <ceasefire>true</ceasefire>
+    <preventsWar>true</preventsWar>
+    <aiSignChance>1</aiSignChance>
+  </RimCiv.TreatyDef>
+
+  <RimCiv.TreatyDef>
+    <defName>RimCiv_BorderRecognition</defName>
+    <label>border recognition</label>
+    <description>Each side accepts the other's settlements. Settling near them no longer costs goodwill.</description>
+    <minGoodwill>0</minGoodwill>
+    <baseCost>800</baseCost>
+    <breakPenalty>25</breakPenalty>
+    <allowsBorders>true</allowsBorders>
+    <aiSignChance>1</aiSignChance>
+  </RimCiv.TreatyDef>
+
+  <RimCiv.TreatyDef>
+    <defName>RimCiv_TradeAgreement</defName>
+    <label>trade agreement</label>
+    <description>Allows delivery contracts: choose a good, an amount and an interval, and they send it from their real stores. The two sides also send food to each other's starving communities.</description>
+    <minGoodwill>10</minGoodwill>
+    <durationDays>120</durationDays>
+    <baseCost>600</baseCost>
+    <goodwillOnSign>5</goodwillOnSign>
+    <breakPenalty>15</breakPenalty>
+    <tradeRoute>true</tradeRoute>
+    <aiSignChance>1</aiSignChance>
+  </RimCiv.TreatyDef>
+
+  <RimCiv.TreatyDef>
+    <defName>RimCiv_MigrationAccord</defName>
+    <label>migration accord</label>
+    <description>Lets you ask for immigrants. They are real people who leave one of the faction's settlements and walk to you.</description>
+    <minGoodwill>20</minGoodwill>
+    <durationDays>120</durationDays>
+    <baseCost>800</baseCost>
+    <breakPenalty>15</breakPenalty>
+    <migration>true</migration>
+    <aiSignChance>0</aiSignChance>
+  </RimCiv.TreatyDef>
+
+  <RimCiv.TreatyDef>
+    <defName>RimCiv_DefensiveAlliance</defName>
+    <label>defensive alliance</label>
+    <description>When a warband sets out for you, the ally sends part of its fighters from the nearest settlement. They have to walk there, so distance matters.</description>
+    <minGoodwill>60</minGoodwill>
+    <baseCost>2500</baseCost>
+    <goodwillOnSign>10</goodwillOnSign>
+    <breakPenalty>50</breakPenalty>
+    <preventsWar>true</preventsWar>
+    <defensive>true</defensive>
+    <aiSignChance>0.4</aiSignChance>
+  </RimCiv.TreatyDef>
+
+  <LetterDef>
+    <defName>RimCiv_PactOffer</defName>
+    <letterClass>RimCiv.ChoiceLetter_PactOffer</letterClass>
+    <color>(106, 179, 231)</color>
+    <flashColor>(106, 179, 231)</flashColor>
+    <flashInterval>2.5</flashInterval>
+    <arriveSound>LetterArrive_Good</arriveSound>
+  </LetterDef>
+
+  <JobDef>
+    <defName>RimCiv_TalkToVisitor</defName>
+    <driverClass>RimCiv.JobDriver_TalkToVisitor</driverClass>
+    <reportString>going to talk to TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <MainButtonDef>
+    <defName>RimCiv_Census</defName>
+    <label>census</label>
+    <description>World population, treaties, and the chronicle of what the factions have been doing.</description>
+    <tabWindowClass>RimCiv.MainTabWindow_Civ</tabWindowClass>
+    <order>95</order>
+    <validWithoutMap>true</validWithoutMap>
+    <minimized>True</minimized>
+    <iconPath>UI/RimCiv/Census</iconPath>
+  </MainButtonDef>
+
+  <MainButtonDef>
+    <defName>RimCiv_Army</defName>
+    <label>army</label>
+    <description>Your hamlets and caravans: how many can fight, days of food and medicine, and who is marching on you.</description>
+    <tabWindowClass>RimCiv.MainTabWindow_Army</tabWindowClass>
+    <order>96</order>
+    <validWithoutMap>true</validWithoutMap>
+    <minimized>True</minimized>
+    <iconPath>UI/RimCiv/Army</iconPath>
+  </MainButtonDef>
+
+</Defs>

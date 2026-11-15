@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RimCiv.Settings.Capacity>Capacidade da terra: {0}</RimCiv.Settings.Capacity>
+  <RimCiv.Settings.BirthRate>Taxa de natalidade: {0}</RimCiv.Settings.BirthRate>
+  <RimCiv.Settings.Expansion>Ritmo de expansão da IA: {0}</RimCiv.Settings.Expansion>
+  <RimCiv.Settings.War>Frequência de guerras da IA: {0}</RimCiv.Settings.War>
+  <RimCiv.Settings.PopCap>Limite de população mundial: {0} por assentamento</RimCiv.Settings.PopCap>
+  <RimCiv.Settings.PopCapTip>Os nascimentos param quando o mundo chega a este número vezes o número de assentamentos, então mundos maiores têm mais espaço. A terra continua limitando cada assentamento. Cada pessoa adiciona cerca de 21 KB ao save.</RimCiv.Settings.PopCapTip>
+  <RimCiv.Settings.WorldStart>Começo de um mundo novo</RimCiv.Settings.WorldStart>
+  <RimCiv.Settings.WorldStartTip>Só vale para mundos criados depois da escolha. Um mundo já em andamento mantém sua gente; depois do começo, todos nascem ou se mudam.</RimCiv.Settings.WorldStartTip>
+  <RimCiv.Settings.WorldStart.Sparse>Escasso: vilas pequenas, espaço para crescer</RimCiv.Settings.WorldStart.Sparse>
+  <RimCiv.Settings.WorldStart.SparseTip>As vilas começam com até 60% do limite por assentamento e as capitais com o dobro de uma vila. O crescimento é lento no início.</RimCiv.Settings.WorldStart.SparseTip>
+  <RimCiv.Settings.WorldStart.Settled>Povoado: facções estabelecidas</RimCiv.Settings.WorldStart.Settled>
+  <RimCiv.Settings.WorldStart.SettledTip>As vilas começam com até 70% do limite e mais perto do que a terra alimenta. As capitais começam com 2,5 vezes a gente de uma vila, no nível 3 ou mais.</RimCiv.Settings.WorldStart.SettledTip>
+  <RimCiv.Settings.WorldStart.Crowded>Cheio: vilas grandes, capitais perto do auge</RimCiv.Settings.WorldStart.Crowded>
+  <RimCiv.Settings.WorldStart.CrowdedTip>As vilas começam com até 80% do limite e com tudo o que a terra alimenta. As capitais começam com 3 vezes a gente de uma vila, no nível 5 de 6. Deixa menos espaço para nascimentos e saves maiores.</RimCiv.Settings.WorldStart.CrowdedTip>
+  <RimCiv.Settings.Homelands>Facções se agrupam em territórios (mundos novos)</RimCiv.Settings.Homelands>
+  <RimCiv.Settings.HomelandsTip>Ao criar o mundo, a maioria das bases de uma facção nasce a 10 a 24 tiles das que ela já tem, então as facções ocupam regiões com fronteiras entre si. Cerca de uma em quatro ainda nasce em qualquer lugar: um posto distante. Mundos já em andamento não mudam.</RimCiv.Settings.HomelandsTip>
+  <RimCiv.Settings.SpacerForAll>Todas as facções podem chegar à era espacial</RimCiv.Settings.SpacerForAll>
+  <RimCiv.Settings.SpacerForAllTip>Desligado: o aprendizado para na era industrial, e só as facções que já nascem acima, como o Império, têm tecnologia espacial. Ligado: qualquer facção, até uma tribo, continua aprendendo como você e pode chegar à era espacial, fabricando na capital armas de carga, armaduras motorizadas e equipamento imperial, com plastaço e componentes avançados.</RimCiv.Settings.SpacerForAllTip>
+  <RimCiv.Settings.ResearchSpeed>Velocidade de pesquisa da IA: {0}</RimCiv.Settings.ResearchSpeed>
+  <RimCiv.Settings.ResearchSpeedTip>As facções pesquisam a mesma árvore que você, nas capitais, no ritmo de um colono: a era seguinte custa o que custam seus projetos de pesquisa, inclusive os de mods. A pesquisa industrial exige capital de nível 3, e a espacial, nível 5. Isto ajusta a velocidade dos pesquisadores delas.</RimCiv.Settings.ResearchSpeedTip>
+  <RimCiv.Tab.EraProgress>{0} ({1} para a próxima era)</RimCiv.Tab.EraProgress>
+  <RimCiv.Settings.Roads>Facções constroem estradas</RimCiv.Settings.Roads>
+  <RimCiv.Settings.RoadsTip>As vilas mandam pequenas turmas de gente real para construir estradas nas rotas mais usadas, um trecho por vez, depois de cuidar de comida, defesa e fundação de bases. Primeiro trilhas, depois estradas de terra, e de pedra onde o movimento é grande. Usam as estradas do próprio jogo, então mods de estrada as enxergam.</RimCiv.Settings.RoadsTip>
+  <RimCiv.Settings.RecordStats>Gravar estatísticas do mundo (para equilíbrio)</RimCiv.Settings.RecordStats>
+  <RimCiv.Settings.RecordStatsTip>Uma vez por dia, grava uma linha por facção em RimCiv\stats-[semente do mundo].csv, ao lado da pasta Saves: população, nascimentos e mortes, comida, coleta, produção das oficinas, comércio, guerras, estradas, rebanhos, capital e pesquisa. Desligado por padrão.</RimCiv.Settings.RecordStatsTip>
+  <RimCiv.Mission.RoadWork>construindo estrada</RimCiv.Mission.RoadWork>
+  <RimCiv.Tab.TemperamentSuffix>, {0}</RimCiv.Tab.TemperamentSuffix>
+  <RimCiv.Temperament.Raider>saqueadores</RimCiv.Temperament.Raider>
+  <RimCiv.Temperament.Imperial>imperial</RimCiv.Temperament.Imperial>
+  <RimCiv.Temperament.Tribal>tribal</RimCiv.Temperament.Tribal>
+  <RimCiv.Temperament.Feudal>feudal</RimCiv.Temperament.Feudal>
+  <RimCiv.Temperament.Civil>civil</RimCiv.Temperament.Civil>
+  <RimCiv.Hamlet.Road>Construir estrada</RimCiv.Hamlet.Road>
+  <RimCiv.Hamlet.RoadDesc>Manda turmas de dois moradores construir uma estrada até uma colônia sua, outra aldeia ou uma base amiga. Elas continuam até terminar. Cada trecho leva dias de trabalho, mais em terreno difícil; a estrada de pedra também gasta 25 blocos de pedra por trecho do estoque da aldeia.</RimCiv.Hamlet.RoadDesc>
+  <RimCiv.Hamlet.RoadCancel>Parar estrada até {0}</RimCiv.Hamlet.RoadCancel>
+  <RimCiv.Hamlet.RoadCancelDesc>Nenhuma turma nova sai. Uma turma já na estrada volta depois da viagem atual.</RimCiv.Hamlet.RoadCancelDesc>
+  <RimCiv.Hamlet.RoadNowhere>Nenhuma colônia, aldeia ou base amiga a até 40 tiles</RimCiv.Hamlet.RoadNowhere>
+  <RimCiv.Hamlet.RoadTo>{0} ({1} tiles)</RimCiv.Hamlet.RoadTo>
+  <RimCiv.Hamlet.RoadNoRoute>Sem caminho por terra</RimCiv.Hamlet.RoadNoRoute>
+  <RimCiv.Hamlet.RoadBuilt>{0}: já construída</RimCiv.Hamlet.RoadBuilt>
+  <RimCiv.Hamlet.RoadKind>{0}: {1} trechos a construir, cerca de {2} dias</RimCiv.Hamlet.RoadKind>
+  <RimCiv.Hamlet.RoadStone>(precisa de {0} blocos de pedra)</RimCiv.Hamlet.RoadStone>
+  <RimCiv.Road.Done>A {0} de {1} até {2} está pronta.</RimCiv.Road.Done>
+  <RimCiv.Road.NoStone>{0} ficou sem blocos de pedra para a estrada. A obra volta quando houver 25.</RimCiv.Road.NoStone>
+  <RimCiv.Inspect.RoadOrder>Construindo {0} até {1}.</RimCiv.Inspect.RoadOrder>
+  <RimCiv.Role.Granary>celeiro</RimCiv.Role.Granary>
+  <RimCiv.Role.Pasture>pasto</RimCiv.Role.Pasture>
+  <RimCiv.Role.Mine>mina</RimCiv.Role.Mine>
+  <RimCiv.Role.Lumber>madeireira</RimCiv.Role.Lumber>
+  <RimCiv.Inspect.Role>Função: {0}.</RimCiv.Inspect.Role>
+  <RimCiv.Inspect.SupplyRoute>Manda a comida que sobra para {0}.</RimCiv.Inspect.SupplyRoute>
+  <RimCiv.Inspect.Regional>Cidade regional de {0}.</RimCiv.Inspect.Regional>
+  <RimCiv.Tab.RegionalSuffix>, {0} cidades regionais</RimCiv.Tab.RegionalSuffix>
+  <RimCiv.Chronicle.NewRegional>{0} virou cidade regional de {1}.</RimCiv.Chronicle.NewRegional>
+  <RimCiv.Chronicle.RegionalLost>{0} deixou de ser cidade regional de {1}: restou pouca gente.</RimCiv.Chronicle.RegionalLost>
+  <RimCiv.Inspect.PlannedSeat>Fundada para virar cidade regional de {0}: recebe o tributo e a gente da região enquanto cresce.</RimCiv.Inspect.PlannedSeat>
+  <RimCiv.Chronicle.SeatSettlers>{0}: {2} colonos saíram de {1} para fundar uma sede para vilas longe de qualquer cidade.</RimCiv.Chronicle.SeatSettlers>
+  <RimCiv.Dialog.AlreadyAtPeace>Vocês não estão em guerra: este pacto só encerra hostilidades, e seria desfeito de qualquer forma se eles ficassem hostis.</RimCiv.Dialog.AlreadyAtPeace>
+  <RimCiv.Hamlet.SupplyRoute>Rota de abastecimento</RimCiv.Hamlet.SupplyRoute>
+  <RimCiv.Hamlet.SupplyRouteDesc>A cada 10 dias, dois carregadores levam a comida que sobra nesta aldeia (acima da reserva, incluindo a de inverno) para uma colônia sua ou outra aldeia. Serve para uma aldeia de lavoura sustentar uma de mineração ou de madeira.</RimCiv.Hamlet.SupplyRouteDesc>
+  <RimCiv.Hamlet.SupplyRouteStop>Parar abastecimento de {0}</RimCiv.Hamlet.SupplyRouteStop>
+  <RimCiv.Hamlet.SupplyRouteStopDesc>Nenhum carregador novo sai. Os que já estão na estrada entregam e voltam.</RimCiv.Hamlet.SupplyRouteStopDesc>
+  <RimCiv.Hamlet.SupplyRouteNowhere>Nenhuma colônia ou outra aldeia sua a até 40 tiles</RimCiv.Hamlet.SupplyRouteNowhere>
+  <RimCiv.Settings.RealDefenders>Os defensores de uma base são as pessoas que moram nela</RimCiv.Settings.RealDefenders>
+  <RimCiv.Settings.RealRaids>Raids de facções humanas são bandos reais que caminham até você</RimCiv.Settings.RealRaids>
+
+  <RimCiv.Inspect.Unseeded>Fazendo o censo...</RimCiv.Inspect.Unseeded>
+  <RimCiv.Inspect.Population>População: {0} ({1} adultos), a terra sustenta {2}</RimCiv.Inspect.Population>
+  <RimCiv.Inspect.Stores>Estoque: comida para {0} dias, {1} de prata em bens</RimCiv.Inspect.Stores>
+  <RimCiv.Inspect.Output>Comida por dia: {0} produzida, {1} consumida</RimCiv.Inspect.Output>
+  <RimCiv.Inspect.Hungry>Passando fome há {0} dias</RimCiv.Inspect.Hungry>
+
+  <RimCiv.ResidentDied>{0} morreu em {1}.</RimCiv.ResidentDied>
+  <RimCiv.ResidentBorn>{0} nasceu em {1}.</RimCiv.ResidentBorn>
+  <RimCiv.ConvoyArrived>Um comboio de {0} entregou {1} de nutrição e: {2}.</RimCiv.ConvoyArrived>
+  <RimCiv.AidDeparted>{0} está enviando {1} combatentes para ajudar você.</RimCiv.AidDeparted>
+  <RimCiv.TreatyExpired>O tratado "{0}" com {1} terminou.</RimCiv.TreatyExpired>
+
+  <RimCiv.Mission.Migrate>migrando</RimCiv.Mission.Migrate>
+  <RimCiv.Mission.Supply>levando suprimentos</RimCiv.Mission.Supply>
+  <RimCiv.Mission.Settle>colonos</RimCiv.Mission.Settle>
+  <RimCiv.Mission.War>bando de guerra</RimCiv.Mission.War>
+  <RimCiv.Mission.Raid>saqueadores</RimCiv.Mission.Raid>
+  <RimCiv.Mission.Aid>combatentes aliados</RimCiv.Mission.Aid>
+  <RimCiv.Mission.Convoy>comboio</RimCiv.Mission.Convoy>
+  <RimCiv.Mission.Immigrate>imigrantes</RimCiv.Mission.Immigrate>
+  <RimCiv.Mission.Return>voltando para casa</RimCiv.Mission.Return>
+
+  <RimCiv.Band.Label>{0} pessoas ({1})</RimCiv.Band.Label>
+  <RimCiv.Band.NewSite>um novo local</RimCiv.Band.NewSite>
+  <RimCiv.Band.Heading>{0}, a caminho de {1}</RimCiv.Band.Heading>
+  <RimCiv.Band.Distance>Faltam {0} tiles</RimCiv.Band.Distance>
+  <RimCiv.Band.Carrying>Carregando {0} de nutrição e {1} de prata em bens</RimCiv.Band.Carrying>
+
+  <RimCiv.Hamlet.Found>Fundar aldeia</RimCiv.Hamlet.Found>
+  <RimCiv.Hamlet.FoundDesc>Deixe parte desta caravana aqui para tocar uma pequena aldeia por conta própria. Eles levam comida da caravana e começam do zero: é preciso limpar os campos e esperar as plantas crescerem.
+
+{0}</RimCiv.Hamlet.FoundDesc>
+  <RimCiv.Hamlet.NeedTwo>Precisa de pelo menos 2 colonos.</RimCiv.Hamlet.NeedTwo>
+  <RimCiv.Hamlet.Withdraw>Retirar moradores</RimCiv.Hamlet.Withdraw>
+  <RimCiv.Hamlet.WithdrawDesc>Escolha moradores para formar uma caravana. Uma aldeia sem ninguém é abandonada.</RimCiv.Hamlet.WithdrawDesc>
+
+  <RimCiv.Letter.RaidDeparted>Bando de guerra em marcha</RimCiv.Letter.RaidDeparted>
+  <RimCiv.Letter.RaidDepartedDesc>{0} enviou {1} combatentes de {2} em direção a {3}, a {4} tiles daqui. Você pode acompanhá-los no mapa-múndi.</RimCiv.Letter.RaidDepartedDesc>
+  <RimCiv.Letter.RaidArrived>Raid</RimCiv.Letter.RaidArrived>
+  <RimCiv.Letter.RaidArrivedDesc>O bando de guerra de {0} chegou: {1} combatentes.</RimCiv.Letter.RaidArrivedDesc>
+  <RimCiv.Letter.AidArrived>Aliados chegaram</RimCiv.Letter.AidArrived>
+  <RimCiv.Letter.AidArrivedDesc>{1} combatentes de {0} vieram ajudar você.</RimCiv.Letter.AidArrivedDesc>
+  <RimCiv.Letter.ImmigrantsArrived>Imigrantes chegaram</RimCiv.Letter.ImmigrantsArrived>
+  <RimCiv.Letter.ImmigrantsArrivedDesc>{0} imigrantes chegaram e se juntaram à sua colônia.</RimCiv.Letter.ImmigrantsArrivedDesc>
+
+  <RimCiv.Dialog.Open>Diplomacia</RimCiv.Dialog.Open>
+  <RimCiv.Dialog.Intro>{0}\nBoa vontade: {1}\nPessoas vivendo nas bases deles: {2}</RimCiv.Dialog.Intro>
+  <RimCiv.Dialog.Propose>Propor {0} ({1} de prata em bens)</RimCiv.Dialog.Propose>
+  <RimCiv.Dialog.NeedGoodwill>Precisa de boa vontade {0}</RimCiv.Dialog.NeedGoodwill>
+  <RimCiv.Dialog.Signed>{0}: assinado.\n\n{1}</RimCiv.Dialog.Signed>
+  <RimCiv.Dialog.Break>Romper {0} ({1}, custa {2} de boa vontade)</RimCiv.Dialog.Break>
+  <RimCiv.Dialog.Permanent>permanente</RimCiv.Dialog.Permanent>
+  <RimCiv.Dialog.DaysLeft>faltam {0} dias</RimCiv.Dialog.DaysLeft>
+  <RimCiv.Dialog.Immigrants>Pedir imigrantes ({0} de prata em bens)</RimCiv.Dialog.Immigrants>
+  <RimCiv.Dialog.NoSpareSettlers>Nenhuma base deles pode ceder gente</RimCiv.Dialog.NoSpareSettlers>
+  <RimCiv.Dialog.ImmigrantsSent>Os imigrantes saíram de {0}. Eles virão a pé.</RimCiv.Dialog.ImmigrantsSent>
+
+  <RimCiv.Tab.Residents>Pessoas</RimCiv.Tab.Residents>
+  <RimCiv.Tab.Child>criança</RimCiv.Tab.Child>
+  <RimCiv.Tab.Census>População mundial: {0} / {1}</RimCiv.Tab.Census>
+  <RimCiv.Tab.FactionLine>{0} ({5}): {1} pessoas em {2} lugares, {3} dias de comida, {4} de prata</RimCiv.Tab.FactionLine>
+  <RimCiv.Tab.Treaties>Tratados em vigor</RimCiv.Tab.Treaties>
+  <RimCiv.Tab.Chronicle>Crônica</RimCiv.Tab.Chronicle>
+
+  <RimCiv.Chronicle.Settlers>{0}: {2} colonos saíram de {1} em busca de {3}.</RimCiv.Chronicle.Settlers>
+  <RimCiv.Chronicle.Founded>{0} fundou {1} com {2} pessoas.</RimCiv.Chronicle.Founded>
+  <RimCiv.Chronicle.War>{0} enviou {3} combatentes contra {2} ({1}).</RimCiv.Chronicle.War>
+  <RimCiv.Chronicle.WarWon>{0} saqueou {1}; restam {2} pessoas ali.</RimCiv.Chronicle.WarWon>
+  <RimCiv.Chronicle.WarLost>{1} repeliu o bando de {0}; restam {2} pessoas ali.</RimCiv.Chronicle.WarLost>
+  <RimCiv.Chronicle.Collapsed>{0} ({1}) foi abandonada.</RimCiv.Chronicle.Collapsed>
+  <RimCiv.Chronicle.Signed>{0} e {1} assinaram: {2}.</RimCiv.Chronicle.Signed>
+  <RimCiv.Chronicle.Broken>{0} rompeu o tratado "{2}" com {1}.</RimCiv.Chronicle.Broken>
+  <RimCiv.Chronicle.Expired>O tratado "{2}" entre {0} e {1} terminou.</RimCiv.Chronicle.Expired>
+  <RimCiv.Settings.WorkEfficiency>Trabalho feito por pessoa: {0}</RimCiv.Settings.WorkEfficiency>
+  <RimCiv.Inspect.Level>Nível de desenvolvimento {0}, bem-estar {1}</RimCiv.Inspect.Level>
+  <RimCiv.Inspect.Breakdown>Lavoura {0}, caça {1}, coleta {2}, pesca {3}</RimCiv.Inspect.Breakdown>
+  <RimCiv.Mission.Expedition>expedição de mineração</RimCiv.Mission.Expedition>
+  <RimCiv.CropsFrozen>A geada matou as plantações de {0}.</RimCiv.CropsFrozen>
+  <RimCiv.LevelUp>{0} cresceu para o nível de desenvolvimento {1} e agora abriga {2} pessoas.</RimCiv.LevelUp>
+  <RimCiv.Hamlet.Manage>Gerenciar aldeia</RimCiv.Hamlet.Manage>
+  <RimCiv.Hamlet.ManageDesc>Veja o que esta aldeia produz e defina o foco e os envios.</RimCiv.Hamlet.ManageDesc>
+  <RimCiv.Hamlet.Supply>Entregar suprimentos</RimCiv.Hamlet.Supply>
+  <RimCiv.Hamlet.SupplyDesc>Entrega à aldeia o que esta caravana carrega.</RimCiv.Hamlet.SupplyDesc>
+  <RimCiv.Hamlet.SupplyFood>Só comida</RimCiv.Hamlet.SupplyFood>
+  <RimCiv.Hamlet.SupplyAll>Comida e materiais</RimCiv.Hamlet.SupplyAll>
+  <RimCiv.Hamlet.SupplyPods>Enviar suprimentos para {0}</RimCiv.Hamlet.SupplyPods>
+  <RimCiv.Hamlet.Supplied>{0} recebeu os suprimentos e agora tem comida para {1} dias.</RimCiv.Hamlet.Supplied>
+  <RimCiv.Letter.Hunger>Fome em {0}</RimCiv.Letter.Hunger>
+  <RimCiv.Letter.HungerDesc>{0} tem comida para {1} dias. Produz {2} de nutrição por dia e consome {3}.
+
+Envie uma caravana ou cápsulas com comida, ou traga as pessoas de volta.
+
+{4}</RimCiv.Letter.HungerDesc>
+  <RimCiv.Land.Soil>Solo: fertilidade {0} em {1} da terra, chuva {2}</RimCiv.Land.Soil>
+  <RimCiv.Land.Crop>Melhor cultivo: {0}, amadurece em {1} dias, pode ser plantado {2} dias por ano</RimCiv.Land.Crop>
+  <RimCiv.Land.NoCrop>Nenhuma planta comestível cresce aqui</RimCiv.Land.NoCrop>
+  <RimCiv.Land.Wild>Comida selvagem por dia: {0} de caça, até {1} de coleta, até {2} de pesca</RimCiv.Land.Wild>
+  <RimCiv.Land.Materials>Madeira {0}, pedra {1}, minérios: {2}</RimCiv.Land.Materials>
+  <RimCiv.Land.NoOre>nenhum</RimCiv.Land.NoOre>
+  <RimCiv.Land.Capacity>Esta terra alimenta cerca de {0} pessoas</RimCiv.Land.Capacity>
+  <RimCiv.Manage.NextHarvest>Próxima colheita em cerca de {0} dias</RimCiv.Manage.NextHarvest>
+  <RimCiv.Manage.NoCrop>Nenhuma plantação no solo</RimCiv.Manage.NoCrop>
+  <RimCiv.Manage.Stock>Em estoque:</RimCiv.Manage.Stock>
+  <RimCiv.Manage.Focus>Foco</RimCiv.Manage.Focus>
+  <RimCiv.Focus.Balanced>Equilibrado</RimCiv.Focus.Balanced>
+  <RimCiv.Focus.BalancedDesc>Alimentar todos e dividir o resto do trabalho entre construir e coletar.</RimCiv.Focus.BalancedDesc>
+  <RimCiv.Focus.Food>Comida</RimCiv.Focus.Food>
+  <RimCiv.Focus.FoodDesc>Plantar mais e caçar mais para formar grandes estoques de comida.</RimCiv.Focus.FoodDesc>
+  <RimCiv.Focus.Materials>Materiais</RimCiv.Focus.Materials>
+  <RimCiv.Focus.MaterialsDesc>Cortar madeira e minerar. Se não houver mais nada aqui, enviar expedições às colinas próximas.</RimCiv.Focus.MaterialsDesc>
+  <RimCiv.Focus.Development>Desenvolvimento</RimCiv.Focus.Development>
+  <RimCiv.Focus.DevelopmentDesc>Gastar os materiais guardados em moradias e oficinas: mais moradores e mais trabalho por pessoa.</RimCiv.Focus.DevelopmentDesc>
+  <RimCiv.Manage.Ship>Enviar remessas para casa</RimCiv.Manage.Ship>
+  <RimCiv.Manage.ShipDesc>Desligado: tudo fica aqui e vira bem-estar e desenvolvimento.</RimCiv.Manage.ShipDesc>
+  <RimCiv.Manage.Interval>A cada {0} dias</RimCiv.Manage.Interval>
+  <RimCiv.Manage.Reserve>Manter comida para {0} dias</RimCiv.Manage.Reserve>
+  <RimCiv.Manage.Porters>Carregadores: {0} (levam o que aguentam)</RimCiv.Manage.Porters>
+  <RimCiv.Manage.KeepHome>Pode enviar:</RimCiv.Manage.KeepHome>
+  <RimCiv.Inspect.Garrison>Guarnição: {0} soldados, remédios {1} ({2} dias)</RimCiv.Inspect.Garrison>
+  <RimCiv.Hamlet.SupplyMedicine>Comida e remédios</RimCiv.Hamlet.SupplyMedicine>
+  <RimCiv.Hamlet.Garrison>Definir guarnição</RimCiv.Hamlet.Garrison>
+  <RimCiv.Hamlet.GarrisonDesc>Escolha quais moradores são soldados. Soldados fazem guarda em vez de trabalhar e lutam melhor, mas comem como qualquer pessoa e gastam remédios. Nenhuma terra produz remédios: eles precisam ser enviados.</RimCiv.Hamlet.GarrisonDesc>
+  <RimCiv.Hamlet.Station>Estacionar aqui</RimCiv.Hamlet.Station>
+  <RimCiv.Hamlet.StationDesc>Deixe parte desta caravana aqui como soldados. Eles mantêm armas e armaduras.</RimCiv.Hamlet.StationDesc>
+  <RimCiv.Hamlet.Evacuate>Evacuar</RimCiv.Hamlet.Evacuate>
+  <RimCiv.Hamlet.EvacuateDesc>Todos saem em caravana com a comida e os remédios que conseguirem carregar. A aldeia é abandonada.</RimCiv.Hamlet.EvacuateDesc>
+  <RimCiv.Hamlet.EvacuateConfirm>Abandonar {0}? Lavouras, construções e tudo o que não puderem carregar serão perdidos.</RimCiv.Hamlet.EvacuateConfirm>
+  <RimCiv.Letter.HamletThreat>{0} ameaçada</RimCiv.Letter.HamletThreat>
+  <RimCiv.Letter.HamletThreatDesc>{0} está reunindo {1} combatentes em {2} para marchar contra {3}. Eles podem chegar em cerca de {4} dias.
+
+{3} tem {5} soldados e {6} pessoas capazes de lutar.
+
+Você pode ter uma caravana na aldeia quando eles chegarem, o que significa uma batalha real ao lado da guarnição. Também pode evacuar, fazer a paz ou confiar na guarnição. Aliados com aliança defensiva enviarão combatentes.</RimCiv.Letter.HamletThreatDesc>
+  <RimCiv.Letter.HamletBattle>Batalha em {0}</RimCiv.Letter.HamletBattle>
+  <RimCiv.Letter.HamletBattleDesc>{1} combatentes de {0} chegaram a {2} e encontraram sua caravana lá. {3} soldados se juntaram a ela e ficam na caravana até você estacioná-los de novo.</RimCiv.Letter.HamletBattleDesc>
+  <RimCiv.Letter.HamletHeld>{0} resistiu</RimCiv.Letter.HamletHeld>
+  <RimCiv.Letter.HamletHeldDesc>{1} expulsou {2} combatentes de {0}. Morreram {3} defensores e {4} atacantes.</RimCiv.Letter.HamletHeldDesc>
+  <RimCiv.Letter.HamletSacked>{0} saqueada</RimCiv.Letter.HamletSacked>
+  <RimCiv.Letter.HamletSackedDesc>{2} combatentes de {0} tomaram {1}. Morreram {3} defensores e {4} atacantes. Levaram {5} de nutrição e {6} de prata em bens.</RimCiv.Letter.HamletSackedDesc>
+  <RimCiv.Army.Threats>Marchando contra suas aldeias</RimCiv.Army.Threats>
+  <RimCiv.Army.NoThreats>Ninguém, até onde sua gente sabe.</RimCiv.Army.NoThreats>
+  <RimCiv.Army.ThreatLine>{0}: {1} combatentes rumo a {2}, a cerca de {3} dias</RimCiv.Army.ThreatLine>
+  <RimCiv.Army.Groups>Sua gente pelo mundo</RimCiv.Army.Groups>
+  <RimCiv.Army.People>Pessoas</RimCiv.Army.People>
+  <RimCiv.Army.Fighters>Soldados</RimCiv.Army.Fighters>
+  <RimCiv.Army.Food>Dias de comida</RimCiv.Army.Food>
+  <RimCiv.Army.Medicine>Remédios</RimCiv.Army.Medicine>
+  <RimCiv.Army.MedicineDays>{0} ({1} dias)</RimCiv.Army.MedicineDays>
+  <RimCiv.Mission.Merchant>comerciantes</RimCiv.Mission.Merchant>
+  <RimCiv.Mission.Freed>resgatados, voltando para casa</RimCiv.Mission.Freed>
+  <RimCiv.Mission.Tribute>levando tributo à capital</RimCiv.Mission.Tribute>
+  <RimCiv.Mission.Caravan>caravana da facção</RimCiv.Mission.Caravan>
+  <RimCiv.Inspect.Capital>Capital de {0}.</RimCiv.Inspect.Capital>
+  <RimCiv.Tab.CapitalSuffix>, capital {0} ({1})</RimCiv.Tab.CapitalSuffix>
+  <RimCiv.Chronicle.CapitalFell>{0}, capital de {1}, caiu.</RimCiv.Chronicle.CapitalFell>
+  <RimCiv.Chronicle.NewCapital>{1} mudou sua capital para {0}.</RimCiv.Chronicle.NewCapital>
+  <RimCiv.Siege.Wave>Mais {0} defensores saem de {1}. Ainda lá dentro: {2}.</RimCiv.Siege.Wave>
+  <RimCiv.Letter.BattleLost>Batalha perdida em {0}</RimCiv.Letter.BattleLost>
+  <RimCiv.Letter.BattleLostDesc>Ninguém da sua gente ficou de pé. {1} combatentes de {0} marcham contra {2} com {3} capturados e {4} animais.</RimCiv.Letter.BattleLostDesc>
+  <RimCiv.Letter.Captive>{0} capturado(a)</RimCiv.Letter.Captive>
+  <RimCiv.Letter.CaptiveDesc>{0} está preso(a) em {1} por {2}. Você pode ver onde na aba Exército, pagar {3} de prata pela diplomacia ou atacar {1} para libertar.</RimCiv.Letter.CaptiveDesc>
+  <RimCiv.Letter.CaptivesFound>Capturados encontrados</RimCiv.Letter.CaptivesFound>
+  <RimCiv.Letter.CaptivesFoundDesc>{1} pessoas da sua gente estavam presas em {0} e agora estão livres.</RimCiv.Letter.CaptivesFoundDesc>
+  <RimCiv.Letter.Ransomed>Resgate pago</RimCiv.Letter.Ransomed>
+  <RimCiv.Letter.RansomedDesc>{0} voltou para casa.</RimCiv.Letter.RansomedDesc>
+  <RimCiv.Dialog.Ransom>Resgatar {0}, preso(a) em {1} ({2} de prata)</RimCiv.Dialog.Ransom>
+  <RimCiv.Army.Captives>Sua gente em cativeiro</RimCiv.Army.Captives>
+  <RimCiv.Army.NoCaptives>Ninguém.</RimCiv.Army.NoCaptives>
+  <RimCiv.Army.CaptiveLine>{0}: preso(a) em {1} ({2}), resgate de {3} de prata</RimCiv.Army.CaptiveLine>
+  <RimCiv.Letter.Merchants>Comerciantes de {0}</RimCiv.Letter.Merchants>
+  <RimCiv.Letter.MerchantsDesc>{1} pessoas de {2} ({0}) vieram negociar. {3} vende o que o assentamento deles realmente produz, e o que ganharem volta com eles para casa.</RimCiv.Letter.MerchantsDesc>
+  <RimCiv.Chronicle.Era>{0} alcançou a era {1}.</RimCiv.Chronicle.Era>
+  <RimCiv.Chronicle.MerchantBack>O comerciante {0} voltou para {1} com os ganhos.</RimCiv.Chronicle.MerchantBack>
+  <RimCiv.Inspect.Walls>{0}: {1} construído</RimCiv.Inspect.Walls>
+  <RimCiv.Manage.Walls>Muralhas: {0} do plano construído, defesa {1}</RimCiv.Manage.Walls>
+  <RimCiv.Walls.None>Sem muralhas</RimCiv.Walls.None>
+  <RimCiv.Walls.NoneDesc>Ninguém gasta tempo ou materiais com muralhas. O que já existe continua de pé.</RimCiv.Walls.NoneDesc>
+  <RimCiv.Walls.Palisade>Paliçada de madeira</RimCiv.Walls.Palisade>
+  <RimCiv.Walls.PalisadeDesc>Rápida de erguer e usa madeira. Até +25% de defesa, e os atacantes acertam na mesma proporção a menos.</RimCiv.Walls.PalisadeDesc>
+  <RimCiv.Walls.Stone>Muralha de pedra</RimCiv.Walls.Stone>
+  <RimCiv.Walls.StoneDesc>Cinco vezes o trabalho de uma paliçada e usa pedra local. Até +60% de defesa, e os atacantes acertam na mesma proporção a menos.</RimCiv.Walls.StoneDesc>
+  <RimCiv.Mission.Rally>juntando-se ao exército</RimCiv.Mission.Rally>
+  <RimCiv.Mission.Trade>entrega de contrato</RimCiv.Mission.Trade>
+  <RimCiv.Goal.Land>terra boa</RimCiv.Goal.Land>
+  <RimCiv.Goal.Food>comida</RimCiv.Goal.Food>
+  <RimCiv.Goal.Ore>minério</RimCiv.Goal.Ore>
+  <RimCiv.Goal.Frontier>um posto de fronteira</RimCiv.Goal.Frontier>
+  <RimCiv.Dialog.Contracts>Contratos de entrega</RimCiv.Dialog.Contracts>
+  <RimCiv.Contract.Title>Contratos de entrega com {0}</RimCiv.Contract.Title>
+  <RimCiv.Contract.Line>{0} {1} a cada {2} dias por {3} {4}, para {5}</RimCiv.Contract.Line>
+  <RimCiv.Contract.Cancel>Cancelar</RimCiv.Contract.Cancel>
+  <RimCiv.Contract.NothingOffered>Eles não têm nada a oferecer agora, ou você não tem onde receber.</RimCiv.Contract.NothingOffered>
+  <RimCiv.Contract.Good>Bem (disponível no estoque deles)</RimCiv.Contract.Good>
+  <RimCiv.Contract.Count>Cada entrega: {0}</RimCiv.Contract.Count>
+  <RimCiv.Contract.Interval>A cada {0} dias</RimCiv.Contract.Interval>
+  <RimCiv.Contract.Payment>Pago em</RimCiv.Contract.Payment>
+  <RimCiv.Contract.Destination>Entregar em</RimCiv.Contract.Destination>
+  <RimCiv.Contract.Price>Preço por entrega: {0} {1}</RimCiv.Contract.Price>
+  <RimCiv.Contract.Terms>Só vem o que eles realmente têm e seus carregadores aguentam. Você paga na chegada, pelo que puder pagar. O contrato acaba junto com o acordo comercial ou se vocês virarem inimigos.</RimCiv.Contract.Terms>
+  <RimCiv.Contract.Sign>Assinar contrato</RimCiv.Contract.Sign>
+  <RimCiv.Contract.Departed>{0} enviou {1} {2} de {3} para {4}.</RimCiv.Contract.Departed>
+  <RimCiv.Contract.Delivered>{0} entregou {1} {2} em {4}.</RimCiv.Contract.Delivered>
+  <RimCiv.Contract.ShortPaid>{0} entregou só {1} de {3} {2} em {4}: faltou pagamento, e o resto voltou.</RimCiv.Contract.ShortPaid>
+  <RimCiv.Contract.NoStock>{0} não tem {1} para enviar desta vez.</RimCiv.Contract.NoStock>
+  <RimCiv.Contract.Ended>O contrato com {0} para {1} terminou.</RimCiv.Contract.Ended>
+
+  <RimCiv.Pay.Offered>Oferecido: {0} de {1} em valor de prata</RimCiv.Pay.Offered>
+  <RimCiv.Pay.Confirm>Pagar</RimCiv.Pay.Confirm>
+  <RimCiv.Pay.Row>{0} (tem {1}, vale {2} cada)</RimCiv.Pay.Row>
+  <RimCiv.Pay.CantAfford>Você não tem nada que valha {0} de prata aqui</RimCiv.Pay.CantAfford>
+  <RimCiv.Dialog.NoHome>Você não tem uma colônia para onde trazer alguém</RimCiv.Dialog.NoHome>
+  <RimCiv.Envoy.Talk>Negociar em {0}</RimCiv.Envoy.Talk>
+  <RimCiv.Envoy.Send>Enviar emissário a {0}</RimCiv.Envoy.Send>
+  <RimCiv.Envoy.Report>Indo negociar em {0}.</RimCiv.Envoy.Report>
+  <RimCiv.Envoy.TalkDesc>Conversar com o povo de {0} sobre tratados, resgates e imigrantes. O pagamento sai do que esta caravana carrega.</RimCiv.Envoy.TalkDesc>
+  <RimCiv.Envoy.NoNegotiator>ninguém aqui consegue negociar</RimCiv.Envoy.NoNegotiator>
+  <RimCiv.Envoy.Confirm>{0} é hostil. Podem ouvir o emissário, ou podem prender a caravana inteira: pessoas, animais e bens.\n\nChance de ser presa: {1}.\n\nEnviar a caravana?</RimCiv.Envoy.Confirm>
+  <RimCiv.Envoy.Visitor>Falar de diplomacia com {0} ({1})</RimCiv.Envoy.Visitor>
+  <RimCiv.Letter.EnvoySeized>Emissário preso em {0}</RimCiv.Letter.EnvoySeized>
+  <RimCiv.Letter.EnvoySeizedDesc>{1} ignorou a bandeira de trégua em {0}. {2} pessoas e {3} animais estão presos lá, e os bens da caravana foram para o estoque deles.\n\nA aba Exército mostra quem está preso. Eles podem ser resgatados, ou libertados atacando o assentamento.</RimCiv.Letter.EnvoySeizedDesc>
+
+  <RimCiv.Dialog.ProposeFree>Propor {0} (de graça: eles precisam)</RimCiv.Dialog.ProposeFree>
+  <RimCiv.Dialog.ProposePaid>Propor {0} (eles pagam {1} de prata)</RimCiv.Dialog.ProposePaid>
+  <RimCiv.Dialog.Situation>Situação: {0}. Em guerra com {1}.</RimCiv.Dialog.Situation>
+  <RimCiv.Dialog.Worried>preocupados</RimCiv.Dialog.Worried>
+  <RimCiv.Dialog.Urgent>com urgência de paz</RimCiv.Dialog.Urgent>
+  <RimCiv.Dialog.Desperate>desesperados</RimCiv.Dialog.Desperate>
+  <RimCiv.Offer.Label>Oferta de {0}</RimCiv.Offer.Label>
+  <RimCiv.Offer.Text>{0} mandou um recado. Estão lutando contra {1} e precisam de ajuda.\n\nPropõem: {2}. {3}\n\n{4}\n\nA oferta vale por 5 dias.</RimCiv.Offer.Text>
+  <RimCiv.Offer.Free>Não pedem nada em troca.</RimCiv.Offer.Free>
+  <RimCiv.Offer.TheyPay>Pagarão {0} de prata, trazidos até aqui por alguém deles.</RimCiv.Offer.TheyPay>
+  <RimCiv.Offer.Accept>Aceitar</RimCiv.Offer.Accept>
+  <RimCiv.Offer.AlreadySigned>Já assinado</RimCiv.Offer.AlreadySigned>
+  <RimCiv.Offer.NoPayment>{0} não tem quem traga o pagamento.</RimCiv.Offer.NoPayment>
+  <RimCiv.Offer.PaymentSent>{0} enviou {1} de prata para {2}.</RimCiv.Offer.PaymentSent>
+  <RimCiv.Chronicle.Offer>{0}, sob pressão, propôs a você: {1}.</RimCiv.Chronicle.Offer>
+
+  <RimCiv.Settings.WorldRaidsOnly>Raids humanas vêm só do mundo simulado</RimCiv.Settings.WorldRaidsOnly>
+  <RimCiv.Settings.WorldRaidsOnlyTip>O storyteller deixa de enviar raids humanas. As facções inimigas decidem sozinhas quando atacar, se tiverem gente e estiverem ao alcance. Infestações, mecanoides e outras ameaças continuam. Um mundo em paz com você deixa você em paz.</RimCiv.Settings.WorldRaidsOnlyTip>
+  <RimCiv.Settings.HomeRaidDays>Média de dias entre ataques à colônia: {0}</RimCiv.Settings.HomeRaidDays>
+  <RimCiv.Settings.WarRelief>Outras ameaças evitadas durante a guerra: {0}</RimCiv.Settings.WarRelief>
+  <RimCiv.Settings.WarReliefTip>Enquanto um bando marcha contra você, há inimigos na colônia ou nos 5 dias depois de um ataque, essa parte das ameaças do storyteller não acontece.</RimCiv.Settings.WarReliefTip>
+</LanguageData>
