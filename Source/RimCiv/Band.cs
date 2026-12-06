@@ -769,6 +769,7 @@ public partial class Band : WorldObject
         float goodsBefore = cargo.MarketValue;
         float walls = defenders.WallBonus;
         BandBattle.Resolve(new BattleSide(pawns) { powerFactor = _ => 1f / walls }, DefendingSide(defenders), out bool attackersWon);
+        CivUtility.World.MarkClash(Tile);
         defenders.DamageWalls(attackersBefore);
         int occupationSurvivors = pawns.Count;
         Faction previousOwner = defenders.Faction;

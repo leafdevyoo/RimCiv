@@ -232,6 +232,7 @@ public static class CivUtility
             if (other is Band enemy && enemy != band && enemy.pawns.Count > 0 && band.pawns.Count > 0
                 && band.Faction.HostileTo(enemy.Faction) && !band.Faction.IsPlayer && !enemy.Faction.IsPlayer)
             {
+                World.MarkClash(band.Tile);
                 BandBattle.Resolve(new BattleSide(band.pawns), new BattleSide(enemy.pawns), out bool _);
             }
         }

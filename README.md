@@ -1,5 +1,7 @@
 **ATENÇÃO — Os saves do RimCiv podem crescer bastante e chegar à casa dos gigabytes.** O mod mantém no arquivo da partida os moradores das comunidades simuladas, seus vínculos familiares e o estado dos grupos que viajam pelo mundo. Em campanhas longas, isso pode aumentar os tempos de salvamento e carregamento, além de exigir mais processamento durante o jogo. Estou trabalhando para reduzir esse impacto. **Se quiser testar o mod em uma campanha em andamento, faça uma cópia do save antes de ativá-lo.**
 
+![Ilustração promocional de expansão e confronto no mapa do RimCiv](RimCiv-capa.jpg)
+
 ## RimCiv — Um mundo vivo para RimWorld 1.6
 
 O RimCiv nasceu de uma vontade que muita gente na comunidade já manifestou: ver a diplomacia e a vida das facções ganharem mais espaço em RimWorld. Foi dessa conversa que surgiu a ideia de construir, em forma de mod, o mundo que gostaríamos de jogar.
@@ -7,6 +9,8 @@ O RimCiv nasceu de uma vontade que muita gente na comunidade já manifestou: ver
 No RimCiv, uma vila que envia quatro combatentes para a guerra passa a ter quatro moradores a menos trabalhando em casa. Um tratado pode interromper um ataque enquanto o grupo ainda está a caminho. Uma cidade fundada para abastecer as vizinhas pode crescer, tornar-se uma capital regional e conservar no nome a lembrança dos campos que lhe deram origem.
 
 É ao longo dos anos que essas mudanças ficam mais visíveis. As facções pesquisam, abrem estradas, formam alianças e disputam território. Uma derrota pode enfraquecer uma comunidade por mais de um inverno. Uma rota de abastecimento pode sustentar uma cidade inteira.
+
+No início, as vilas concentram seus moradores na produção e no abastecimento. Do meio para o fim da campanha, as facções têm mais condições de organizar expedições e sustentar disputas territoriais. Nesta versão, o mapa indica grupos em marcha, destinos de fundação e confrontos recentes. Conte em que ano uma facção vizinha virou uma rival de verdade ou se a sua fronteira ficou tranquila demais.
 
 ### Beta aberta para testes
 
@@ -20,4 +24,4 @@ Obrigado por dedicar parte da sua campanha a este teste e por me contar como foi
 
 **Leaf Dev**
 
-[Baixar a beta para RimWorld 1.6](https://raw.githubusercontent.com/leafdevyoo/RimCiv/beta-comunidade/RimCiv-1.6-beta-c74b7a3.zip) · [Relatar um problema](https://github.com/leafdevyoo/RimCiv/issues)
+[Baixar a beta para RimWorld 1.6](https://raw.githubusercontent.com/leafdevyoo/RimCiv/beta-comunidade/RimCiv-1.6-mapa-beta.zip) · [Relatar um problema](https://github.com/leafdevyoo/RimCiv/issues)

@@ -19,6 +19,8 @@ pawns que você pode conhecer, enfrentar, resgatar ou recrutar, e ela só cresce
 
 ## Teste da comunidade
 
+O começo é dedicado à economia: cada pessoa que sai para guerrear deixa de trabalhar na vila. A diplomacia e as disputas de território ganham mais espaço do meio para o fim da campanha, conforme as facções conseguem abastecer expedições. Desenvolvo o RimCiv sozinho e gostaria de saber como esse ritmo funciona em outros mundos. Em que ano a primeira vizinha virou uma rival de verdade? Se o começo ficou parado demais ou uma capital caiu fácil demais, contem o que aconteceu, o ano e quais mods estavam ativos.
+
 Extraia o ZIP na pasta `Mods` do RimWorld. Confira se o caminho ficou `Mods/RimCiv/About/About.xml`. Ative Harmony antes de RimCiv e mantenha uma única cópia do mod ativa. Para experimentar numa campanha em andamento, carregue uma cópia do save. A remoção durante a campanha não é suportada.
 
 Abra o Censo e anote o nome da capital de uma facção vizinha. Volte depois de um inverno para ver como mudaram a população, os estoques e as rotas. Esta compilação é para RimWorld 1.6; o teste em partida das mudanças recentes está em andamento.

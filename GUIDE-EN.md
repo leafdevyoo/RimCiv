@@ -19,6 +19,8 @@ meet, fight, ransom or recruit, and it only grows if its land can feed more.
 
 ## Community beta
 
+The early game gives settlements time to build their economies. Diplomacy and territorial disputes become more visible in the middle and later years, when factions can afford to send people away. As a solo developer I would love to hear when a neighbor first became a serious rival. If your early game felt too quiet or a capital fell too easily, please share the year, what happened and your mod list.
+
 Extract the ZIP into the RimWorld `Mods` folder. Check for `Mods/RimCiv/About/About.xml`. Enable Harmony before RimCiv and keep one active copy of the mod. To try an existing campaign, load a copy of your save. Removing the mod mid-campaign is unsupported.
 
 Open the Census and pick a nearby faction capital. Check back after winter to see how its population, supplies and routes changed. This build targets RimWorld 1.6. In-game testing of the recent changes is ongoing.

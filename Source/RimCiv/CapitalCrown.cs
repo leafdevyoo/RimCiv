@@ -29,6 +29,7 @@ public static class Patch_CapitalCrown
         {
             return;
         }
+        WorldSignals.Draw();
         foreach (Community community in CivUtility.Communities)
         {
             if (!community.IsSeat)

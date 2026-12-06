@@ -71,6 +71,16 @@ public class WorldComponent_RimCiv : WorldComponent
     public int FoodRisk(Faction faction, PlanetTile tile) =>
         foodFailures.TryGetValue(FoodRegion(faction, tile), out int losses) ? losses : 0;
 
+    internal List<RecentClash> recentClashes = new List<RecentClash>();
+
+    public void MarkClash(PlanetTile tile)
+    {
+        int expires = Find.TickManager.TicksGame + GenDate.TicksPerDay;
+        RecentClash clash = recentClashes.Find(c => c.tile == tile);
+        if (clash == null) recentClashes.Add(new RecentClash { tile = tile, expires = expires });
+        else clash.expires = expires;
+    }
+
     public RoadTraffic traffic = new RoadTraffic();
 
     public WorldComponent_RimCiv(World world) : base(world)
@@ -96,10 +106,12 @@ public class WorldComponent_RimCiv : WorldComponent
         Scribe_Collections.Look(ref seatRequestFailed, "seatRequestFailed", LookMode.Value, LookMode.Value);
         Scribe_Collections.Look(ref seatRequestSince, "seatRequestSince", LookMode.Value, LookMode.Value);
         Scribe_Collections.Look(ref foodFailures, "foodFailures", LookMode.Value, LookMode.Value);
+        Scribe_Collections.Look(ref recentClashes, "recentClashes", LookMode.Deep);
         Scribe_Deep.Look(ref traffic, "traffic");
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             foodFailures ??= new Dictionary<string, int>();
+            recentClashes ??= new List<RecentClash>();
             traffic ??= new RoadTraffic();
             capitalsFounded ??= new List<string>();
             rolesReviewed ??= new List<string>();
@@ -241,6 +253,7 @@ public class WorldComponent_RimCiv : WorldComponent
         pressure.Daily();
         homeFront.Daily();
         traffic.Daily();
+        recentClashes.RemoveAll(c => c.expires <= Find.TickManager.TicksGame);
         WorldStats.EndOfDay();
     }
 
