@@ -192,6 +192,8 @@ public partial class Community
 
     private void ExposeRole()
     {
+        Scribe_References.Look(ref corridorStart, "corridorStart");
+        Scribe_References.Look(ref corridorEnd, "corridorEnd");
         Scribe_Values.Look(ref role, "role");
         Scribe_Values.Look(ref roleSinceTick, "roleSinceTick", -999999);
         Scribe_Values.Look(ref lastFeedTick, "lastFeedTick", -999999);

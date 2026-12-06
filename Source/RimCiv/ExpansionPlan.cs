@@ -12,7 +12,8 @@ public enum ExpansionGoal
     Land,
     Food,
     Ore,
-    Frontier
+    Frontier,
+    Corridor
 }
 
 /// <summary>
@@ -53,31 +54,78 @@ public static class ExpansionPlan
 
     public static bool TryChoose(Community parent, int settlers, out PlanetTile site, out ExpansionGoal goal, out int candidates)
     {
+        return TryChoose(parent, settlers, out site, out goal, out candidates, out _);
+    }
+
+    public static bool TryChoose(Community parent, int settlers, out PlanetTile site, out ExpansionGoal goal, out int candidates, out WorldObject partner)
+    {
+        partner = null;
+        var shortlist = new List<(PlanetTile tile, float score)>();
         ExpansionGoal wanted = GoalOf(parent.Faction);
         goal = wanted;
         PlanetTile best = PlanetTile.Invalid;
         float bestScore = float.MinValue;
         int found = 0;
         PlanetTile root = parent.Tile;
-        root.Layer.Filler.FloodFill(root, (PlanetTile x) => !Find.World.Impassable(x), (PlanetTile tile, int travel) =>
+        var queue = new Queue<(PlanetTile tile, int travel)>();
+        var visited = new HashSet<PlanetTile> { root };
+        var neighbors = new List<PlanetTile>();
+        queue.Enqueue((root, 0));
+        while (queue.Count > 0)
         {
-            if (travel > MaxTravelTiles)
-            {
-                return false;
-            }
-            // A sample is plenty to find a good site, and looking at every tile stalls the game.
-            if (travel >= MinTravelTiles && Rand.Chance(SampledShare) && !Find.World.Impassable(tile) && CivUtility.IsGoodSite(tile) && CanLiveUntilHarvest(tile, settlers))
+            var (tile, travel) = queue.Dequeue();
+            if (travel >= MinTravelTiles && Rand.Chance(SampledShare) && CivUtility.IsGoodSite(tile) && CanSupport(parent, tile, settlers))
             {
                 found++;
                 float score = Score(tile, travel, parent.Faction, settlers, wanted) + Rand.Value * 0.3f;
+                shortlist.Add((tile, score));
                 if (score > bestScore)
                 {
                     bestScore = score;
                     best = tile;
                 }
             }
-            return false;
-        });
+            if (travel == MaxTravelTiles) continue;
+            neighbors.Clear();
+            Find.WorldGrid.GetTileNeighbors(tile, neighbors);
+            foreach (PlanetTile neighbor in neighbors)
+            {
+                if (visited.Add(neighbor) && !Find.World.Impassable(neighbor))
+                    queue.Enqueue((neighbor, travel + 1));
+            }
+        }
+        if (RimCivMod.Settings.factionRoads && RoadBuilding.DirtRoad != null)
+        {
+            foreach (Community other in CivUtility.Communities.Where(c => c != parent && c.seeded && c.Faction == parent.Faction
+                && !c.IsHamlet && Find.WorldGrid.ApproxDistanceInTiles(root, c.Tile) <= MaxTravelTiles * 2)
+                .OrderByDescending(c => c.IsSeat).ThenBy(c => Find.WorldGrid.ApproxDistanceInTiles(root, c.Tile)).Take(2))
+            {
+                var direct = RoadBuilding.Route(root, other.Tile);
+                if (direct == null) continue;
+                float current = CorridorTravel.Days(direct, false);
+                int trips = CivUtility.World.traffic.RoutesFrom(parent.parent)
+                    .Where(r => r.other == other.parent).Sum(r => r.trips);
+                foreach (var choice in shortlist
+                    .OrderBy(c => Find.WorldGrid.ApproxDistanceInTiles(root, c.tile) + Find.WorldGrid.ApproxDistanceInTiles(c.tile, other.Tile))
+                    .ThenByDescending(c => c.score).Take(4))
+                {
+                    var first = RoadBuilding.Route(root, choice.tile);
+                    var second = RoadBuilding.Route(choice.tile, other.Tile);
+                    if (first == null || second == null || first.Take(first.Count - 1).Intersect(second).Any()) continue;
+                    float saved = current - CorridorTravel.Days(first, true) - CorridorTravel.Days(second, true);
+                    // Forecast two porters per trip over four months, allowing one new supply delivery per month.
+                    float savedWorkerDays = saved * 2f * (trips + 1) * 4f;
+                    float work = CorridorTravel.ConstructionWorkerDays(first) + CorridorTravel.ConstructionWorkerDays(second);
+                    if (savedWorkerDays <= work || saved <= 0f) continue;
+                    float value = choice.score + saved * (1f - work / savedWorkerDays);
+                    if (value <= bestScore) continue;
+                    bestScore = value;
+                    best = choice.tile;
+                    partner = other.parent;
+                    goal = ExpansionGoal.Corridor;
+                }
+            }
+        }
         site = best;
         candidates = found;
         return best.Valid;
@@ -89,12 +137,26 @@ public static class ExpansionPlan
     }
 
     /// <summary>Settlers carry food for a while. They need game enough to live on, or a crop in before it runs out.</summary>
-    private static bool CanLiveUntilHarvest(PlanetTile tile, int settlers)
+    internal static bool CanSupport(Community parent, PlanetTile tile, int settlers)
     {
         TileProfile land = TileProfile.Get(tile);
         bool wildFeedsThem = WildFoodPerDay(land) >= settlers * Community.AdultNutritionPerDay;
-        bool cropInTime = land.HasCrop && land.cropGrowDays + ClearingDays <= CarriedFoodDays;
-        return wildFeedsThem || cropInTime;
+        float packedDays = Mathf.Min(CarriedFoodDays, parent.food / (settlers * Community.AdultNutritionPerDay));
+        bool cropInTime = land.HasCrop && land.canSow[land.CurrentTwelfth]
+            && land.cropGrowDays + ClearingDays <= packedDays;
+        if (LandCapacity.Capacity(tile) >= settlers && (wildFeedsThem || cropInTime))
+        {
+            return true;
+        }
+        // Use the same dispatch interval, food share and range as the relief caravans.
+        float dailyNeed = settlers * Community.AdultNutritionPerDay;
+        float remainingStores = parent.food - packedDays * dailyNeed;
+        float remainingNeed = Mathf.Max(Community.AdultNutritionPerDay, parent.DailyNeed - dailyNeed);
+        float deficit = Mathf.Max(0f, dailyNeed - WildFoodPerDay(land));
+        return parent.Workers.Count() >= settlers + 6 && packedDays >= 10f
+            && remainingStores >= remainingNeed * 30f
+            && remainingStores * 0.3f >= deficit * (10f + CivUtility.World.FoodRisk(parent.Faction, tile))
+            && Find.WorldGrid.ApproxDistanceInTiles(parent.Tile, tile) < 35f;
     }
 
     private static float OreValueLeft(PlanetTile tile)
@@ -139,6 +201,6 @@ public static class ExpansionPlan
         {
             score -= 2f;
         }
-        return score;
+        return score - CivUtility.World.FoodRisk(faction, tile);
     }
 }

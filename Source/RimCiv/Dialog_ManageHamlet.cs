@@ -9,7 +9,17 @@ namespace RimCiv;
 public class Dialog_ManageHamlet : Window
 {
     private readonly Hamlet hamlet;
-    private Vector2 scroll;
+    private Vector2 statusScroll, ordersScroll;
+    private float statusHeight, ordersHeight;
+
+    private static Listing_Standard BeginColumn(Rect rect, ref Vector2 position, float previousHeight)
+    {
+        var view = new Rect(0f, 0f, rect.width - 18f, Mathf.Max(rect.height, previousHeight));
+        Widgets.BeginScrollView(rect, ref position, view);
+        var list = new Listing_Standard();
+        list.Begin(new Rect(0f, 0f, view.width, 100000f));
+        return list;
+    }
 
     public override Vector2 InitialSize => new Vector2(760f, 760f);
 
@@ -40,8 +50,7 @@ public class Dialog_ManageHamlet : Window
 
     private void DrawStatus(Rect rect, Community community)
     {
-        var list = new Listing_Standard();
-        list.Begin(rect);
+        var list = BeginColumn(rect, ref statusScroll, statusHeight);
         list.Label(community.CompInspectStringExtra());
         list.Label(community.FoodBreakdown);
         float harvest = community.NextHarvestDays;
@@ -54,14 +63,15 @@ public class Dialog_ManageHamlet : Window
         {
             list.Label("  " + item.Key.LabelCap + ": " + item.Value.ToString("0"));
         }
+        statusHeight = list.CurHeight;
         list.End();
+        Widgets.EndScrollView();
     }
 
     private void DrawOrders(Rect rect, Community community)
     {
         HamletPolicy policy = community.policy;
-        var list = new Listing_Standard();
-        list.Begin(rect);
+        var list = BeginColumn(rect, ref ordersScroll, ordersHeight);
         list.Label("RimCiv.Manage.Focus".Translate());
         foreach (SettlementFocus focus in System.Enum.GetValues(typeof(SettlementFocus)))
         {
@@ -105,6 +115,8 @@ public class Dialog_ManageHamlet : Window
                 }
             }
         }
+        ordersHeight = list.CurHeight;
         list.End();
+        Widgets.EndScrollView();
     }
 }

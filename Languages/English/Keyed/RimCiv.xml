@@ -133,6 +133,7 @@
   <RimCiv.Chronicle.Settlers>{0}: {2} settlers left {1}, looking for {3}.</RimCiv.Chronicle.Settlers>
   <RimCiv.Chronicle.Founded>{0} founded {1} with {2} people.</RimCiv.Chronicle.Founded>
   <RimCiv.Chronicle.War>{0} sent {3} fighters against {2} ({1}).</RimCiv.Chronicle.War>
+  <RimCiv.Chronicle.Occupied>{0} occupied {1}. {2} people stayed.</RimCiv.Chronicle.Occupied>
   <RimCiv.Chronicle.WarWon>{0} sacked {1}; {2} people remain there.</RimCiv.Chronicle.WarWon>
   <RimCiv.Chronicle.WarLost>{1} drove off the warband from {0}; {2} people remain there.</RimCiv.Chronicle.WarLost>
   <RimCiv.Chronicle.Collapsed>{0} ({1}) has been abandoned.</RimCiv.Chronicle.Collapsed>
@@ -308,4 +309,15 @@ You can have a caravan at the hamlet when they arrive, which means a real battle
   <RimCiv.Settings.HomeRaidDays>Average days between attacks on your colony: {0}</RimCiv.Settings.HomeRaidDays>
   <RimCiv.Settings.WarRelief>Other threats avoided while at war: {0}</RimCiv.Settings.WarRelief>
   <RimCiv.Settings.WarReliefTip>While a warband is coming for you, enemies are on your colony, or in the 5 days after an attack, this share of threats from the storyteller does not happen.</RimCiv.Settings.WarReliefTip>
+  <RimCiv.Goal.Corridor>regional trade and road access</RimCiv.Goal.Corridor>
+  <RimCiv.Corridor>Trading post on the planned road between {0} and {1}.</RimCiv.Corridor>
+  <RimCiv.Campaign>{0} launched a campaign against {1}: {2}.</RimCiv.Campaign>
+  <RimCiv.Aim.Protect>protect threatened communities</RimCiv.Aim.Protect>
+  <RimCiv.Aim.Conquer>expand territory</RimCiv.Aim.Conquer>
+  <RimCiv.Aim.Plunder>seize supplies</RimCiv.Aim.Plunder>
+  <RimCiv.Chronicle.Protected>{0} defeated {1} in a protective campaign; {2} residents remain.</RimCiv.Chronicle.Protected>
+  <RimCiv.Place.Pass>{0} Pass</RimCiv.Place.Pass>
+  <RimCiv.Place.Fields>{0} Fields</RimCiv.Place.Fields>
+  <RimCiv.Mission.PactPayment>treaty payment</RimCiv.Mission.PactPayment>
+  <RimCiv.Offer.Received>{0} delivered the treaty payment: {1} silver.</RimCiv.Offer.Received>
 </LanguageData>

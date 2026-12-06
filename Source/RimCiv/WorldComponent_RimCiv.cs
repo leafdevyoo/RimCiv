@@ -51,6 +51,26 @@ public class WorldComponent_RimCiv : WorldComponent
     public Dictionary<string, int> seatRequests = new Dictionary<string, int>();
     public Dictionary<string, int> seatRequestFailed = new Dictionary<string, int>();
     public Dictionary<string, int> seatRequestSince = new Dictionary<string, int>();
+    private Dictionary<string, int> foodFailures = new Dictionary<string, int>();
+
+    private static string FoodRegion(Faction faction, PlanetTile tile) => faction.GetUniqueLoadID() + ":" + tile.tileId;
+
+    public void RememberFoodFailure(Faction faction, PlanetTile tile)
+    {
+        // Share the observation with nearby candidates, even across biome borders.
+        tile.Layer.Filler.FloodFill(tile, x => Find.WorldGrid.ApproxDistanceInTiles(tile, x) <= 5f,
+            (PlanetTile nearby, int distance) =>
+            {
+                string key = FoodRegion(faction, nearby);
+                foodFailures.TryGetValue(key, out int previous);
+                foodFailures[key] = Mathf.Min(6, previous + 1);
+                return false;
+            });
+    }
+
+    public int FoodRisk(Faction faction, PlanetTile tile) =>
+        foodFailures.TryGetValue(FoodRegion(faction, tile), out int losses) ? losses : 0;
+
     public RoadTraffic traffic = new RoadTraffic();
 
     public WorldComponent_RimCiv(World world) : base(world)
@@ -75,9 +95,11 @@ public class WorldComponent_RimCiv : WorldComponent
         Scribe_Collections.Look(ref seatRequests, "seatRequests", LookMode.Value, LookMode.Value);
         Scribe_Collections.Look(ref seatRequestFailed, "seatRequestFailed", LookMode.Value, LookMode.Value);
         Scribe_Collections.Look(ref seatRequestSince, "seatRequestSince", LookMode.Value, LookMode.Value);
+        Scribe_Collections.Look(ref foodFailures, "foodFailures", LookMode.Value, LookMode.Value);
         Scribe_Deep.Look(ref traffic, "traffic");
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
+            foodFailures ??= new Dictionary<string, int>();
             traffic ??= new RoadTraffic();
             capitalsFounded ??= new List<string>();
             rolesReviewed ??= new List<string>();

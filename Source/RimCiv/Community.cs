@@ -195,6 +195,7 @@ public partial class Community : WorldObjectComp
             Collapse();
             return;
         }
+        if (!IsHamlet) PlanCorridorSupply();
         SendSupplies();
         if (IsHamlet)
         {
@@ -493,7 +494,7 @@ public partial class Community : WorldObjectComp
         {
             return;
         }
-        if (!ExpansionPlan.TryChoose(this, leaving, out PlanetTile site, out ExpansionGoal goal, out int _))
+        if (!ExpansionPlan.TryChoose(this, leaving, out PlanetTile site, out ExpansionGoal goal, out int _, out WorldObject partner))
         {
             NoteNoSite();
             return;
@@ -506,6 +507,8 @@ public partial class Community : WorldObjectComp
             return;
         }
         Band band = Band.Depart(BandMission.Settle, settlers, this, null, TakeFood(settlers.Count * AdultNutritionPerDay * 20f));
+        band.foundsFoodTown = goal == ExpansionGoal.Food;
+        band.corridorPartner = partner;
         band.SetDestination(site);
         stock.MoveShareTo(band.cargo, 0.3f);
         CivUtility.World.Chronicle("RimCiv.Chronicle.Settlers".Translate(Faction.Name, parent.Label, settlers.Count, ("RimCiv.Goal." + goal).Translate()));
@@ -548,10 +551,10 @@ public partial class Community : WorldObjectComp
             {
                 // The land of the tile itself: a city draws on its region's food, not only on its own fields.
                 int land = LandCapacity.BaseCapacity(tile);
-                if (land > bestLand)
+                if (ExpansionPlan.CanSupport(this, tile, leaving) && land - CivUtility.World.FoodRisk(Faction, tile) > bestLand)
                 {
                     best = tile;
-                    bestLand = land;
+                    bestLand = land - CivUtility.World.FoodRisk(Faction, tile);
                 }
             }
         }
@@ -593,22 +596,26 @@ public partial class Community : WorldObjectComp
             return;
         }
         // Only worth marching on a place this army has a real chance against.
+        if (OwnWarband == 0) return;
+        WarAim aim = FactionStrategy.Aim(Faction);
         int warbandSize = ArmyAvailable;
         Community target = CivUtility.Communities
             .Where(c => c.seeded && c.Faction != Faction && Faction.HostileTo(c.Faction)
+                        && (aim != WarAim.Protect || FactionStrategy.Threatens(c.Faction, Faction))
                         && c.Workers.Count() * c.WallBonus <= warbandSize * 1.5f
                         && (c.IsHamlet || CivUtility.SettlementsOf(c.Faction) > 1) && !CivUtility.World.HasTreaty(Faction, c.Faction, t => t.preventsWar)
                         && Find.WorldGrid.ApproxDistanceInTiles(Tile, c.Tile) < 30f)
-            .OrderBy(c => Find.WorldGrid.ApproxDistanceInTiles(Tile, c.Tile))
+            .Where(c => Find.WorldReachability.CanReach(Tile, c.Tile))
+            .OrderByDescending(c => FactionStrategy.Priority(this, c, aim))
             .FirstOrDefault();
         if (target != null)
         {
-            MarchOn(target, warbandSize);
+            MarchOn(target, warbandSize, aim);
         }
     }
 
     /// <summary>Sends a warband at a target. A player's hamlet sees it mustering, in time to answer.</summary>
-    public Band MarchOn(Community target, int warbandSize)
+    public Band MarchOn(Community target, int warbandSize, WarAim aim = WarAim.Legacy)
     {
         WorldStats.Add(Faction, WorldStats.WarsStarted);
         lastWarTick = Find.TickManager.TicksGame;
@@ -618,6 +625,8 @@ public partial class Community : WorldObjectComp
             return null;
         }
         Band band = Band.Depart(BandMission.War, warband, this, target.parent, TakeFood(warband.Count * AdultNutritionPerDay * 10f));
+        band.warAim = aim;
+        if (aim != WarAim.Legacy) CivUtility.World.Chronicle("RimCiv.Campaign".Translate(Faction.Name, target.parent.Label, ("RimCiv.Aim." + aim).Translate()));
         int total = warband.Count + CallInTroops(band, warbandSize - warband.Count);
         CivUtility.World.Chronicle("RimCiv.Chronicle.War".Translate(Faction.Name, target.Faction.Name, target.parent.Label, total));
         if (target.IsHamlet)
@@ -630,10 +639,10 @@ public partial class Community : WorldObjectComp
 
     public int Fighters => Workers.Count(p => !p.WorkTagIsDisabled(WorkTags.Violent) && !IsSoldier(p));
 
-    public int OwnWarband => Mathf.CeilToInt(Fighters * 0.6f);
+    public int OwnWarband => AvailableForMarch(0.6f);
 
     /// <summary>What a neighbour can lend without leaving itself defenceless or starving the march.</summary>
-    private int TroopsToSpare => FoodDays < 10f ? 0 : Mathf.Max(0, Mathf.Min(Mathf.FloorToInt(Fighters * ShareOfTroopsLent), Fighters - HomeGuard));
+    private int TroopsToSpare => AvailableForMarch(ShareOfTroopsLent);
 
     private IEnumerable<Community> ArmyNeighbours => CivUtility.Communities
         .Where(c => c != this && c.Faction == Faction && c.seeded && !c.IsHamlet && (c.lastWarTick < 0 || c.CooledDown(c.lastWarTick, 45f))
@@ -673,6 +682,10 @@ public partial class Community : WorldObjectComp
         if (!parent.Spawned)
         {
             return;
+        }
+        if (hungryDays > 5 && Faction != null)
+        {
+            CivUtility.World.RememberFoodFailure(Faction, Tile);
         }
         CivUtility.World.Chronicle("RimCiv.Chronicle.Collapsed".Translate(parent.Label, Faction.Name));
         CivUtility.ReplaceWithRuin(parent);
@@ -753,6 +766,8 @@ public partial class Community : WorldObjectComp
             text.AppendLine();
             text.Append("RimCiv.Inspect.RoadOrder".Translate(roadOrderDef.label, roadOrderTarget.Label));
         }
+        if (corridorStart?.Spawned == true && corridorEnd?.Spawned == true)
+            text.AppendLine().Append("RimCiv.Corridor".Translate(corridorStart.Label, corridorEnd.Label));
         return text.ToString();
     }
 }

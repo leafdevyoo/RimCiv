@@ -164,6 +164,20 @@ public partial class Community
             float ticks = workers.Count * WorkTicksPerDay * efficiency;
             // Researchers spend the whole day at the bench, like a colonist assigned to research.
             float researchTicks = Researching ? ResearcherCount(workers.Count) * WorkTicksPerDay * efficiency : 0f;
+            if (researchTicks > 0f && !IsHamlet && !Faction.IsPlayer && WallCellsLeft > 0f
+                && WallMaterial != null && stock.Count(WallMaterial) >= MaterialPerWallCell)
+            {
+                float risk = CivUtility.World.pressure.DefensiveRisk(Faction, Population);
+                if (risk > 0f && Rand.Chance(risk))
+                {
+                    float budget = researchTicks * risk;
+                    float remaining = budget;
+                    BuildWalls(ref remaining, 1f);
+                    float spent = budget - remaining;
+                    researchTicks -= spent;
+                    ticks -= spent;
+                }
+            }
             ticks -= researchTicks;
             DoResearch(researchTicks, workers);
             float plantSpeed = Mathf.Max(0.3f, 0.08f + 0.115f * AverageSkill(workers, SkillDefOf.Plants));

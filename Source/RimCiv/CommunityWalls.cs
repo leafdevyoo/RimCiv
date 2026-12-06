@@ -43,7 +43,7 @@ public partial class Community
 
     public bool CanBuildStoneWall => Land.stone != null;
 
-    private void BuildWalls(ref float ticks)
+    private void BuildWalls(ref float ticks, float labourShare = WallLabourShare)
     {
         ThingDef material = WallMaterial;
         if (material == null || ticks <= 0f || WallCellsLeft <= 0f)
@@ -51,7 +51,7 @@ public partial class Community
             return;
         }
         float ticksPerCell = policy.walls == WallPlan.Stone ? StoneTicksPerCell : PalisadeTicksPerCell;
-        float cells = Mathf.Min(WallCellsLeft, Mathf.Min(ticks * WallLabourShare / ticksPerCell, stock.Count(material) / MaterialPerWallCell));
+        float cells = Mathf.Min(WallCellsLeft, Mathf.Min(ticks * labourShare / ticksPerCell, stock.Count(material) / MaterialPerWallCell));
         if (cells <= 0f)
         {
             return;

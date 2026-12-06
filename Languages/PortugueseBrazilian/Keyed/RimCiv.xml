@@ -133,6 +133,7 @@
   <RimCiv.Chronicle.Settlers>{0}: {2} colonos saíram de {1} em busca de {3}.</RimCiv.Chronicle.Settlers>
   <RimCiv.Chronicle.Founded>{0} fundou {1} com {2} pessoas.</RimCiv.Chronicle.Founded>
   <RimCiv.Chronicle.War>{0} enviou {3} combatentes contra {2} ({1}).</RimCiv.Chronicle.War>
+  <RimCiv.Chronicle.Occupied>{0} ocupou {1}. Ficaram {2} moradores.</RimCiv.Chronicle.Occupied>
   <RimCiv.Chronicle.WarWon>{0} saqueou {1}; restam {2} pessoas ali.</RimCiv.Chronicle.WarWon>
   <RimCiv.Chronicle.WarLost>{1} repeliu o bando de {0}; restam {2} pessoas ali.</RimCiv.Chronicle.WarLost>
   <RimCiv.Chronicle.Collapsed>{0} ({1}) foi abandonada.</RimCiv.Chronicle.Collapsed>
@@ -308,4 +309,15 @@ Você pode ter uma caravana na aldeia quando eles chegarem, o que significa uma 
   <RimCiv.Settings.HomeRaidDays>Média de dias entre ataques à colônia: {0}</RimCiv.Settings.HomeRaidDays>
   <RimCiv.Settings.WarRelief>Outras ameaças evitadas durante a guerra: {0}</RimCiv.Settings.WarRelief>
   <RimCiv.Settings.WarReliefTip>Enquanto um bando marcha contra você, há inimigos na colônia ou nos 5 dias depois de um ataque, essa parte das ameaças do storyteller não acontece.</RimCiv.Settings.WarReliefTip>
+  <RimCiv.Goal.Corridor>comércio regional e ligação por estrada</RimCiv.Goal.Corridor>
+  <RimCiv.Corridor>Entreposto na estrada planejada entre {0} e {1}.</RimCiv.Corridor>
+  <RimCiv.Campaign>{0} iniciou uma campanha contra {1}: {2}.</RimCiv.Campaign>
+  <RimCiv.Aim.Protect>proteger comunidades ameaçadas</RimCiv.Aim.Protect>
+  <RimCiv.Aim.Conquer>expandir território</RimCiv.Aim.Conquer>
+  <RimCiv.Aim.Plunder>tomar suprimentos</RimCiv.Aim.Plunder>
+  <RimCiv.Chronicle.Protected>{0} venceu em {1} numa campanha de proteção; restam {2} moradores.</RimCiv.Chronicle.Protected>
+  <RimCiv.Place.Pass>Passo de {0}</RimCiv.Place.Pass>
+  <RimCiv.Place.Fields>Campos de {0}</RimCiv.Place.Fields>
+  <RimCiv.Mission.PactPayment>pagamento de tratado</RimCiv.Mission.PactPayment>
+  <RimCiv.Offer.Received>{0} entregou o pagamento do tratado: {1} de prata.</RimCiv.Offer.Received>
 </LanguageData>

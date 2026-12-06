@@ -45,7 +45,7 @@ public class RimCivSettings : ModSettings
 {
     public WorldStart worldStart = WorldStart.Sparse;
     public bool factionHomelands = true;
-    public bool spacerForAll;
+    public bool spacerForAll = true;
     public float researchSpeed = 1f;
     public bool factionRoads = true;
     public bool recordStats;
@@ -65,7 +65,7 @@ public class RimCivSettings : ModSettings
     {
         Scribe_Values.Look(ref worldStart, "worldStart", WorldStart.Sparse);
         Scribe_Values.Look(ref factionHomelands, "factionHomelands", true);
-        Scribe_Values.Look(ref spacerForAll, "spacerForAll");
+        Scribe_Values.Look(ref spacerForAll, "spacerForAll", true);
         Scribe_Values.Look(ref researchSpeed, "researchSpeed", 1f);
         Scribe_Values.Look(ref factionRoads, "factionRoads", true);
         Scribe_Values.Look(ref recordStats, "recordStats");

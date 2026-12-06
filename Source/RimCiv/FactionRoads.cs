@@ -286,6 +286,23 @@ public partial class Community
         lastNoSiteTick = Find.TickManager.TicksGame;
     }
 
+    public WorldObject corridorStart;
+    public WorldObject corridorEnd;
+
+    private IEnumerable<(WorldObject other, int trips)> PlannedLinks()
+    {
+        foreach (Community post in CivUtility.Communities.Where(c => c.Faction == Faction
+            && c.corridorStart?.Spawned == true && c.corridorEnd?.Spawned == true))
+        {
+            foreach (WorldObject end in new[] { post.corridorStart, post.corridorEnd })
+            {
+                if (end.Faction != Faction) continue;
+                if (this == post) yield return (end, 0);
+                else if (end == parent) yield return (post.parent, 0);
+            }
+        }
+    }
+
     private void PlanRoadWork()
     {
         if (!RimCivMod.Settings.factionRoads || IsHamlet || !CooledDown(lastRoadTick, RoadCooldownDays / Temperament.Of(Faction).roads)
@@ -300,14 +317,14 @@ public partial class Community
     /// <summary>The busiest route from here that still lacks the road its traffic has earned.</summary>
     public bool TrySendRoadCrew(float tripsNeeded)
     {
-        foreach (var (other, trips) in CivUtility.World.traffic.RoutesFrom(parent))
+        foreach (var (other, trips) in PlannedLinks().Concat(CivUtility.World.traffic.RoutesFrom(parent)))
         {
             Community there = other?.GetComponent<Community>();
             if (there == null || !there.Active || there.IsHamlet || Faction.HostileTo(there.Faction))
             {
                 continue;
             }
-            RoadDef earned = RoadBuilding.Earned(trips, this, tripsNeeded);
+            RoadDef earned = trips == 0 ? RoadBuilding.DirtRoad : RoadBuilding.Earned(trips, this, tripsNeeded);
             if (earned == null)
             {
                 break;

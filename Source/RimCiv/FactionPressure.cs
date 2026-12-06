@@ -61,6 +61,22 @@ public class Pressure : IExposable
 
     public float Of(Faction faction) => urgency.TryGetValue(faction.GetUniqueLoadID(), out float value) ? value : 0f;
 
+    // A declaration of hostility by itself contributes nothing. Records expire on the same
+    // horizon as diplomacy, and a small village feels a casualty more than a large capital.
+    public float DefensiveRisk(Faction faction, int population)
+    {
+        int oldest = Find.TickManager.TicksGame - MemoryDays * GenDate.TicksPerDay;
+        int costlyBattles = 0, lost = 0, falls = 0;
+        foreach (WarRecord record in records)
+        {
+            if (record.victim != faction || record.tick < oldest || (record.lost == 0 && !record.fell)) continue;
+            costlyBattles++;
+            lost += record.lost;
+            if (record.fell) falls++;
+        }
+        return Mathf.Clamp01((costlyBattles - 1) * 0.10f + lost / (float)Mathf.Max(1, population + lost) + falls * 0.25f);
+    }
+
     public void Record(Faction victim, Faction enemy, int lost, bool fell)
     {
         records.Add(new WarRecord { victim = victim, enemy = enemy, lost = lost, fell = fell, tick = Find.TickManager.TicksGame });
@@ -208,9 +224,7 @@ public static class PactTerms
             Messages.Message("RimCiv.Offer.NoPayment".Translate(faction.Name), MessageTypeDefOf.NeutralEvent);
             return;
         }
-        Band band = Band.Depart(BandMission.Trade, porters, source, destination, source.TakeFood(Community.AdultNutritionPerDay * 10f));
-        band.tradeGood = ThingDefOf.Silver;
-        band.tradePayment = ThingDefOf.Silver;
+        Band band = Band.Depart(BandMission.PactPayment, porters, source, destination, source.TakeFood(Community.AdultNutritionPerDay * 10f));
         band.cargo.Add(ThingDefOf.Silver, source.stock.Take(ThingDefOf.Silver, amount));
         Messages.Message("RimCiv.Offer.PaymentSent".Translate(faction.Name, Mathf.FloorToInt(band.cargo.Count(ThingDefOf.Silver)), destination.Label), band, MessageTypeDefOf.PositiveEvent);
     }

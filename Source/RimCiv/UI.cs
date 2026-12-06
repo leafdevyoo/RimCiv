@@ -225,7 +225,9 @@ public class MainTabWindow_Civ : MainTabWindow
             {
                 line += "RimCiv.Tab.RegionalSuffix".Translate(regionals);
             }
-            Widgets.Label(new Rect(28f, y, viewRect.width - 28f, 26f), line.Truncate(viewRect.width - 28f));
+            var factionRow = new Rect(28f, y, viewRect.width - 28f, 26f);
+            Widgets.Label(factionRow, line.Truncate(factionRow.width));
+            TooltipHandler.TipRegion(factionRow, line);
             y += 28f;
         }
         y += 14f;

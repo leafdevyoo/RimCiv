@@ -283,9 +283,10 @@ public static class CivUtility
     private static bool CanRaid(Community community, Map map)
     {
         Faction faction = community.Faction;
-        return !community.IsHamlet && faction.HostileTo(Faction.OfPlayer)
+        return !community.IsHamlet && !faction.IsPlayer && faction.HostileTo(Faction.OfPlayer)
+               && (FactionStrategy.Aim(faction) != WarAim.Protect || FactionStrategy.Threatens(Faction.OfPlayer, faction))
                && !World.HasTreaty(faction, Faction.OfPlayer, t => t.preventsWar)
-               && community.Workers.Count(p => !p.WorkTagIsDisabled(WorkTags.Violent)) >= 3
+               && community.OwnWarband > 0 && community.ArmyAvailable >= 3
                && Find.WorldReachability.CanReach(community.Tile, map.Tile)
                && Find.WorldGrid.ApproxDistanceInTiles(community.Tile, map.Tile) < 70f;
     }

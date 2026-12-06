@@ -27,7 +27,8 @@ public enum BandMission
     Freed,
     Tribute,
     Caravan,
-    RoadWork
+    RoadWork,
+    PactPayment
 }
 
 /// <summary>
@@ -36,13 +37,15 @@ public enum BandMission
 /// </summary>
 public partial class Band : WorldObject
 {
-    private const int TicksPerTile = 2500;
+    internal const int TicksPerTile = 2500;
     private const int ExpeditionDays = 5;
     private const int MusterDays = 3;
     private const float ArrivalEstimateMargin = 1.5f;
 
     public List<Pawn> pawns = new List<Pawn>();
     public BandMission mission;
+    public WarAim warAim;
+    public WorldObject corridorPartner;
     public WorldObject home;
     public WorldObject target;
     public PlanetTile destination = PlanetTile.Invalid;
@@ -52,11 +55,13 @@ public partial class Band : WorldObject
     public ThingDef tradeGood;
     public ThingDef tradePayment;
     public float tradePricePerUnit;
+    private int paymentRetryTick;
     public List<Pawn> captives = new List<Pawn>();
     public List<Pawn> livestock = new List<Pawn>();
 
     /// <summary>Settlers sent to found the seat of a region that has none.</summary>
     public bool foundsSeat;
+    public bool foundsFoodTown;
 
     private int workTicksLeft;
     private int musterTicksLeft;
@@ -118,7 +123,7 @@ public partial class Band : WorldObject
         band.destination = target?.Tile ?? PlanetTile.Invalid;
         Find.WorldObjects.Add(band);
         // Everyday traffic between communities is what earns a road.
-        if (mission is BandMission.Tribute or BandMission.Supply or BandMission.Merchant or BandMission.Trade or BandMission.Migrate)
+        if (mission is BandMission.Tribute or BandMission.Supply or BandMission.Merchant or BandMission.Trade or BandMission.PactPayment or BandMission.Migrate)
         {
             CivUtility.World.traffic.Note(home, target);
         }
@@ -195,11 +200,18 @@ public partial class Band : WorldObject
         Scribe_Values.Look(ref nextTile, "nextTile");
         Scribe_Values.Look(ref costLeft, "costLeft");
         Scribe_Values.Look(ref costTotal, "costTotal", 1f);
+        Scribe_Values.Look(ref foundsFoodTown, "foundsFoodTown");
         Scribe_Values.Look(ref foundsSeat, "foundsSeat");
         ExposeCircuit();
+        Scribe_References.Look(ref corridorPartner, "corridorPartner");
+        Scribe_Values.Look(ref warAim, "warAim", WarAim.Legacy);
+        Scribe_Values.Look(ref paymentRetryTick, "paymentRetryTick");
         ExposeRoads();
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
+            if (mission == BandMission.Trade && tradeGood == ThingDefOf.Silver &&
+                tradePayment == ThingDefOf.Silver && tradePricePerUnit == 0f)
+                mission = BandMission.PactPayment;
             pawns ??= new List<Pawn>();
             pawns.RemoveAll(p => p == null);
             cargo ??= new Stockpile();
@@ -290,6 +302,12 @@ public partial class Band : WorldObject
         route.RemoveAt(route.Count - 1);
         float difficulty = WorldPathGrid.CalculatedMovementDifficultyAt(nextTile, false);
         float road = Find.WorldGrid.GetRoadMovementDifficultyMultiplier(Tile, nextTile);
+        if ((mission is BandMission.Supply or BandMission.Trade or BandMission.PactPayment or BandMission.Tribute or BandMission.Merchant)
+            && Find.WorldGrid[Tile] is SurfaceTile surface && !surface.Rivers.NullOrEmpty()
+            && surface.Rivers.Any(link => link.neighbor == nextTile))
+        {
+            road = Mathf.Min(road, 0.7f);
+        }
         costTotal = costLeft = Mathf.Clamp(TicksPerTile * difficulty * road, 1f, GenDate.TicksPerDay);
     }
 
@@ -348,7 +366,7 @@ public partial class Band : WorldObject
 
     public void GoHome()
     {
-        if (home == null || !home.Spawned)
+        if (home == null || !home.Spawned || home.Faction != Faction)
         {
             home = CivUtility.NearestCommunityOf(Faction, Tile)?.parent;
         }
@@ -399,6 +417,9 @@ public partial class Band : WorldObject
             case BandMission.Rally:
                 JoinArmy();
                 break;
+            case BandMission.PactPayment:
+                ArriveWithPactPayment();
+                break;
             case BandMission.Trade:
                 ArriveWithContract();
                 break;
@@ -437,6 +458,78 @@ public partial class Band : WorldObject
         army.pawns.AddRange(pawns);
         army.food += food;
         pawns = new List<Pawn>();
+        Destroy();
+    }
+
+    private void ArriveWithPactPayment()
+    {
+        if (Find.TickManager.TicksGame < paymentRetryTick) return;
+        ThingDef silver = ThingDefOf.Silver;
+        int due = Mathf.FloorToInt(cargo.Count(silver));
+        Map map = (target as MapParent)?.Map;
+        if (due <= 0 || target?.Faction != Faction.OfPlayer)
+        {
+            GoHome();
+            return;
+        }
+        if (target is Hamlet hamlet)
+        {
+            hamlet.Community.stock.Add(silver, cargo.Take(silver, due));
+            Messages.Message("RimCiv.Offer.Received".Translate(Faction.Name, due), target, MessageTypeDefOf.PositiveEvent);
+            GoHome();
+            return;
+        }
+        if (map == null)
+        {
+            GoHome();
+            return;
+        }
+        IntVec3 spot = DropCellFinder.TradeDropSpot(map);
+        int delivered = 0;
+        IntVec3 last = spot;
+        while (delivered < due)
+        {
+            Thing stack = ThingMaker.MakeThing(silver);
+            int count = Mathf.Min(silver.stackLimit, due - delivered);
+            stack.stackCount = count;
+            bool placed = GenPlace.TryPlaceThing(stack, spot, map, ThingPlaceMode.Near, out Thing result);
+            int moved = placed || stack.Destroyed || stack.Spawned ? count : count - stack.stackCount;
+            if (result?.Spawned == true)
+            {
+                result.SetForbidden(false, false);
+                last = result.Position;
+            }
+            cargo.Take(silver, moved);
+            delivered += moved;
+            if (!placed)
+            {
+                if (!stack.Destroyed && !stack.Spawned) stack.Destroy();
+                break;
+            }
+        }
+        if (delivered > 0)
+            Messages.Message("RimCiv.Offer.Received".Translate(Faction.Name, delivered), new TargetInfo(last, map), MessageTypeDefOf.PositiveEvent);
+        if (delivered < due)
+        {
+            paymentRetryTick = Find.TickManager.TicksGame + GenDate.TicksPerHour;
+            return;
+        }
+        // The visit is optional. Payment has already reached the map.
+        var parms = new IncidentParms { target = map, faction = Faction, spawnRotation = Rot4.Random };
+        var arrival = PawnsArrivalModeDefOf.EdgeWalkIn.Worker;
+        if (Faction.HostileTo(Faction.OfPlayer) || !arrival.TryResolveRaidSpawnCenter(parms))
+        {
+            GoHome();
+            return;
+        }
+        List<Pawn> visitors = pawns;
+        pawns = new List<Pawn>();
+        arrival.Arrive(visitors, parms);
+        Pawn guide = visitors[0];
+        if (!RCellFinder.TryFindRandomSpotJustOutsideColony(guide.Position, map, guide, out IntVec3 meeting))
+            meeting = guide.Position;
+        LordMaker.MakeNewLord(Faction, new LordJob_VisitColony(Faction, meeting), map, visitors);
+        foreach (Pawn pawn in visitors) CivUtility.World.MarkAway(pawn, home);
         Destroy();
     }
 
@@ -635,6 +728,16 @@ public partial class Band : WorldObject
         community.food = food;
         community.PrepareNewSettlement();
         community.plannedSeat = foundsSeat;
+        if (corridorPartner?.Spawned == true && home?.Spawned == true)
+        {
+            community.corridorStart = home;
+            community.corridorEnd = corridorPartner;
+            settlement.Name = "RimCiv.Place.Pass".Translate(settlement.Name);
+        }
+        else if (foundsFoodTown)
+        {
+            settlement.Name = "RimCiv.Place.Fields".Translate(settlement.Name);
+        }
         cargo.MoveAllTo(community.stock);
         pawns = new List<Pawn>();
         CivUtility.World.Chronicle("RimCiv.Chronicle.Founded".Translate(Faction.Name, settlement.Label, community.Population));
@@ -645,7 +748,9 @@ public partial class Band : WorldObject
     {
         WorldStats.Add(Faction, WorldStats.Battles);
         Community defenders = target?.GetComponent<Community>();
-        if (defenders == null || !defenders.Active || !Faction.HostileTo(defenders.Faction))
+        if (defenders == null || !defenders.Active || !Faction.HostileTo(defenders.Faction)
+            || CivUtility.World.HasTreaty(Faction, defenders.Faction, t => t.preventsWar)
+            || (warAim == WarAim.Protect && !FactionStrategy.Threatens(defenders.Faction, Faction)))
         {
             GoHome();
             return;
@@ -665,14 +770,29 @@ public partial class Band : WorldObject
         float walls = defenders.WallBonus;
         BandBattle.Resolve(new BattleSide(pawns) { powerFactor = _ => 1f / walls }, DefendingSide(defenders), out bool attackersWon);
         defenders.DamageWalls(attackersBefore);
-        if (attackersWon)
+        int occupationSurvivors = pawns.Count;
+        Faction previousOwner = defenders.Faction;
+        if (attackersWon && (warAim == WarAim.Legacy || warAim == WarAim.Conquer) && defenders.TryOccupy(this))
+        {
+            CivUtility.World.pressure.Record(previousOwner, Faction, defendersBefore, true);
+            CivUtility.World.pressure.Record(Faction, previousOwner, attackersBefore - occupationSurvivors, false);
+            GoHome();
+            return;
+        }
+        if (attackersWon && warAim != WarAim.Protect)
         {
             float lootShare = Mathf.Min(1f, pawns.Count * 0.1f);
             food += defenders.TakeFood(defenders.food * lootShare);
             defenders.stock.MoveShareTo(cargo, lootShare);
         }
-        CivUtility.World.Chronicle((attackersWon ? "RimCiv.Chronicle.WarWon" : "RimCiv.Chronicle.WarLost").Translate(Faction.Name, defenders.parent.Label, defenders.Population));
-        if (defenders.IsHamlet)
+        CivUtility.World.Chronicle((attackersWon && warAim == WarAim.Protect ? "RimCiv.Chronicle.Protected" : attackersWon ? "RimCiv.Chronicle.WarWon" : "RimCiv.Chronicle.WarLost").Translate(Faction.Name, defenders.parent.Label, defenders.Population));
+        if (defenders.IsHamlet && attackersWon && warAim == WarAim.Protect)
+        {
+            Find.LetterStack.ReceiveLetter(defenders.parent.Label,
+                "RimCiv.Chronicle.Protected".Translate(Faction.Name, defenders.parent.Label, defenders.Population),
+                LetterDefOf.NegativeEvent, defenders.parent);
+        }
+        else if (defenders.IsHamlet)
         {
             string key = attackersWon ? "RimCiv.Letter.HamletSacked" : "RimCiv.Letter.HamletHeld";
             Find.LetterStack.ReceiveLetter((key).Translate(defenders.parent.Label),
@@ -743,6 +863,12 @@ public partial class Band : WorldObject
     {
         Map map = (target as MapParent)?.Map;
         if (map == null)
+        {
+            GoHome();
+            return;
+        }
+        if (mission == BandMission.Raid && (!Faction.HostileTo(Faction.OfPlayer)
+            || CivUtility.World.HasTreaty(Faction, Faction.OfPlayer, t => t.preventsWar)))
         {
             GoHome();
             return;

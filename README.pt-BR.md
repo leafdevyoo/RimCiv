@@ -17,6 +17,12 @@ Tudo parte de uma regra:
 Mods como o Rim War fazem as bases crescerem com pontos e dinheiro. O RimCiv não: uma vila de 7 pessoas são 7
 pawns que você pode conhecer, enfrentar, resgatar ou recrutar, e ela só cresce se a terra alimentar mais gente.
 
+## Teste da comunidade
+
+Extraia o ZIP na pasta `Mods` do RimWorld. Confira se o caminho ficou `Mods/RimCiv/About/About.xml`. Ative Harmony antes de RimCiv e mantenha uma única cópia do mod ativa. Para experimentar numa campanha em andamento, carregue uma cópia do save. A remoção durante a campanha não é suportada.
+
+Abra o Censo e anote o nome da capital de uma facção vizinha. Volte depois de um inverno para ver como mudaram a população, os estoques e as rotas. Esta compilação é para RimWorld 1.6; o teste em partida das mudanças recentes está em andamento.
+
 ## O que o mod faz
 
 ### Comunidades
@@ -45,13 +51,12 @@ pawns que você pode conhecer, enfrentar, resgatar ou recrutar, e ela só cresce
   alimenta, alcança níveis mais altos e começa com paliçada. Perdê-la dói.
 - **Oficinas por era e por porte.** Qualquer vila faz arcos, porretes, lanças e roupas simples. Armas de fogo,
   armaduras, coletes e componentes exigem uma capital e a era da facção, e custam a receita real (um colete à
-  prova de balas leva tecido, aço e um componente). Por padrão, tecnologia espacial não se descobre numa forja de
-  vila: só as facções que já nascem nela, como o Império caído, a têm.
+  prova de balas leva tecido, aço e um componente). Equipamento espacial exige uma capital avançada.
 - **Pesquisa.** As capitais pesquisam a mesma árvore que você, no ritmo de um colono: seus melhores pesquisadores
   trabalham o dia todo na bancada, e a era seguinte custa o que custam seus projetos, inclusive os de mods. A
   pesquisa industrial exige capital de nível 3, e a espacial, nível 5. Uma facção grande e bem organizada sobe mais
   rápido que uma espalhada, e nada espera por você.
-- **Era espacial para todos** (opção, desligada por padrão). Qualquer facção, até uma tribo, continua aprendendo
+- **Era espacial para todos** (opção, ligada por padrão). Qualquer facção, até uma tribo, continua aprendendo
   como você e pode chegar à era espacial, fabricando na capital armas de carga, armaduras motorizadas e equipamento
   imperial, com plastaço e componentes avançados.
 - **Gente armada.** As bases entregam as armas e armaduras guardadas a quem pode lutar e trocam armas muito
@@ -151,7 +156,7 @@ Também acrescenta dois botões na barra inferior, um objeto de mundo para os ba
 |---|---|
 | Começo de um mundo novo: Escasso, Povoado ou Cheio | Escasso |
 | Facções se agrupam em territórios (mundos novos) | Ligado |
-| Todas as facções podem chegar à era espacial | Desligado |
+| Todas as facções podem chegar à era espacial | Ligado |
 | Velocidade de pesquisa da IA | 100% |
 | Facções constroem estradas | Ligado |
 | Gravar estatísticas do mundo (CSV diário para equilíbrio) | Desligado |
