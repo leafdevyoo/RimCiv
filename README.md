@@ -1,5 +1,7 @@
 # RimCiv
 
+**Public playtest for RimWorld 1.6.** RimCiv is a solo project, and I’d love your help testing longer campaigns. If something feels off, please tell me what happened and what you hoped would happen. Candid, considerate feedback is welcome. Please test on a copy of your save. [Get the community beta and read the save-size notice](https://github.com/leafdevyoo/RimCiv/tree/beta-comunidade).
+
 *A living world for RimWorld 1.6, made of real people.*
 
 [Português](README.pt-BR.md)
