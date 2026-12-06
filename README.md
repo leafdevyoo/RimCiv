@@ -8,13 +8,15 @@ No RimCiv, uma vila que envia quatro combatentes para a guerra passa a ter quatr
 
 É ao longo dos anos que essas mudanças ficam mais visíveis. As facções pesquisam, abrem estradas, formam alianças e disputam território. Uma derrota pode enfraquecer uma comunidade por mais de um inverno. Uma rota de abastecimento pode sustentar uma cidade inteira.
 
-### Sobre a beta
+### Beta aberta para testes
 
 Esta versão foi compilada para **RimWorld 1.6** e requer **Harmony**, carregado antes do RimCiv. É um projeto amplo, com sistemas que interagem durante anos de simulação. Ainda há erros e situações de balanceamento que só aparecem numa partida real.
 
 Se algo der errado, por favor, relatem. Digam **o que aconteceu, o que vocês esperavam que acontecesse e quais mods estavam ativos**. Se puderem incluir o log ou um save de pouco antes do problema, isso ajuda muito a reproduzi-lo. Relatos de campanhas que funcionaram bem também são bem-vindos: eles ajudam a identificar o que vale preservar enquanto o restante é corrigido.
 
-Obrigado a quem dedicar parte de uma campanha ao RimCiv. Críticas sinceras são bem-vindas. Peço apenas um pouco de paciência com a beta e, sempre que possível, detalhes que me ajudem a melhorar a próxima versão.
+Desenvolvo o RimCiv sozinho. Por mais que eu teste, cada colônia, mapa e combinação de mods pode revelar algo que passou despercebido nas minhas partidas. Se alguma coisa te frustrar, pode dizer com franqueza. Peço só um pouco de gentileza na avaliação. Saber em que momento o jogo perdeu a graça para você, ou que decisão de uma facção pareceu estranha, já me dá algo concreto para investigar.
+
+Obrigado por dedicar parte da sua campanha a este teste e por me contar como foi.
 
 **Leaf Dev**
 
