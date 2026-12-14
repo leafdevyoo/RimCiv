@@ -52,7 +52,7 @@ public static class BandBattle
         attackersWon = attackers.fighters.Count > 0 && attackerShare >= defenderShare;
     }
 
-    private static float Power(Pawn pawn)
+    internal static float Power(Pawn pawn)
     {
         int shooting = pawn.skills?.GetSkill(SkillDefOf.Shooting)?.Level ?? 0;
         int melee = pawn.skills?.GetSkill(SkillDefOf.Melee)?.Level ?? 0;

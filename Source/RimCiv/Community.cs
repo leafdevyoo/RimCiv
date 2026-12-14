@@ -486,6 +486,8 @@ public partial class Community : WorldObjectComp
             return;
         }
         int leaving = Mathf.Clamp(Population / 3, 3, 6);
+        while (leaving >= 3 && !CanFoundWith(leaving)) leaving--;
+        if (leaving < 3) return;
         if (CivUtility.SettlementsOf(Faction) >= 20)
         {
             return;
@@ -539,7 +541,7 @@ public partial class Community : WorldObjectComp
     /// <summary>Settlers for a new regional seat: the best land near the towns that need one.</summary>
     private bool TryFoundSeat(int leaving)
     {
-        if (!SeatWanted(out PlanetTile heart))
+        if (!SeatWanted(out PlanetTile heart) || !CanFoundWith(leaving))
         {
             return false;
         }
@@ -599,13 +601,16 @@ public partial class Community : WorldObjectComp
         if (OwnWarband == 0) return;
         WarAim aim = FactionStrategy.Aim(Faction);
         int warbandSize = ArmyAvailable;
+        float campaignPower = CampaignPowerEstimate();
+        float risk = CivUtility.World.pressure.DefensiveRisk(Faction, Population);
+        float caution = FactionStrategy.Caution(Temperament.Of(Faction).war, risk);
         Community target = CivUtility.Communities
             .Where(c => c.seeded && c.Faction != Faction && Faction.HostileTo(c.Faction)
                         && (aim != WarAim.Protect || FactionStrategy.Threatens(c.Faction, Faction))
-                        && c.Workers.Count() * c.WallBonus <= warbandSize * 1.5f
                         && (c.IsHamlet || CivUtility.SettlementsOf(c.Faction) > 1) && !CivUtility.World.HasTreaty(Faction, c.Faction, t => t.preventsWar)
                         && Find.WorldGrid.ApproxDistanceInTiles(Tile, c.Tile) < 30f)
             .Where(c => Find.WorldReachability.CanReach(Tile, c.Tile))
+            .Where(c => FactionStrategy.CanWin(campaignPower, c, caution))
             .OrderByDescending(c => FactionStrategy.Priority(this, c, aim))
             .FirstOrDefault();
         if (target != null)

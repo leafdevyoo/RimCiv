@@ -36,6 +36,25 @@ public static class FactionStrategy
                 CivUtility.World.HasTreaty(us, victim, t => t.defensive)));
     }
 
+    // Risk rises after real losses; aggressive temperaments take more chances, never a free army.
+    internal static float Caution(float warTemperament, float recentRisk)
+    {
+        return Mathf.Clamp(1.15f / Mathf.Sqrt(Mathf.Max(0.25f, warTemperament)), 1f, 1.6f)
+            + 0.5f * Mathf.Clamp01(recentRisk);
+    }
+
+    internal static bool CanWin(float attackingPower, Community target, float caution)
+    {
+        float walls = target.WallBonus;
+        float defenders = target.Workers.Sum(p => BandBattle.Power(p) * target.BattlePower(p));
+        // The existing off-map resolver applies walls on both sides and a 25% defence advantage.
+        // Count known allied relief already at the target, just as Band.DefendingSide does.
+        defenders += Find.WorldObjects.AllWorldObjects.OfType<Band>()
+            .Where(b => b.mission == BandMission.Aid && b.target == target.parent && b.Tile == target.Tile)
+            .SelectMany(b => b.pawns).Sum(p => BandBattle.Power(p) * target.BattlePower(p));
+        return attackingPower > 0f && attackingPower >= defenders * walls * walls * 1.25f * caution;
+    }
+
     public static float Priority(Community origin, Community target, WarAim aim)
     {
         float distance = Find.WorldGrid.ApproxDistanceInTiles(origin.Tile, target.Tile);

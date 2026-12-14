@@ -164,6 +164,10 @@ public partial class Community
             float ticks = workers.Count * WorkTicksPerDay * efficiency;
             // Researchers spend the whole day at the bench, like a colonist assigned to research.
             float researchTicks = Researching ? ResearcherCount(workers.Count) * WorkTicksPerDay * efficiency : 0f;
+            // An AI seat cannot study its way out of starvation: release bench hours as stores fall.
+            // Do not change the player's hamlet policies.
+            if (!IsHamlet && !Faction.IsPlayer)
+                researchTicks *= Mathf.Clamp01(FoodDays / Mathf.Max(1f, ReserveFoodDays));
             if (researchTicks > 0f && !IsHamlet && !Faction.IsPlayer && WallCellsLeft > 0f
                 && WallMaterial != null && stock.Count(WallMaterial) >= MaterialPerWallCell)
             {

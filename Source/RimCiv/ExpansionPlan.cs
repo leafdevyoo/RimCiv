@@ -40,7 +40,9 @@ public static class ExpansionPlan
         {
             return ExpansionGoal.Land;
         }
-        if (own.Average(c => c.FoodDays) < LowFoodDays)
+        // Weight reserves by real nutrition needs; an empty little outpost must not count as a capital.
+        float need = own.Sum(c => c.DailyNeed);
+        if (need > 0f && own.Sum(c => c.food) / need < LowFoodDays)
         {
             return ExpansionGoal.Food;
         }
@@ -141,7 +143,11 @@ public static class ExpansionPlan
     {
         TileProfile land = TileProfile.Get(tile);
         bool wildFeedsThem = WildFoodPerDay(land) >= settlers * Community.AdultNutritionPerDay;
+        // The source must survive the departure too. Tests and regional-seat selection share this rule.
+        if (!parent.CanFoundWith(settlers)) return false;
         float packedDays = Mathf.Min(CarriedFoodDays, parent.food / (settlers * Community.AdultNutritionPerDay));
+        float travelDays = Find.WorldGrid.TraversalDistanceBetween(parent.Tile, tile) * Band.TicksPerTile * 1.5f / GenDate.TicksPerDay;
+        packedDays = Mathf.Max(0f, packedDays - travelDays);
         bool cropInTime = land.HasCrop && land.canSow[land.CurrentTwelfth]
             && land.cropGrowDays + ClearingDays <= packedDays;
         if (LandCapacity.Capacity(tile) >= settlers && (wildFeedsThem || cropInTime))
@@ -150,10 +156,10 @@ public static class ExpansionPlan
         }
         // Use the same dispatch interval, food share and range as the relief caravans.
         float dailyNeed = settlers * Community.AdultNutritionPerDay;
-        float remainingStores = parent.food - packedDays * dailyNeed;
-        float remainingNeed = Mathf.Max(Community.AdultNutritionPerDay, parent.DailyNeed - dailyNeed);
+        float remainingStores = parent.food - CarriedFoodDays * dailyNeed;
+        float remainingNeed = Mathf.Max(Community.AdultNutritionPerDay, parent.DailyNeed - settlers * Community.ChildNutritionPerDay);
         float deficit = Mathf.Max(0f, dailyNeed - WildFoodPerDay(land));
-        return parent.Workers.Count() >= settlers + 6 && packedDays >= 10f
+        return parent.Laborers.Count() >= settlers + 6 && packedDays >= 10f
             && remainingStores >= remainingNeed * 30f
             && remainingStores * 0.3f >= deficit * (10f + CivUtility.World.FoodRisk(parent.Faction, tile))
             && Find.WorldGrid.ApproxDistanceInTiles(parent.Tile, tile) < 35f;
