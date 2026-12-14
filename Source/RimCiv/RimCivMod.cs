@@ -90,7 +90,7 @@ public class RimCivMod : Mod
     public RimCivMod(ModContentPack content) : base(content)
     {
         Settings = GetSettings<RimCivSettings>();
-        new Harmony("rimciv.core").PatchAll();
+        new Harmony("rimciv.core").PatchAll(typeof(RimCivMod).Assembly);
         // A test run stops dead if its window loses focus. Only ever set in a test's own data folder.
         if (GenCommandLine.CommandLineArgPassed("rimcivtest") || GenCommandLine.CommandLineArgPassed("rimcivload"))
         {
