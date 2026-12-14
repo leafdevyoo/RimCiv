@@ -76,7 +76,7 @@ public static class ExpansionPlan
         while (queue.Count > 0)
         {
             var (tile, travel) = queue.Dequeue();
-            if (travel >= MinTravelTiles && Rand.Chance(SampledShare) && CivUtility.IsGoodSite(tile) && CanSupport(parent, tile, settlers))
+            if (travel >= MinTravelTiles && Rand.Chance(SampledShare) && CivUtility.IsGoodSite(tile) && CanSupport(parent, tile, settlers, travel))
             {
                 found++;
                 float score = Score(tile, travel, parent.Faction, settlers, wanted) + Rand.Value * 0.3f;
@@ -139,15 +139,23 @@ public static class ExpansionPlan
     }
 
     /// <summary>Settlers carry food for a while. They need game enough to live on, or a crop in before it runs out.</summary>
-    internal static bool CanSupport(Community parent, PlanetTile tile, int settlers)
+    internal static bool CanSupport(Community parent, PlanetTile tile, int settlers, int travelTiles = -1)
     {
         TileProfile land = TileProfile.Get(tile);
         bool wildFeedsThem = WildFoodPerDay(land) >= settlers * Community.AdultNutritionPerDay;
         // The source must survive the departure too. Tests and regional-seat selection share this rule.
         if (!parent.CanFoundWith(settlers)) return false;
         float packedDays = Mathf.Min(CarriedFoodDays, parent.food / (settlers * Community.AdultNutritionPerDay));
-        float travelDays = Find.WorldGrid.TraversalDistanceBetween(parent.Tile, tile) * Band.TicksPerTile * 1.5f / GenDate.TicksPerDay;
-        packedDays = Mathf.Max(0f, packedDays - travelDays);
+        // Reuse the BFS distance during the site search; regional seats need a separate distance check.
+        if (travelTiles < 0)
+        {
+            if (!Find.WorldReachability.CanReach(parent.Tile, tile)) return false;
+            travelTiles = Find.WorldGrid.TraversalDistanceBetween(parent.Tile, tile);
+        }
+        if (travelTiles < 0) return false;
+        float travelDays = travelTiles * Band.TicksPerTile * 1.5f / GenDate.TicksPerDay;
+        if (travelDays >= packedDays) return false;
+        packedDays -= travelDays;
         bool cropInTime = land.HasCrop && land.canSow[land.CurrentTwelfth]
             && land.cropGrowDays + ClearingDays <= packedDays;
         if (LandCapacity.Capacity(tile) >= settlers && (wildFeedsThem || cropInTime))
