@@ -177,15 +177,11 @@ public class TileProfile
             return;
         }
         float bestPerDay = 0f;
-        foreach (ThingDef def in DefDatabase<ThingDef>.AllDefsListForReading)
+        foreach (ThingDef def in EconomyDefs.Crops)
         {
             PlantProperties plant = def.plant;
-            ThingDef food = plant?.harvestedThingDef;
-            if (food == null || plant.IsTree || !plant.Sowable || !plant.sowTags.Contains("Ground") || plant.harvestAfterGrowth > 0f
-                || plant.fertilityMin > fertility || !food.IsNutritionGivingIngestible || !food.ingestible.HumanEdible)
-            {
-                continue;
-            }
+            ThingDef food = plant.harvestedThingDef;
+            if (plant.fertilityMin > fertility) continue;
             float rate = fertility * plant.fertilitySensitivity + (1f - plant.fertilitySensitivity);
             float days = plant.growDays / Mathf.Max(rate, 0.05f);
             if (days > growingDaysPerYear)
@@ -273,9 +269,7 @@ public class TileProfile
         }
 
         // Same pick as GenStep_ScatterLumpsMineable: lumps by commonality, which live inside rock.
-        var deposits = DefDatabase<ThingDef>.AllDefsListForReading
-            .Where(d => d.building != null && d.building.isResourceRock && d.building.mineableThing != null && d.building.mineableScatterCommonality > 0f)
-            .ToList();
+        var deposits = EconomyDefs.Deposits;
         float totalCommonality = deposits.Sum(d => d.building.mineableScatterCommonality);
         float lumps = OreLumpsPerMap * Mathf.Clamp01(rockShare * 2f);
         Rand.PushState(tile.tileId * 31 + 7);

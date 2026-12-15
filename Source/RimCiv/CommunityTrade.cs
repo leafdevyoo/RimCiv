@@ -24,7 +24,7 @@ public partial class Community
 
     private int lastMerchantTick = -999999;
 
-    private IEnumerable<ThingDef> RawMaterials => stock.items.Keys.Where(d => !TechGoods.IsManufactured(d) && d != ThingDefOf.Silver).ToList();
+    private IEnumerable<ThingDef> RawMaterials => stock.items.Keys.Where(EconomyDefs.IsRaw);
 
     private float MaterialsValueAvailable => RawMaterials.Sum(d => stock.Count(d) * d.BaseMarketValue);
 
@@ -206,9 +206,5 @@ public static class TechGoods
 {
     public static List<ThingDef> For(TechLevel tech) => Workshop.Catalogue(tech);
 
-    public static bool IsManufactured(ThingDef def)
-    {
-        return def.IsWeapon || def.IsApparel || def.IsMedicine || def == ThingDefOf.Cloth || def == ThingDefOf.Beer
-               || def == ThingDefOf.ComponentIndustrial || def == ThingDefOf.ComponentSpacer;
-    }
+    public static bool IsManufactured(ThingDef def) => EconomyDefs.IsManufactured(def);
 }

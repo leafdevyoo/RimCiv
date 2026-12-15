@@ -126,7 +126,7 @@ public partial class Community
             return;
         }
         // A pasture raises any grazing herd beast for meat and leather; anyone else only wants pack animals.
-        var kinds = land.biome.AllWildAnimals.Where(k => (k.RaceProps.packAnimal || (pasture && k.RaceProps.herdAnimal && k.RaceProps.Eats(FoodTypeFlags.Plant)))
+        var kinds = land.biome.AllWildAnimals.Where(k => EconomyDefs.HerdCandidate(k.RaceProps, pasture)
                                                           && land.biome.CommonalityOfAnimal(k) > 0f).ToList();
         if (!kinds.TryRandomElementByWeight(k => land.biome.CommonalityOfAnimal(k), out PawnKindDef kind))
         {

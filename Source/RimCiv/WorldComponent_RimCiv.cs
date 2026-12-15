@@ -258,6 +258,8 @@ public class WorldComponent_RimCiv : WorldComponent
 
     public IEnumerable<(Pawn pawn, Community holder)> AllCaptives => CivUtility.Communities.SelectMany(c => c.captives.Select(p => (p, c)));
 
+    private bool economyReported;
+
     private void DailyWorld()
     {
         Capitals.Daily();
@@ -272,6 +274,11 @@ public class WorldComponent_RimCiv : WorldComponent
         traffic.Daily();
         Community.DailyImmigration();
         recentClashes.RemoveAll(c => c.expires <= Find.TickManager.TicksGame);
+        if (!economyReported && RimCivMod.Settings.recordStats)
+        {
+            economyReported = true;
+            EconomyReport.Write();
+        }
         WorldStats.EndOfDay();
         Decisions.Flush();
     }

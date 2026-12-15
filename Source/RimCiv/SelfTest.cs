@@ -106,6 +106,7 @@ public static class SelfTest
         {
             ConfigureDemography();
             CheckRelief();
+            CheckMaterials();
             Log.Message(Line($"start: {days} days, {CivUtility.Communities.Count} communities, world pop {CivUtility.WorldPopulation}"));
             Census("day0");
             CheckHomelands();
@@ -274,6 +275,7 @@ public static class SelfTest
         {
             ConfigureDemography();
             CheckRelief();
+            CheckMaterials();
             int loaded = CountPeople();
             if (GenCommandLine.TryGetCommandLineArg("rimcivexpected", out string argExpected)
                 && int.TryParse(argExpected, out int expected) && loaded != expected)
@@ -901,6 +903,15 @@ public static class SelfTest
         rallied = lead.MarchOn(target, lead.ArmyAvailable);
         var coming = Find.WorldObjects.AllWorldObjects.OfType<Band>().Where(b => b.mission == BandMission.Rally && b.Faction == lead.Faction).ToList();
         Log.Message(Line($"rally march: {rallied?.pawns.Count} at the muster, {coming.Sum(b => b.pawns.Count)} walking in from {coming.Count} places, marches in {rallied?.DaysToArrive:0.0} days"));
+    }
+
+    private static void CheckMaterials()
+    {
+        if (!EconomyDefs.IsRaw(ThingDefOf.WoodLog) || EconomyDefs.IsRaw(ThingDefOf.Silver) ||
+            EconomyDefs.IsRaw(ThingDefOf.ComponentIndustrial) || EconomyDefs.IsRaw(ThingDefOf.Cloth) ||
+            EconomyDefs.IsOre(ThingDefOf.WoodLog) || EconomyDefs.IsManufactured(ThingDefOf.WoodLog))
+            throw new InvalidOperationException("Workshop material classification failed");
+        Log.Message(Line("MATERIALS wood, currency and manufactured goods OK"));
     }
 
     private static void CheckRelief()

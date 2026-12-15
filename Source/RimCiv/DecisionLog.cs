@@ -15,7 +15,7 @@ internal sealed class DecisionLog
     private readonly string session = Guid.NewGuid().ToString("N").Substring(0, 12);
     private bool failed;
 
-    private static string Quote(string text) => "\"" + (text ?? "").Replace("\"", "\"\"").Replace("\n", " ").Replace("\r", " ") + "\"";
+    internal static string Quote(string text) => "\"" + (text ?? "").Replace("\"", "\"\"").Replace("\n", " ").Replace("\r", " ") + "\"";
 
     internal static float EdibleNutrition(Stockpile stock)
     {

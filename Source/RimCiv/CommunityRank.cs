@@ -154,7 +154,7 @@ public partial class Community
 
     /// <summary>Raw materials, plus the cloth and components a capital's workshops build armour and guns from.</summary>
     private IEnumerable<ThingDef> TributeGoods => stock.items.Keys
-        .Where(d => d != ThingDefOf.Silver && (!TechGoods.IsManufactured(d) || d == ThingDefOf.Cloth || d == ThingDefOf.ComponentIndustrial || d == ThingDefOf.ComponentSpacer))
+        .Where(d => EconomyDefs.IsRaw(d) || d == ThingDefOf.Cloth || d == ThingDefOf.ComponentIndustrial || d == ThingDefOf.ComponentSpacer)
         .ToList();
 
     /// <summary>Raw materials this place can send away and still build what it is building.</summary>
