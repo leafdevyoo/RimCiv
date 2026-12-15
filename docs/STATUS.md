@@ -2,6 +2,9 @@
 
 ## 2026-12-15 · Integração / Integration
 
+- **PT-BR** · Após `8a25287`, o único conflito foi no README. Mantivemos a apresentação, o convite em inglês e links para os dois guias. A DLL coincide com `ea4d9b4`. A 1.7 continua experimental.
+- **EN** · After `8a25287`, only the README conflicted. We retained the project overview, English playtest invitation and links to both guides. The DLL matches `ea4d9b4`. Version 1.7 remains experimental.
+
 - **PT-BR** · Base de testes `36a7075` e main `24c8688`. Os dois ZIPs da 1.6 saíram do índice. A beta continua disponível em `beta-comunidade`, onde conferimos o arquivo de download. A integração preserva a DLL pública da beta. Sem novas simulações. Próxima etapa após a integração é avaliar as propostas demográficas do autor.
 - **EN** · Test baseline `36a7075` and main `24c8688`. Both 1.6 ZIPs were untracked. We verified the download archive on `beta-comunidade`. Integration retains the public beta DLL. No new simulations were run. Next, review the author's demographic proposals after integration.
 

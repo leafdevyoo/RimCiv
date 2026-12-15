@@ -1,5 +1,9 @@
 **ATENÇÃO — Os saves do RimCiv podem crescer bastante e chegar à casa dos gigabytes.** O mod mantém no arquivo da partida os moradores das comunidades simuladas, seus vínculos familiares e o estado dos grupos que viajam pelo mundo. Em campanhas longas, isso pode aumentar os tempos de salvamento e carregamento, além de exigir mais processamento durante o jogo. Estou trabalhando para reduzir esse impacto. **Se quiser testar o mod em uma campanha em andamento, faça uma cópia do save antes de ativá-lo.**
 
+[Guia em português](README.pt-BR.md) · [English guide](GUIDE-EN.md)
+
+**Public playtest for RimWorld 1.6.** I develop RimCiv solo and welcome feedback on longer campaigns. Please test on a copy of your save and tell me what happened and what you expected. [Get the community beta and read the save-size notice](https://github.com/leafdevyoo/RimCiv/tree/beta-comunidade). RimWorld 1.7 support remains experimental.
+
 ![Ilustração promocional de expansão e confronto no mapa do RimCiv](RimCiv-capa.jpg)
 
 ## RimCiv — Um mundo vivo para RimWorld 1.6
