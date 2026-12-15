@@ -4,6 +4,10 @@
 
 Antes de editar, leia [docs/STATUS.md](docs/STATUS.md), confira `git status -sb`, o histórico e a branch remota. O projeto é o mod **RimCiv** (`rimciv.core`, MIT), em [leafdevyoo/RimCiv](https://github.com/leafdevyoo/RimCiv). Trabalhe em `teste-ia-1.7` durante a validação. Preserve `main`, `beta-comunidade` e alterações locais. Use a autenticação existente. Mantenha segredos, dados de conta e caminhos pessoais fora dos commits.
 
+O VS Code e o ChatGPT devem usar a mesma pasta de desenvolvimento, a raiz indicada por `git rev-parse --show-toplevel` neste repositório. Confirme o endereço de `origin`, execute `git fetch origin` e compare `git rev-list --left-right --count HEAD...origin/teste-ia-1.7` (locais, remotos). Confira os commits e as edições pendentes antes de integrar. A pasta `RimCiv-Testes` é uma referência histórica somente para leitura. Edite o código na raiz oficial e trate `test-build-*`, `test-runs/` e as instalações em `Mods` como saídas ou ambientes de teste.
+
+Após uma interrupção, confira os processos, o relatório, o log e o último save concluído antes de retomar. Se o log indicar falta de memória, verifique a margem de memória comprometida do Windows e o espaço livre no disco do sistema antes de iniciar o jogo novamente. Preserve o perfil que falhou e faça a nova tentativa em outro perfil descartável.
+
 Após cada etapa, atualize **docs/STATUS.md** em português e inglês com a base, mudanças, evidências, limitações e próxima ação. Faça commits pequenos e reversíveis. Mantenha a arquitetura modular, a compatibilidade de saves e a documentação bilíngue. Priorize estabilidade e qualidade da simulação. Deixe decisões conceituais e avaliação da jogabilidade para o autor.
 
 ### Mundo vivo
@@ -24,6 +28,10 @@ Após cada etapa, atualize **docs/STATUS.md** em português e inglês com a base
 ## Continuity (EN)
 
 Read [docs/STATUS.md](docs/STATUS.md) and inspect Git before editing. Work on `teste-ia-1.7` during validation. Protect local changes, `main` and `beta-comunidade`. Use existing authentication, keep personal data private and make small reversible commits. Update the bilingual status after each step with evidence, limits and next actions. Keep code modular and saves compatible.
+
+Use the same development folder in VS Code and ChatGPT, the root reported by `git rev-parse --show-toplevel` in this repository. Verify the `origin` URL, run `git fetch origin` and compare `git rev-list --left-right --count HEAD...origin/teste-ia-1.7` (local, remote). Review commits and pending edits before integration. Keep `RimCiv-Testes` as a read-only historical reference. Edit the official source tree and treat `test-build-*`, `test-runs/` and installations in `Mods` as outputs or test environments.
+
+After an interruption, check running processes, the report, log and last completed save. After an out-of-memory error, check Windows commit headroom and free space on the system drive before restarting the game. Preserve the failed profile and retry in a new disposable profile.
 
 Every resident is a real pawn. Grow through births, transfer migrants and account for deaths. Base faction decisions on actual people, supplies, transport, geography, technology and diplomacy. Watch small towns, deserts, capitals, trade routes and specialization. Allow consequential wars and peace. Prioritize stability over new features and leave design decisions and playtesting to the author.
 
