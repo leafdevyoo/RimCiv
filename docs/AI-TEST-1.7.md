@@ -87,8 +87,11 @@ mods. With `--decisions`, the summary uses only the latest session in that file.
 
 **PT-BR** · Passe o caminho do CSV gerado por “Gravar estatísticas do mundo”. O relatório só lê o arquivo.
 Usa os últimos dias disponíveis, substitui dias repetidos na recarga e ignora uma linha final incompleta.
-`hungryDays` conta dias com pelo menos uma comunidade com fome. As colunas de 15 e 30 dias comparam
-estoque e consumo agregados nesses dias. Isso não comprova que exista um fornecedor ao alcance.
+O relatório conta dias com ao menos uma comunidade com `hungryDays` positivo. Na comunidade esse
+contador sobe um dia quando o estoque não cobre o consumo e cai um por dia de alimentação suficiente,
+até zero. Pode continuar positivo durante a recuperação. Uma alta entre avaliações consecutivas da mesma
+vila sinaliza nova falta. As colunas de 15 e 30 dias comparam estoque e consumo agregados nesses dias.
+Isso não comprova que exista um fornecedor ao alcance.
 `recordedSupplySent` soma o campo histórico de despachos, que não cobre todo socorro emergencial nem atesta entregas.
 
 No Censo → Abastecimento, confira a busca, filtro, rolagem, salto ao mapa e textos em ambas as línguas.
@@ -100,8 +103,11 @@ unidade de nutrição. A coluna em trânsito inclui Supply e Tribute diretos, su
 Após recarregar, aguarde a avaliação diária. Comércio, entrepostos e especialistas têm regras próprias.
 
 **EN** · Pass the CSV path from world statistics. This read-only report uses the latest available days,
-replaces replayed days and skips a partial trailing row. Hunger days count days with any hungry town.
-The 15/30-day columns compare aggregate stock to demand on those days. They cannot establish reachability.
+replaces replayed days and skips a partial trailing row. Hunger days count days with at least one town
+whose `hungryDays` counter is positive. The counter rises by one when stores cannot cover consumption
+and falls by one on adequately fed days, down to zero. It can stay positive during recovery. An increase
+between consecutive checks for the same town indicates a new shortfall. The 15/30-day columns compare
+aggregate stock to demand on those days. They cannot establish reachability.
 Recorded supply dispatches omit some emergency relief and do not prove delivery.
 
 Check search, filters, scrolling, map jumps and both languages in Census → Food supply. The last decision
