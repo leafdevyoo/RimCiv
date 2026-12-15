@@ -518,7 +518,9 @@ public static class SelfTest
     /// <summary>How clustered the factions came out: whether each settlement's nearest neighbour is its own kind.</summary>
     private static void CheckHomelands()
     {
-        var settlements = Find.WorldObjects.Settlements.Where(s => s.Faction != null && !s.Faction.IsPlayer).ToList();
+        var surface = Find.WorldGrid.Surface;
+        var onSurface = Find.WorldObjects.Settlements.Where(s => s.Tile.Layer == surface).ToList();
+        var settlements = onSurface.Where(s => s.Faction != null && !s.Faction.IsPlayer).ToList();
         int ownNearest = 0;
         var ownDistances = new List<float>();
         foreach (Settlement settlement in settlements)
@@ -542,7 +544,6 @@ public static class SelfTest
         int inReach = CivUtility.Communities.Count(c => !c.IsHamlet && !c.IsCapital && Capitals.Of(c.Faction) is Community cap && Find.WorldGrid.ApproxDistanceInTiles(c.Tile, cap.Tile) <= cap.Profile.pullRange);
         int towns = CivUtility.Communities.Count(c => !c.IsHamlet && !c.IsCapital);
         // Land nobody lives near: a sample of settleable tiles more than 15 tiles from any settlement.
-        var surface = Find.WorldGrid.Surface;
         var sample = new List<PlanetTile>();
         for (int i = 0; i < surface.TilesCount && sample.Count < 1500; i += 37)
         {
@@ -552,9 +553,9 @@ public static class SelfTest
                 sample.Add(tile);
             }
         }
-        var all = Find.WorldObjects.Settlements.Select(s => s.Tile).ToList();
+        var all = onSurface.Select(s => s.Tile).ToList();
         int empty = sample.Count(t => all.All(s => Find.WorldGrid.ApproxDistanceInTiles(t, s) > 15f));
-        var imperial = Find.WorldObjects.Settlements.Where(s => s.Faction != null && !s.Faction.def.royalTitleTags.NullOrEmpty()).ToList();
+        var imperial = settlements.Where(s => !s.Faction.def.royalTitleTags.NullOrEmpty()).ToList();
         if (imperial.Count > 1)
         {
             float spread = imperial.Average(s => imperial.Where(o => o != s).Min(o => Find.WorldGrid.ApproxDistanceInTiles(s.Tile, o.Tile)));

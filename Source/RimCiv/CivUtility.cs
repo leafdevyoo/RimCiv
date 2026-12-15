@@ -106,11 +106,16 @@ public static class CivUtility
 
     public static Community NearestCommunityOf(Faction faction, PlanetTile tile)
     {
+        // A destroyed home can lose its tile reference before its residents return.
+        if (!tile.Valid)
+        {
+            return Communities.FirstOrDefault(c => c.Faction == faction && c.Tile.Layer == Find.WorldGrid.Surface);
+        }
         Community best = null;
         float bestDistance = float.MaxValue;
         foreach (Community community in Communities)
         {
-            if (community.Faction == faction)
+            if (community.Faction == faction && community.Tile.Layer == tile.Layer)
             {
                 float distance = Find.WorldGrid.ApproxDistanceInTiles(tile, community.Tile);
                 if (distance < bestDistance)
@@ -129,7 +134,7 @@ public static class CivUtility
         float bestDistance = float.MaxValue;
         foreach (Map map in Find.Maps)
         {
-            if (map.IsPlayerHome)
+            if (map.IsPlayerHome && map.Tile.Layer == tile.Layer)
             {
                 float distance = Find.WorldGrid.ApproxDistanceInTiles(tile, map.Tile);
                 if (distance < bestDistance)
@@ -155,7 +160,7 @@ public static class CivUtility
         }
         foreach (Settlement settlement in Find.WorldObjects.Settlements)
         {
-            if (Find.WorldGrid.ApproxDistanceInTiles(tile, settlement.Tile) < MinDistanceBetweenSettlements)
+            if (settlement.Tile.Layer == tile.Layer && Find.WorldGrid.ApproxDistanceInTiles(tile, settlement.Tile) < MinDistanceBetweenSettlements)
             {
                 return false;
             }
@@ -284,7 +289,7 @@ public static class CivUtility
     private static bool CanRaid(Community community, Map map)
     {
         Faction faction = community.Faction;
-        return !community.IsHamlet && !faction.IsPlayer && faction.HostileTo(Faction.OfPlayer)
+        return community.Tile.Layer == map.Tile.Layer && !community.IsHamlet && !faction.IsPlayer && faction.HostileTo(Faction.OfPlayer)
                && (FactionStrategy.Aim(faction) != WarAim.Protect || FactionStrategy.Threatens(Faction.OfPlayer, faction))
                && !World.HasTreaty(faction, Faction.OfPlayer, t => t.preventsWar)
                && community.OwnWarband > 0 && community.ArmyAvailable >= 3

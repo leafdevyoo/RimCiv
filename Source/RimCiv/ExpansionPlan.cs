@@ -183,7 +183,7 @@ public static class ExpansionPlan
         float nearest = float.MaxValue;
         foreach (Settlement settlement in Find.WorldObjects.Settlements)
         {
-            if (which(settlement))
+            if (settlement.Tile.Layer == tile.Layer && which(settlement))
             {
                 nearest = Mathf.Min(nearest, Find.WorldGrid.ApproxDistanceInTiles(tile, settlement.Tile));
             }

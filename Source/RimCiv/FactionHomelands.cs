@@ -33,6 +33,12 @@ public static class Patch_FactionHomelands
         {
             return;
         }
+        // Ground routes and territory only apply on the surface. Leave Odyssey's
+        // space settlements to the game; tile IDs are local to a planet layer.
+        if (layer != world.grid.Surface || __result.Layer != layer)
+        {
+            return;
+        }
         // An empire of titles holds outposts across the planet, as in the base game.
         if (!faction.def.royalTitleTags.NullOrEmpty())
         {
@@ -42,8 +48,8 @@ public static class Patch_FactionHomelands
         float scale = WorldScale.For(world.info.planetCoverage);
         int minGap = Mathf.RoundToInt(MinGap * scale);
         int maxGap = Mathf.RoundToInt(MaxGap * scale);
-        List<Settlement> all = world.worldObjects.Settlements;
-        List<PlanetTile> own = all.Where(s => s.Faction == faction && s.Tile.Layer == layer).Select(s => s.Tile).ToList();
+        var all = world.worldObjects.Settlements.Where(s => s.Tile.Layer == layer).ToList();
+        List<PlanetTile> own = all.Where(s => s.Faction == faction).Select(s => s.Tile).ToList();
         if (own.Count == 0 || Rand.Chance(OutpostChance))
         {
             Scattered++;
