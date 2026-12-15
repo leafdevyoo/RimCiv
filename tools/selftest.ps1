@@ -3,6 +3,7 @@
 param(
     [string]$DataDir,
     [ValidateRange(1, 10000)][int]$Days = 30,
+    [switch]$Unlimited,
     [switch]$Observe,    # skip scripted interventions, export daily faction statistics
     [string[]]$ExtraMods = @(),
     [string]$ModsFrom,  # read an existing ModsConfig.xml or saved .rml list
@@ -89,6 +90,7 @@ if ($requested -contains 'torann.rimwar' -or $requested -contains 'helldan.econo
     throw "The list contains Rim War or Economics & Demography, incompatible with RimCiv."
 }
 
+if ($Unlimited) { $mode += " -rimcivunlimited" }
 $arguments = "$mode `"-savedatafolder=$DataDir`""
 if ($waylith) {
     # Waylith rotates a global Player.log even with an isolated save folder.

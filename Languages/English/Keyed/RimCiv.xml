@@ -4,6 +4,11 @@
   <RimCiv.Settings.BirthRate>Birth rate: {0}</RimCiv.Settings.BirthRate>
   <RimCiv.Settings.Expansion>AI expansion rate: {0}</RimCiv.Settings.Expansion>
   <RimCiv.Settings.War>AI war frequency: {0}</RimCiv.Settings.War>
+  <RimCiv.Settings.Initial>Initial population reference (new worlds): {0}</RimCiv.Settings.Initial>
+  <RimCiv.Settings.Limit>Limit world population growth</RimCiv.Settings.Limit>
+  <RimCiv.Settings.Warning>Unlimited growth can substantially increase save size and memory use and reduce TPS.</RimCiv.Settings.Warning>
+  <RimCiv.Unlimited>Unlimited</RimCiv.Unlimited>
+  <RimCiv.BlockedBirth>The world population limit prevented a birth. Raise or disable the limit in RimCiv settings.</RimCiv.BlockedBirth>
   <RimCiv.Settings.PopCap>World population limit: {0} per settlement</RimCiv.Settings.PopCap>
   <RimCiv.Settings.PopCapTip>Births stop once the world holds this many people times its number of settlements, so bigger worlds get more room. The land still limits each settlement. Each person adds about 21 KB to the save file.</RimCiv.Settings.PopCapTip>
   <RimCiv.Settings.WorldStart>How full a new world starts</RimCiv.Settings.WorldStart>

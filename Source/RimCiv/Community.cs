@@ -290,10 +290,6 @@ public partial class Community : WorldObjectComp
 
     private void Births()
     {
-        if (!CivUtility.World.CanHaveMorePeople)
-        {
-            return;
-        }
         float chance = 0.4f / GenDate.DaysPerYear * RimCivMod.Settings.birthRate;
         chance *= FoodDays >= 5f ? 0.5f + wellbeing : 0.15f;
         chance *= Population < Capacity ? 1f : 0.1f;
@@ -303,6 +299,11 @@ public partial class Community : WorldObjectComp
             Pawn father = mother.GetFirstSpouse();
             if (father == null || father.gender != Gender.Male || !residents.Contains(father) || !Rand.Chance(chance))
             {
+                continue;
+            }
+            if (!CivUtility.World.CanHaveMorePeople)
+            {
+                CivUtility.World.NotifyBlockedBirth();
                 continue;
             }
             Pawn baby = PopulationFactory.GenerateNewborn(mother, father);

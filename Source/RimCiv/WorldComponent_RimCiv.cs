@@ -87,10 +87,24 @@ public class WorldComponent_RimCiv : WorldComponent
     {
     }
 
-    public bool CanHaveMorePeople => CivUtility.WorldPopulation < CivUtility.WorldPopulationCap;
+    public int CountedPopulation => CivUtility.WorldPopulation + AwayCount +
+        Find.WorldObjects.AllWorldObjects.OfType<Band>().Where(b => b.mission != BandMission.Freed).Sum(b => b.pawns.Count);
+
+    public bool CanHaveMorePeople => !RimCivMod.Settings.limitGrowth || CountedPopulation < CivUtility.WorldPopulationCap;
+
+    private int lastLimitNotice = -GenDate.TicksPerDay * 10;
+
+    public void NotifyBlockedBirth()
+    {
+        int now = Find.TickManager.TicksGame;
+        if (now - lastLimitNotice < GenDate.TicksPerDay * 10) return;
+        lastLimitNotice = now;
+        Messages.Message("RimCiv.BlockedBirth".Translate(), MessageTypeDefOf.NeutralEvent);
+    }
 
     public override void ExposeData()
     {
+        Scribe_Values.Look(ref lastLimitNotice, "lastLimitNotice", -GenDate.TicksPerDay * 10);
         Scribe_Collections.Look(ref treaties, "treaties", LookMode.Deep);
         Scribe_Collections.Look(ref chronicle, "chronicle", LookMode.Value);
         Scribe_Collections.Look(ref away, "away", LookMode.Deep);

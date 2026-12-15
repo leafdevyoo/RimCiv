@@ -199,7 +199,7 @@ public class MainTabWindow_Civ : MainTabWindow
         var treaties = CivUtility.World.treaties;
 
         Text.Font = GameFont.Medium;
-        Widgets.Label(new Rect(rect.x, rect.y, rect.width, 32f), "RimCiv.Tab.Census".Translate(CivUtility.WorldPopulation, CivUtility.WorldPopulationCap));
+        Widgets.Label(new Rect(rect.x, rect.y, rect.width, 32f), "RimCiv.Tab.Census".Translate(CivUtility.World.CountedPopulation, RimCivMod.Settings.limitGrowth ? CivUtility.WorldPopulationCap.ToString() : "RimCiv.Unlimited".Translate().ToString()));
         Text.Font = GameFont.Small;
 
         var outRect = new Rect(rect.x, rect.y + 36f, rect.width, rect.height - 36f);

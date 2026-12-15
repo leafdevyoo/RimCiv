@@ -55,6 +55,8 @@ public class RimCivSettings : ModSettings
     public float expansionRate = 1f;
     public float warIntensity = 1f;
     public int peoplePerSettlement = 12;
+    public int initialPeople = 12;
+    public bool limitGrowth = true;
     public bool realDefenders = true;
     public bool realRaids = true;
     public bool worldRaidsOnly;
@@ -75,6 +77,11 @@ public class RimCivSettings : ModSettings
         Scribe_Values.Look(ref expansionRate, "expansionRate", 1f);
         Scribe_Values.Look(ref warIntensity, "warIntensity", 1f);
         Scribe_Values.Look(ref peoplePerSettlement, "peoplePerSettlement", 12);
+        if (Scribe.mode == LoadSaveMode.LoadingVars && Scribe.loader.curXmlParent["initialPeople"] == null)
+            initialPeople = peoplePerSettlement;
+        else
+            Scribe_Values.Look(ref initialPeople, "initialPeople", 12, forceSave: true);
+        Scribe_Values.Look(ref limitGrowth, "limitGrowth", true);
         Scribe_Values.Look(ref realDefenders, "realDefenders", true);
         Scribe_Values.Look(ref realRaids, "realRaids", true);
         Scribe_Values.Look(ref worldRaidsOnly, "worldRaidsOnly");
@@ -100,10 +107,15 @@ public class RimCivMod : Mod
 
     public override string SettingsCategory() => "RimCiv";
 
+    private Vector2 scroll;
+    private float contentHeight = 1000f;
+
     public override void DoSettingsWindowContents(Rect inRect)
     {
         var list = new Listing_Standard();
-        list.Begin(inRect);
+        var view = new Rect(0f, 0f, inRect.width - 20f, contentHeight);
+        Widgets.BeginScrollView(inRect, ref scroll, view);
+        list.Begin(new Rect(0f, 0f, view.width, 4000f));
         list.Label("RimCiv.Settings.WorldStart".Translate(), tooltip: "RimCiv.Settings.WorldStartTip".Translate());
         foreach (WorldStart start in System.Enum.GetValues(typeof(WorldStart)))
         {
@@ -123,7 +135,12 @@ public class RimCivMod : Mod
         Settings.birthRate = list.SliderLabeled("RimCiv.Settings.BirthRate".Translate(Settings.birthRate.ToStringPercent()), Settings.birthRate, 0.25f, 3f);
         Settings.expansionRate = list.SliderLabeled("RimCiv.Settings.Expansion".Translate(Settings.expansionRate.ToStringPercent()), Settings.expansionRate, 0f, 3f);
         Settings.warIntensity = list.SliderLabeled("RimCiv.Settings.War".Translate(Settings.warIntensity.ToStringPercent()), Settings.warIntensity, 0f, 3f);
-        Settings.peoplePerSettlement = (int)list.SliderLabeled("RimCiv.Settings.PopCap".Translate(Settings.peoplePerSettlement), Settings.peoplePerSettlement, 4f, 40f, 0.5f, "RimCiv.Settings.PopCapTip".Translate());
+        Settings.initialPeople = (int)list.SliderLabeled("RimCiv.Settings.Initial".Translate(Settings.initialPeople), Settings.initialPeople, 4f, 40f);
+        list.CheckboxLabeled("RimCiv.Settings.Limit".Translate(), ref Settings.limitGrowth, "RimCiv.Settings.Warning".Translate());
+        if (!Settings.limitGrowth)
+            list.Label("RimCiv.Settings.Warning".Translate());
+        else
+            Settings.peoplePerSettlement = (int)list.SliderLabeled("RimCiv.Settings.PopCap".Translate(Settings.peoplePerSettlement), Settings.peoplePerSettlement, 4f, 40f, 0.5f, "RimCiv.Settings.PopCapTip".Translate());
         list.CheckboxLabeled("RimCiv.Settings.RealDefenders".Translate(), ref Settings.realDefenders);
         list.CheckboxLabeled("RimCiv.Settings.RealRaids".Translate(), ref Settings.realRaids);
         list.CheckboxLabeled("RimCiv.Settings.WorldRaidsOnly".Translate(), ref Settings.worldRaidsOnly, "RimCiv.Settings.WorldRaidsOnlyTip".Translate());
@@ -132,6 +149,8 @@ public class RimCivMod : Mod
             Settings.homeRaidDays = list.SliderLabeled("RimCiv.Settings.HomeRaidDays".Translate(Settings.homeRaidDays.ToString("0")), Settings.homeRaidDays, 5f, 40f);
         }
         Settings.warRelief = list.SliderLabeled("RimCiv.Settings.WarRelief".Translate(Settings.warRelief.ToStringPercent()), Settings.warRelief, 0f, 1f, 0.5f, "RimCiv.Settings.WarReliefTip".Translate());
+        contentHeight = list.CurHeight + 16f;
         list.End();
+        Widgets.EndScrollView();
     }
 }

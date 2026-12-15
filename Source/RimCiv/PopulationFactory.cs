@@ -37,7 +37,7 @@ public static class PopulationFactory
         // Neighbours within reach share the same fields and game, so a town in a cluster starts with what its share feeds.
         float target = LandCapacity.FoundingRoom(community, start.shareOfLand) * start.shareOfLand * scale * Rand.Range(0.8f, 1.2f);
         // Leave room under the world limit for growth.
-        float fairShare = RimCivMod.Settings.peoplePerSettlement * start.shareOfLimit * scale;
+        float fairShare = RimCivMod.Settings.initialPeople * start.shareOfLimit * scale;
         return Mathf.Clamp(Mathf.RoundToInt(target), 4, Mathf.Clamp(Mathf.RoundToInt(fairShare), 5, Mathf.RoundToInt(18 * scale)));
     }
 

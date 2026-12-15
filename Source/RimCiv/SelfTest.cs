@@ -79,6 +79,7 @@ public static class SelfTest
         try
         {
             RimCivMod.Settings.recordStats = true;
+            RimCivMod.Settings.limitGrowth = !GenCommandLine.CommandLineArgPassed("rimcivunlimited");
             Log.Message(Line($"start: {days} days, {CivUtility.Communities.Count} communities, world pop {CivUtility.WorldPopulation}"));
             Census("day0");
             CheckHomelands();
@@ -246,6 +247,7 @@ public static class SelfTest
         try
         {
             RimCivMod.Settings.recordStats = true;
+            RimCivMod.Settings.limitGrowth = !GenCommandLine.CommandLineArgPassed("rimcivunlimited");
             int loaded = CountPeople();
             if (GenCommandLine.TryGetCommandLineArg("rimcivexpected", out string argExpected)
                 && int.TryParse(argExpected, out int expected) && loaded != expected)
@@ -648,6 +650,9 @@ public static class SelfTest
         int colonists = hamletColonists;
         int accounted = CivUtility.WorldPopulation + inBands + CivUtility.World.AwayCount;
         int expected = startingPopulation + CivUtility.PeopleCreated - CivUtility.PeopleDied - CivUtility.PeopleLeft + colonists;
+        if (accounted != CivUtility.World.CountedPopulation ||
+            CivUtility.World.CanHaveMorePeople != (!RimCivMod.Settings.limitGrowth || accounted < CivUtility.WorldPopulationCap))
+            throw new InvalidOperationException("Population limit disagrees with audit");
         if (expected != accounted)
         {
             ReportDuplicates(label, bands);

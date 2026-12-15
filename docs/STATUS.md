@@ -1,5 +1,10 @@
 # RimCiv — continuidade / handoff
 
+## 2026-12-15 · Limite / Population cap
+
+- **PT-BR** · Base `6fedb11`. Referência inicial separada, limite opcional por nascimento contando viajantes e ausentes, aviso a cada dez dias no máximo. Builds 1.6 e 1.7 sem erros ou avisos. Em `test-runs/demo-cap1` (1.7), dia 1 sem limite 714 pessoas, recarga com limite 714 (124 em trânsito), dia 2 com nove mortes em combate e 705 pessoas, 3183 e 3037 TPS. Sem erros, avisos do motor. Sem nascimentos bloqueados observados. Próxima etapa é a imigração.
+- **EN** · Base `6fedb11`. Separate seeding setting, optional per-birth cap including travelers and absentees, notice at most every ten days. Both builds clean. Uncapped day 1 and capped reload preserved 714 people including 124 traveling. Day 2 ended at 705 after nine battle deaths. No logged errors, engine warnings remain. No blocked births observed. Next comes immigration.
+
 ## 2026-12-15 · Integração / Integration
 
 - **PT-BR** · Após `8a25287`, o único conflito foi no README. Mantivemos a apresentação, o convite em inglês e links para os dois guias. A DLL coincide com `ea4d9b4`. A 1.7 continua experimental.

@@ -4,6 +4,11 @@
   <RimCiv.Settings.BirthRate>Taxa de natalidade: {0}</RimCiv.Settings.BirthRate>
   <RimCiv.Settings.Expansion>Ritmo de expansão da IA: {0}</RimCiv.Settings.Expansion>
   <RimCiv.Settings.War>Frequência de guerras da IA: {0}</RimCiv.Settings.War>
+  <RimCiv.Settings.Initial>Referência inicial (mundos novos): {0}</RimCiv.Settings.Initial>
+  <RimCiv.Settings.Limit>Limitar crescimento populacional mundial</RimCiv.Settings.Limit>
+  <RimCiv.Settings.Warning>Crescimento ilimitado pode aumentar muito os saves e o consumo de memória e reduzir os TPS.</RimCiv.Settings.Warning>
+  <RimCiv.Unlimited>Ilimitado</RimCiv.Unlimited>
+  <RimCiv.BlockedBirth>O limite populacional mundial impediu um nascimento. Aumente ou desative o limite nas configurações do RimCiv.</RimCiv.BlockedBirth>
   <RimCiv.Settings.PopCap>Limite de população mundial: {0} por assentamento</RimCiv.Settings.PopCap>
   <RimCiv.Settings.PopCapTip>Os nascimentos param quando o mundo chega a este número vezes o número de assentamentos, então mundos maiores têm mais espaço. A terra continua limitando cada assentamento. Cada pessoa adiciona cerca de 21 KB ao save.</RimCiv.Settings.PopCapTip>
   <RimCiv.Settings.WorldStart>Começo de um mundo novo</RimCiv.Settings.WorldStart>
