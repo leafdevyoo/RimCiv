@@ -502,7 +502,12 @@ public partial class Community
             }
         }
         bool oreLeft = land.ores.Any(o => o.reserve - CivUtility.World.Mined(Tile, o.thing) >= 1f);
-        foreach (TileProfile.OreDeposit ore in land.ores.OrderByDescending(o => o.thing.BaseMarketValue))
+        // Only rank by demand when a real choice exists. Keep the existing depletion, time
+        // and stock limits. A forecast shipment cannot pay a workshop bill.
+        var shortages = budget > 0f && oreLeft && land.ores.Count > 1 ? WorkshopShortages() : null;
+        foreach (TileProfile.OreDeposit ore in land.ores
+            .OrderByDescending(o => shortages?.ContainsKey(o.thing) == true)
+            .ThenByDescending(o => o.thing.BaseMarketValue))
         {
             // Stops by value, so nobody digs up a fortune in gold they have no use for.
             if (budget <= 0f || stock.Count(ore.thing) * ore.thing.BaseMarketValue >= goal * OreGoalSilverPerUnit)
@@ -516,6 +521,8 @@ public partial class Community
                 budget -= units * ore.ticksPerUnit * HaulFactor / miningSpeed;
                 stock.Add(ore.thing, units);
                 WorldStats.Add(Faction, WorldStats.OreValue, units * ore.thing.BaseMarketValue);
+                if (shortages?.ContainsKey(ore.thing) == true)
+                    DecisionLog.Record(this, "workshopMining", ore.thing.defName);
                 gatheredValue += units * ore.thing.BaseMarketValue;
                 CivUtility.World.AddMined(Tile, ore.thing, units);
             }

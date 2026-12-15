@@ -189,7 +189,7 @@ public partial class Community
         CivUtility.TributesSent++;
         WorldStats.Add(Faction, WorldStats.TributesSent);
         Band band = Band.Depart(BandMission.Tribute, porters, this, capital.parent, 0f);
-        LoadTribute(band, spareFood, band.FreeCapacity);
+        LoadTribute(band, capital, spareFood, band.FreeCapacity);
         DecisionLog.Record(this, "dispatch", "Tribute", band, band.food);
     }
 
@@ -201,16 +201,17 @@ public partial class Community
     /// <summary>What a passing faction caravan picks up for the capital.</summary>
     public void HandSurplusTo(Band band)
     {
-        LoadTribute(band, SpareFoodFor(Capitals.Of(Faction)), band.FreeCapacity);
+        var capital = Capitals.Of(Faction);
+        LoadTribute(band, capital, SpareFoodFor(capital), band.FreeCapacity);
     }
 
-    /// <summary>Half the spare food and the most valuable raw materials, as much as the band can still carry.</summary>
-    private void LoadTribute(Band band, float spareFood, float capacity)
+    /// <summary>Food first, then workshop requests and the most valuable remaining raw materials.</summary>
+    private void LoadTribute(Band band, Community destination, float spareFood, float capacity)
     {
         ThingDef staple = Land.StapleFood;
         float nutritionEach = staple.GetStatValueAbstract(StatDefOf.Nutrition);
         float massEach = staple.GetStatValueAbstract(StatDefOf.Mass);
-        if (spareFood > 0f && nutritionEach > 0f)
+        if (spareFood > 0f && nutritionEach > 0f && massEach > 0f)
         {
             float units = Mathf.Min(spareFood * 0.5f / nutritionEach, capacity * 0.5f / massEach);
             if (units >= 1f)
@@ -220,6 +221,7 @@ public partial class Community
                 capacity -= units * massEach;
             }
         }
+        LoadWorkshopInputs(band, destination, ref capacity);
         foreach (ThingDef def in TributeGoods.OrderByDescending(d => d.BaseMarketValue / Mathf.Max(d.GetStatValueAbstract(StatDefOf.Mass), 0.01f)))
         {
             if (capacity <= 0f)
