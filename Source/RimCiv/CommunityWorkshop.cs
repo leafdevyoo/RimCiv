@@ -7,10 +7,8 @@ using Verse;
 namespace RimCiv;
 
 /// <summary>
-/// What a settlement can make, and what it costs. Any village can make what a village smith or weaver
-/// makes: bows, clubs, spears, simple clothes, herbal medicine. Firearms, armour, flak and components
-/// need a capital's workshops and the faction's era. Everything costs its real recipe from the game's
-/// defs, so a capital making rifles needs the steel and components its towns send in.
+/// The existing equipment and staple paths share an era catalogue with conventional recipes.
+/// A workshop pays a single plan up front. Jobs in progress carry their original batch and work.
 /// </summary>
 public static class Workshop
 {
@@ -37,15 +35,7 @@ public static class Workshop
             yield return ThingDefOf.Cloth;
             yield return ThingDefOf.Beer;
         }
-        if (tech >= TechLevel.Industrial)
-        {
-            yield return ThingDefOf.MedicineIndustrial;
-            yield return ThingDefOf.ComponentIndustrial;
-        }
-        if (tech >= TechLevel.Spacer)
-        {
-            yield return ThingDefOf.ComponentSpacer;
-        }
+        // Components and industrial medicine are now supplied by the validated recipe index.
     }
 
     /// <summary>Everything an era knows how to make: its basics, weapons and clothing, read from the defs so modded gear takes part.</summary>
@@ -58,6 +48,9 @@ public static class Workshop
                 (Arms.IsArm(d) || d.IsApparel) && d.tradeability != Tradeability.None && d.BaseMarketValue > 0f
                 && d.techLevel != TechLevel.Undefined && d.techLevel <= tech && !d.destroyOnDrop
                 && (d.costList != null || d.MadeFromStuff)));
+            foreach (var pair in WorkshopRecipe.ByProduct)
+                if (pair.Value.Any(r => r.Era <= tech) && !goods.Contains(pair.Key))
+                    goods.Add(pair.Key);
             catalogue[tech] = goods;
         }
         return goods;
@@ -67,58 +60,71 @@ public static class Workshop
 
     public static float TicksPerUnit(ThingDef def) => Mathf.Max(def.GetStatValueAbstract(StatDefOf.WorkToMake), MinTicksPerUnit);
 
-    /// <summary>The best stuff in store this item can be made of, or null if it takes none.</summary>
+    private static readonly Dictionary<ThingDef, Dictionary<ThingDef, int>> fixedCosts = new();
+
+    // Stuff can be the same material as one of the fixed costs. Reserve those units first.
+    private static Dictionary<ThingDef, int> Costs(ThingDef def)
+    {
+        if (fixedCosts.TryGetValue(def, out var costs)) return costs;
+        costs = new Dictionary<ThingDef, int>();
+        if (def.costList != null)
+        {
+            foreach (var c in def.costList)
+            {
+                if (c?.thingDef == null || c.count <= 0) continue;
+                costs.TryGetValue(c.thingDef, out int used);
+                costs[c.thingDef] = used + c.count;
+            }
+        }
+        return fixedCosts[def] = costs;
+    }
+
     public static ThingDef StuffFor(ThingDef def, Stockpile stock)
     {
-        if (!def.MadeFromStuff)
-        {
-            return null;
-        }
+        if (!def.MadeFromStuff || def.CostStuffCount <= 0) return null;
+        var costs = Costs(def);
         return stock.items.Keys
-            .Where(s => s.IsStuff && s.stuffProps.CanMake(def) && stock.Count(s) >= def.CostStuffCount)
+            .Where(s => s.IsStuff && s.stuffProps.CanMake(def) &&
+                stock.Count(s) >= def.CostStuffCount + (costs.TryGetValue(s, out int used) ? used : 0))
             .OrderByDescending(s => s.BaseMarketValue)
             .FirstOrDefault();
     }
 
-    /// <summary>Whether the store holds one unit's recipe. Goods with no recipe (cloth, beer) cost raw materials by value.</summary>
-    public static bool Affordable(ThingDef def, Stockpile stock, float rawValue)
+    internal static bool SelectPlan(Community place, ThingDef def, float rawValue, out WorkshopRecipe recipe)
     {
-        if (def.MadeFromStuff && StuffFor(def, stock) == null)
+        recipe = null;
+        if (WorkshopRecipe.ByProduct.TryGetValue(def, out var options))
         {
-            return false;
+            TechLevel era = CivUtility.World.TechOf(place.Faction);
+            recipe = options.FirstOrDefault(r => r.AllowedAt(place, era) && r.Affordable(place.stock) && r.Skilled(place));
+            return recipe != null;
         }
-        if (def.costList != null)
-        {
-            return def.costList.All(c => stock.Count(c.thingDef) >= c.count);
-        }
-        return def.MadeFromStuff || rawValue >= def.BaseMarketValue * FallbackMaterialShare;
+        var costs = Costs(def);
+        if (def.MadeFromStuff && StuffFor(def, place.stock) == null) return false;
+        if (costs.Count > 0) return costs.All(c => place.stock.Count(c.Key) >= c.Value);
+        if (def.MadeFromStuff) return true;
+        // These staples predate recipe support. Never pay for an unknown or rejected process by price.
+        return (def == ThingDefOf.Cloth || def == ThingDefOf.Beer || def == ThingDefOf.MedicineHerbal) &&
+            def.BaseMarketValue > 0f && rawValue >= def.BaseMarketValue * FallbackMaterialShare;
     }
 
-    /// <summary>Takes one unit's recipe out of the store.</summary>
-    public static void Pay(ThingDef def, Stockpile stock, System.Action<float> payByValue)
+    internal static bool TryPay(Community place, ThingDef def, float rawValue, System.Action<float> payByValue,
+        out WorkshopRecipe recipe)
     {
-        ThingDef stuff = StuffFor(def, stock);
-        if (stuff != null)
-        {
-            stock.Take(stuff, def.CostStuffCount);
-        }
-        if (def.costList != null)
-        {
-            foreach (ThingDefCountClass cost in def.costList)
-            {
-                stock.Take(cost.thingDef, cost.count);
-            }
-        }
-        else if (!def.MadeFromStuff)
-        {
-            payByValue(def.BaseMarketValue * FallbackMaterialShare);
-        }
+        if (!SelectPlan(place, def, rawValue, out recipe)) return false;
+        if (recipe != null) return recipe.TryPay(place.stock);
+        var costs = Costs(def);
+        ThingDef stuff = StuffFor(def, place.stock);
+        if (stuff != null) place.stock.Take(stuff, def.CostStuffCount);
+        foreach (var c in costs) place.stock.Take(c.Key, c.Value);
+        if (stuff == null && costs.Count == 0) payByValue(def.BaseMarketValue * FallbackMaterialShare);
+        return true;
     }
 }
 
 public partial class Community
 {
-    private const int MaxUnitsPerDay = 10;
+    private const int MaxJobsPerDay = 10;
     private const float OutdatedShare = 0.5f;
     private const float TownWorkshopShare = 0.15f;
     private const float CapitalWorkshopShare = 0.4f;
@@ -130,11 +136,14 @@ public partial class Community
 
     private ThingDef workshopJob;
     private float workshopProgress;
+    private int workshopBatch = 1;
+    private float workshopWork;
+    private float JobWork => workshopWork > 0f ? workshopWork : Workshop.TicksPerUnit(workshopJob);
     private bool armorTurn;
 
     public ThingDef WorkshopJob => workshopJob;
 
-    public float WorkshopShare => workshopJob == null ? 0f : workshopProgress / Workshop.TicksPerUnit(workshopJob);
+    public float WorkshopShare => workshopJob == null ? 0f : workshopProgress / JobWork;
 
     public float WorkshopTicksToday;
 
@@ -167,7 +176,7 @@ public partial class Community
         int unarmedNeeded = 0;
         int upgradesNeeded = 0;
         int armorNeeded = 0;
-        for (int made = 0; made < MaxUnitsPerDay && budget > 0f; )
+        for (int made = 0; made < MaxJobsPerDay && budget > 0f; )
         {
             if (workshopJob == null)
             {
@@ -183,15 +192,16 @@ public partial class Community
                     upgradesNeeded = outdated - Mathf.Max(0, WeaponsInStore - unarmed);
                     armorNeeded = IsSeat ? supplied.Count(p => Arms.CanBearArms(p) && !Arms.HasArmor(p)) - ArmorInStore : 0;
                 }
-                workshopJob = ChooseJob(ref unarmedNeeded, ref upgradesNeeded, ref armorNeeded);
-                if (workshopJob == null)
-                {
-                    break;
-                }
-                Workshop.Pay(workshopJob, stock, SpendMaterials);
+                float rawValue = MaterialsValueAvailable;
+                var job = ChooseJob(ref unarmedNeeded, ref upgradesNeeded, ref armorNeeded, rawValue);
+                if (job == null || !Workshop.TryPay(this, job, rawValue, SpendMaterials, out var recipe)) break;
+                workshopJob = job;
+                workshopBatch = recipe?.Batch ?? 1;
+                workshopWork = recipe?.Work ?? 0f;
+                if (recipe != null) DecisionLog.Record(this, "workshopStart", recipe.Source.defName);
                 workshopProgress = 0f;
             }
-            float left = Workshop.TicksPerUnit(workshopJob) - workshopProgress;
+            float left = Mathf.Max(0f, JobWork - workshopProgress);
             if (budget < left)
             {
                 workshopProgress += budget;
@@ -199,8 +209,11 @@ public partial class Community
                 break;
             }
             budget -= left;
-            Finish(workshopJob);
+            Finish(workshopJob, workshopBatch);
+            if (workshopWork > 0f) DecisionLog.Record(this, "workshopFinish", workshopJob.defName);
             workshopJob = null;
+            workshopWork = workshopProgress = 0f;
+            workshopBatch = 1;
             made++;
         }
         ticks = budget / scale;
@@ -228,11 +241,10 @@ public partial class Community
     /// Weapons for the unarmed first. Then replacing outdated weapons and armouring fighters (capitals only) take
     /// turns, so a new era doesn't leave everyone with a new rifle and no armour. Then trade goods.
     /// </summary>
-    private ThingDef ChooseJob(ref int unarmedNeeded, ref int upgradesNeeded, ref int armorNeeded)
+    private ThingDef ChooseJob(ref int unarmedNeeded, ref int upgradesNeeded, ref int armorNeeded, float rawValue)
     {
-        float rawValue = MaterialsValueAvailable;
         List<ThingDef> affordable = Workshop.Catalogue(CivUtility.World.TechOf(Faction))
-            .Where(d => Workshop.CanMake(this, d) && Workshop.Affordable(d, stock, rawValue))
+            .Where(d => Workshop.CanMake(this, d) && Workshop.SelectPlan(this, d, rawValue, out _))
             .ToList();
         bool weapons = affordable.Any(Arms.IsArm);
         bool armor = armorNeeded > 0 && affordable.Any(Workshop.IsArmor);
@@ -261,10 +273,10 @@ public partial class Community
         return null;
     }
 
-    private void Finish(ThingDef product)
+    private void Finish(ThingDef product, int count)
     {
-        WorldStats.Add(Faction, WorldStats.ItemsMade);
-        WorldStats.Add(Faction, WorldStats.ItemsValue, product.BaseMarketValue);
+        WorldStats.Add(Faction, WorldStats.ItemsMade, count);
+        WorldStats.Add(Faction, WorldStats.ItemsValue, product.BaseMarketValue * count);
         if (Arms.IsArm(product) && product.techLevel >= TechLevel.Industrial)
         {
             WorldStats.Add(Faction, WorldStats.Firearms);
@@ -273,8 +285,8 @@ public partial class Community
         {
             WorldStats.Add(Faction, WorldStats.ArmorMade);
         }
-        stock.Add(product, 1f);
-        CivUtility.GoodsMade++;
+        stock.Add(product, count);
+        CivUtility.GoodsMade += count;
         if (!Workshop.CanMake(this, product) || product.techLevel > CivUtility.World.TechOf(Faction))
         {
             CivUtility.MadeAgainstRules++;

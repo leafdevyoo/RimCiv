@@ -198,6 +198,13 @@ public partial class Community
         Scribe_Values.Look(ref lastFoodTradeTick, "lastFoodTradeTick", -999999);
         Scribe_Defs.Look(ref workshopJob, "workshopJob");
         Scribe_Values.Look(ref workshopProgress, "workshopProgress");
+        Scribe_Values.Look(ref workshopBatch, "workshopBatch", 1);
+        Scribe_Values.Look(ref workshopWork, "workshopWork");
+        if (Scribe.mode == LoadSaveMode.PostLoadInit && workshopJob == null)
+        {
+            workshopProgress = workshopWork = 0f;
+            workshopBatch = 1;
+        }
     }
 }
 

@@ -38,13 +38,7 @@ internal static class EconomyReport
             foreach (RecipeDef r in DefDatabase<RecipeDef>.AllDefsListForReading)
             {
                 if (r.products == null || r.products.Count == 0) continue;
-                try
-                {
-                    Row(r, "recipe", "observed", string.Join("+", r.products.Select(p => p.count + " " + p.thingDef.defName))
-                        + " / " + r.workerClass?.Name + " / " + r.IngredientValueGetter.GetType().Name
-                        + " / " + string.Join("+", r.AllRecipeUsers.Select(u => u.defName)));
-                }
-                catch (Exception) { Row(r, "recipe", "unresolved"); }
+                Row(r, "recipe", WorkshopRecipe.Classification(r), WorkshopRecipe.Detail(r));
             }
             string folder = Path.GetDirectoryName(WorldStats.FilePath);
             Directory.CreateDirectory(folder);

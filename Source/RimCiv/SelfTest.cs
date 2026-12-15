@@ -912,6 +912,22 @@ public static class SelfTest
             EconomyDefs.IsOre(ThingDefOf.WoodLog) || EconomyDefs.IsManufactured(ThingDefOf.WoodLog))
             throw new InvalidOperationException("Workshop material classification failed");
         Log.Message(Line("MATERIALS wood, currency and manufactured goods OK"));
+        int tested = 0;
+        foreach (var plan in WorkshopRecipe.ByProduct.Values.SelectMany(options => options))
+        {
+            var sample = new Stockpile();
+            foreach (var input in plan.Inputs) sample.Add(input.Key, input.Value);
+            ThingDef missing = plan.Inputs.Last().Key;
+            sample.Take(missing, 1f);
+            float before = sample.TotalCount;
+            if (plan.TryPay(sample) || sample.TotalCount != before)
+                throw new InvalidOperationException("Partial payment for " + plan.Source.defName);
+            sample.Add(missing, 1f);
+            if (!plan.TryPay(sample) || sample.TotalCount != 0f || plan.Batch < 1 || plan.Work <= 0f)
+                throw new InvalidOperationException("Incorrect cost for " + plan.Source.defName);
+            tested++;
+        }
+        Log.Message(Line($"RECIPES {tested} complete and insufficient payment checks OK"));
     }
 
     private static void CheckRelief()

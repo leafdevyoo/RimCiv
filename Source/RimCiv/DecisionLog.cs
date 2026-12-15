@@ -68,7 +68,7 @@ internal sealed class DecisionLog
             var origin = band?.home;
             var dest = band?.target;
             string row = FormattableString.Invariant(
-                $"{log.session},{tick},{tick / GenDate.TicksPerDay},{action},{result},{Quote(town.Faction?.Name)},{town.parent.ID},{Quote(town.parent.Label)},{before ?? new Snapshot(town)},{band?.ID},{origin?.ID},{Quote(origin?.Label)},{dest?.ID},{Quote(dest?.Label)},{amount:0.#####},{projected},{capacity},{days:0.###},{chance:0.########}");
+                $"{log.session},{tick},{tick / GenDate.TicksPerDay},{action},{Quote(result)},{Quote(town.Faction?.Name)},{town.parent.ID},{Quote(town.parent.Label)},{before ?? new Snapshot(town)},{band?.ID},{origin?.ID},{Quote(origin?.Label)},{dest?.ID},{Quote(dest?.Label)},{amount:0.#####},{projected},{capacity},{days:0.###},{chance:0.########}");
             log.pending.AppendLine(row);
         }
         catch (Exception ex) { log.Fail(ex); }
