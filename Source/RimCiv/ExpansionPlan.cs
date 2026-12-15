@@ -33,6 +33,8 @@ public static class ExpansionPlan
     private const float DangerDistance = 8f;
     private const float SupportDistance = 15f;
 
+    internal static float Provisions(int settlers) => settlers * Community.AdultNutritionPerDay * CarriedFoodDays;
+
     public static ExpansionGoal GoalOf(Faction faction)
     {
         List<Community> own = CivUtility.Communities.Where(c => c.Faction == faction && c.seeded).ToList();
@@ -65,6 +67,12 @@ public static class ExpansionPlan
         var shortlist = new List<(PlanetTile tile, float score)>();
         ExpansionGoal wanted = GoalOf(parent.Faction);
         goal = wanted;
+        if (!parent.CanFoundWith(settlers))
+        {
+            site = PlanetTile.Invalid;
+            candidates = 0;
+            return false;
+        }
         PlanetTile best = PlanetTile.Invalid;
         float bestScore = float.MinValue;
         int found = 0;
@@ -76,7 +84,7 @@ public static class ExpansionPlan
         while (queue.Count > 0)
         {
             var (tile, travel) = queue.Dequeue();
-            if (travel >= MinTravelTiles && Rand.Chance(SampledShare) && CivUtility.IsGoodSite(tile) && CanSupport(parent, tile, settlers, travel))
+            if (travel >= MinTravelTiles && Rand.Chance(SampledShare) && CivUtility.IsGoodSite(tile) && CanSupportSite(parent, tile, settlers, travel))
             {
                 found++;
                 float score = Score(tile, travel, parent.Faction, settlers, wanted) + Rand.Value * 0.3f;
@@ -141,11 +149,14 @@ public static class ExpansionPlan
     /// <summary>Settlers carry food for a while. They need game enough to live on, or a crop in before it runs out.</summary>
     internal static bool CanSupport(Community parent, PlanetTile tile, int settlers, int travelTiles = -1)
     {
+        return parent.CanFoundWith(settlers) && CanSupportSite(parent, tile, settlers, travelTiles);
+    }
+
+    // The BFS checks the source once before examining candidate sites.
+    private static bool CanSupportSite(Community parent, PlanetTile tile, int settlers, int travelTiles)
+    {
         TileProfile land = TileProfile.Get(tile);
         bool wildFeedsThem = WildFoodPerDay(land) >= settlers * Community.AdultNutritionPerDay;
-        // The source must survive the departure too. Tests and regional-seat selection share this rule.
-        if (!parent.CanFoundWith(settlers)) return false;
-        float packedDays = Mathf.Min(CarriedFoodDays, parent.food / (settlers * Community.AdultNutritionPerDay));
         // Reuse the BFS distance during the site search; regional seats need a separate distance check.
         if (travelTiles < 0)
         {
@@ -153,9 +164,8 @@ public static class ExpansionPlan
             travelTiles = Find.WorldGrid.TraversalDistanceBetween(parent.Tile, tile);
         }
         if (travelTiles < 0) return false;
-        float travelDays = travelTiles * Band.TicksPerTile * 1.5f / GenDate.TicksPerDay;
-        if (travelDays >= packedDays) return false;
-        packedDays -= travelDays;
+        float packedDays = CarriedFoodDays - Band.EstimatedTravelDays(travelTiles);
+        if (packedDays <= 0f) return false;
         bool cropInTime = land.HasCrop && land.canSow[land.CurrentTwelfth]
             && land.cropGrowDays + ClearingDays <= packedDays;
         if (LandCapacity.Capacity(tile) >= settlers && (wildFeedsThem || cropInTime))
@@ -164,7 +174,7 @@ public static class ExpansionPlan
         }
         // Use the same dispatch interval, food share and range as the relief caravans.
         float dailyNeed = settlers * Community.AdultNutritionPerDay;
-        float remainingStores = parent.food - CarriedFoodDays * dailyNeed;
+        float remainingStores = parent.food - Provisions(settlers);
         float remainingNeed = Mathf.Max(Community.AdultNutritionPerDay, parent.DailyNeed - settlers * Community.ChildNutritionPerDay);
         float deficit = Mathf.Max(0f, dailyNeed - WildFoodPerDay(land));
         return parent.Laborers.Count() >= settlers + 6 && packedDays >= 10f

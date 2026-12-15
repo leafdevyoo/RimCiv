@@ -40,7 +40,7 @@ public partial class Community
             return false;
         if (residents.Count(p => p.ageTracker.AgeBiologicalYears >= 16 && IsWorker(p) && !IsSoldier(p)) < leaving)
             return false;
-        float cargo = leaving * AdultNutritionPerDay * 20f;
+        float cargo = ExpansionPlan.Provisions(leaving);
         // Conservative: subtract only the child ration when forecasting remaining home consumption.
         float remainingNeed = Mathf.Max(0f, DailyNeed - leaving * ChildNutritionPerDay);
         return food - cargo >= remainingNeed * Mathf.Max(10f, ReserveFoodDays * 0.5f);

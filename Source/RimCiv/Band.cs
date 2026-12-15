@@ -144,13 +144,15 @@ public partial class Band : WorldObject
         musterTicksLeft = Mathf.Max(musterTicksLeft, Mathf.CeilToInt((reinforcements.DaysToArrive + 0.5f) * GenDate.TicksPerDay));
     }
 
+    internal static float EstimatedTravelDays(int tiles) => tiles * (float)TicksPerTile * ArrivalEstimateMargin / GenDate.TicksPerDay;
+
     /// <summary>Rough on purpose: it allows for night rest and rough ground without planning the route.</summary>
     public float DaysToArrive
     {
         get
         {
             int tiles = destination.Valid ? Find.WorldGrid.TraversalDistanceBetween(Tile, destination) : 0;
-            return (musterTicksLeft + tiles * TicksPerTile * ArrivalEstimateMargin) / GenDate.TicksPerDay;
+            return musterTicksLeft / (float)GenDate.TicksPerDay + EstimatedTravelDays(tiles);
         }
     }
 
@@ -261,6 +263,19 @@ public partial class Band : WorldObject
         {
             GoHome();
             return;
+        }
+        // Site selection forecasts the journey. Charge actual time, including
+        // night stops, from the same stores that will seed the new settlement.
+        if (mission == BandMission.Settle && Tile != destination)
+        {
+            food = Mathf.Max(0f, food - pawns.Count * Community.AdultNutritionPerDay * delta / GenDate.TicksPerDay);
+            if (food <= 0f)
+            {
+                nextTile = PlanetTile.Invalid;
+                costLeft = 0f;
+                GoHome();
+                return;
+            }
         }
         if (costLeft > 0f)
         {
@@ -715,13 +730,13 @@ public partial class Band : WorldObject
 
     private void ArriveToSettle()
     {
-        WorldStats.Add(Faction, WorldStats.Founded);
         if (!TileFinder.IsValidTileForNewSettlement(Tile) || Find.WorldObjects.AnySettlementAt(Tile))
         {
             GoHome();
             return;
         }
         Settlement settlement = SettleUtility.AddNewHome(Tile, Faction);
+        WorldStats.Add(Faction, WorldStats.Founded);
         Community community = settlement.GetComponent<Community>();
         community.seeded = true;
         community.AddResidents(pawns);

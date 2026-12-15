@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
+using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 
@@ -54,7 +55,7 @@ public partial class Community
             // Nobody to watch them: one wanders off.
             Pawn lost = livestock.RandomElement();
             livestock.Remove(lost);
-            lost.Discard(true);
+            Find.WorldPawns.PassToWorld(lost, PawnDiscardDecideMode.Discard);
         }
         Tame(land, ref ticks);
         Cull(livestock.Count - HerdLimit);
@@ -188,7 +189,7 @@ public partial class Community
             {
                 stock.Add(leather, Mathf.Floor(animal.GetStatValue(StatDefOf.LeatherAmount)));
             }
-            animal.Discard(true);
+            Find.WorldPawns.PassToWorld(animal, PawnDiscardDecideMode.Discard);
             CivUtility.AnimalsSlaughtered++;
             WorldStats.Add(Faction, WorldStats.AnimalsSlaughtered);
         }

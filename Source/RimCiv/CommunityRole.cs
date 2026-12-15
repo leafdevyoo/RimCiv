@@ -283,7 +283,8 @@ public static class FactionRoles
             return;
         }
         // What the faction lacks weighs on the choice.
-        bool foodShort = all.Average(c => c.FoodDays) < all.Average(c => c.ReserveFoodDays);
+        // A small surplus in a hamlet cannot offset a capital's missing winter stores.
+        bool foodShort = all.Sum(c => c.food) < all.Sum(c => c.DailyNeed * c.ReserveFoodDays);
         float people = Mathf.Max(all.Sum(c => c.Population), 1);
         bool oreShort = all.Sum(c => c.stock.items.Where(i => !TechGoods.IsManufactured(i.Key) && i.Key != ThingDefOf.WoodLog && i.Key != ThingDefOf.Silver).Sum(i => i.Key.BaseMarketValue * i.Value)) < people * 30f;
         bool woodShort = all.Sum(c => c.stock.Count(ThingDefOf.WoodLog)) < people * 20f;

@@ -508,7 +508,7 @@ public partial class Community : WorldObjectComp
             AddResidents(settlers);
             return;
         }
-        Band band = Band.Depart(BandMission.Settle, settlers, this, null, TakeFood(settlers.Count * AdultNutritionPerDay * 20f));
+        Band band = Band.Depart(BandMission.Settle, settlers, this, null, TakeFood(ExpansionPlan.Provisions(settlers.Count)));
         band.foundsFoodTown = goal == ExpansionGoal.Food;
         band.corridorPartner = partner;
         band.SetDestination(site);
@@ -576,7 +576,7 @@ public partial class Community : WorldObjectComp
             LastSeatOutcome = "not enough adults to spare";
             return true;
         }
-        Band band = Band.Depart(BandMission.Settle, settlers, this, null, TakeFood(settlers.Count * AdultNutritionPerDay * 20f));
+        Band band = Band.Depart(BandMission.Settle, settlers, this, null, TakeFood(ExpansionPlan.Provisions(settlers.Count)));
         band.SetDestination(best);
         band.foundsSeat = true;
         LastSeatOutcome = $"settlers sent to land for {bestLand}";
