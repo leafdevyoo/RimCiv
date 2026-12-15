@@ -329,4 +329,22 @@ Você pode ter uma caravana na aldeia quando eles chegarem, o que significa uma 
   <RimCiv.Mission.PactPayment>pagamento de tratado</RimCiv.Mission.PactPayment>
   <RimCiv.Offer.Received>{0} entregou o pagamento do tratado: {1} de prata.</RimCiv.Offer.Received>
   <RimCiv.Immigrant>{0} chegou de fora das comunidades simuladas e se estabeleceu em {1}.</RimCiv.Immigrant>
+  <RimCiv.Food.Open>Abastecimento</RimCiv.Food.Open>
+  <RimCiv.Food.Back>Voltar ao Censo</RimCiv.Food.Back>
+  <RimCiv.Food.Shortages>Com fome ou abaixo da reserva sazonal</RimCiv.Food.Shortages>
+  <RimCiv.Food.Hint>Busque por cidade ou facção. Clique na linha para localizar. Em trânsito mostra a nutrição a caminho em missões de abastecimento. A última decisão trata do envio de socorro, não do recebimento.</RimCiv.Food.Hint>
+  <RimCiv.Food.Town>Cidade · Facção</RimCiv.Food.Town>
+  <RimCiv.Food.Days>Dias / reserva</RimCiv.Food.Days>
+  <RimCiv.Food.Hunger>Fome (d)</RimCiv.Food.Hunger>
+  <RimCiv.Food.Bound>Em trânsito</RimCiv.Food.Bound>
+  <RimCiv.Food.Decision>Última decisão de socorro</RimCiv.Food.Decision>
+  <RimCiv.Food.Empty>Nenhum resultado</RimCiv.Food.Empty>
+  <RimCiv.Food.Pending>Aguardando avaliação</RimCiv.Food.Pending>
+  <RimCiv.Food.Reserve>Comida: {0} de 30 dias</RimCiv.Food.Reserve>
+  <RimCiv.Food.Workers>Trabalhadores: {0} de 6</RimCiv.Food.Workers>
+  <RimCiv.Food.Waiting>Intervalo de 10 dias em curso</RimCiv.Food.Waiting>
+  <RimCiv.Food.NoTarget>Sem destino elegível no alcance</RimCiv.Food.NoTarget>
+  <RimCiv.Food.NoPorters>Sem carregadores disponíveis</RimCiv.Food.NoPorters>
+  <RimCiv.Food.Sent>Enviou {0} para {1}</RimCiv.Food.Sent>
+  <RimCiv.Food.Age>há {0} h</RimCiv.Food.Age>
 </LanguageData>

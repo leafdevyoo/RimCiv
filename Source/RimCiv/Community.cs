@@ -454,8 +454,21 @@ public partial class Community : WorldObjectComp
 
     private void SendSupplies()
     {
-        if (FoodDays < 30f || Workers.Count() < 6 || !CooledDown(lastSupplyTick, 10f))
+        float days = FoodDays;
+        if (days < 30f)
         {
+            LastRelief = new ReliefDecision(ReliefResult.Reserve, days);
+            return;
+        }
+        int workers = Workers.Count();
+        if (workers < 6)
+        {
+            LastRelief = new ReliefDecision(ReliefResult.Workers, workers);
+            return;
+        }
+        if (!CooledDown(lastSupplyTick, 10f))
+        {
+            LastRelief = new ReliefDecision(ReliefResult.Waiting);
             return;
         }
         Community hungry = CivUtility.Communities
@@ -465,15 +478,19 @@ public partial class Community : WorldObjectComp
             .FirstOrDefault();
         if (hungry == null)
         {
+            LastRelief = new ReliefDecision(ReliefResult.NoTarget);
             return;
         }
         List<Pawn> porters = TakeAdults(2);
         if (porters.Count == 0)
         {
+            LastRelief = new ReliefDecision(ReliefResult.NoPorters);
             return;
         }
         lastSupplyTick = Find.TickManager.TicksGame;
-        Band.Depart(BandMission.Supply, porters, this, hungry.parent, TakeFood(food * 0.3f));
+        float sent = TakeFood(food * 0.3f);
+        Band.Depart(BandMission.Supply, porters, this, hungry.parent, sent);
+        LastRelief = new ReliefDecision(ReliefResult.Sent, sent, hungry.parent.Label);
     }
 
     /// <summary>

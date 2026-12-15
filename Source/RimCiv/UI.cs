@@ -180,6 +180,8 @@ public class MainTabWindow_Army : MainTabWindow
 /// <summary>World census, treaties and the chronicle of what the factions have been doing.</summary>
 public class MainTabWindow_Civ : MainTabWindow
 {
+    private readonly FoodOverview overview = new FoodOverview();
+    private bool showFood;
     private Vector2 scrollLeft;
     private Vector2 scrollRight;
 
@@ -187,6 +189,18 @@ public class MainTabWindow_Civ : MainTabWindow
 
     public override void DoWindowContents(Rect inRect)
     {
+        if (Widgets.ButtonText(new Rect(inRect.x, inRect.y, 210f, 28f),
+            (showFood ? "RimCiv.Food.Back" : "RimCiv.Food.Open").Translate()))
+        {
+            showFood = !showFood;
+            overview.Invalidate();
+        }
+        inRect.yMin += 36f;
+        if (showFood)
+        {
+            overview.Draw(inRect);
+            return;
+        }
         var left = new Rect(inRect.x, inRect.y, inRect.width * 0.55f - 8f, inRect.height);
         var right = new Rect(left.xMax + 16f, inRect.y, inRect.width - left.width - 16f, inRect.height);
         DrawCensus(left);

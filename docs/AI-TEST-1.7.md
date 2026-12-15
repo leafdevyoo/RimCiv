@@ -2,6 +2,33 @@
 
 Base da beta comunitária `ea4d9b4`. Consulte [STATUS.md](STATUS.md) para ver os testes da branch `teste-ia-1.7`. Gere um ZIP novo para testar o código atual. A DLL pública da 1.6 continua na versão da beta.
 
+## Diagnóstico de abastecimento / Food supply diagnostics
+
+`python tools/economy_report.py "stats-brotherhood-demography.csv" --days 120`
+
+**PT-BR** · Passe o caminho do CSV gerado por “Gravar estatísticas do mundo”. O relatório só lê o arquivo.
+Usa os últimos dias disponíveis, substitui dias repetidos na recarga e ignora uma linha final incompleta.
+`hungryDays` conta dias com pelo menos uma comunidade com fome. As colunas de 15 e 30 dias comparam
+estoque e consumo agregados nesses dias. Isso não comprova que exista um fornecedor ao alcance.
+`recordedSupplySent` soma o campo histórico de despachos, que não cobre todo socorro emergencial nem atesta entregas.
+
+No Censo → Abastecimento, confira a busca, filtro, rolagem, salto ao mapa e textos em ambas as línguas.
+A última decisão é do **doador**. Exige 30 dias de comida, seis trabalhadores, intervalo de dez dias e
+destino com menos de oito dias, distância inferior a 35 tiles e mesma facção ou acordo compatível.
+Tenta enviar dois carregadores e 30% do estoque. Comércio, entrepostos e especialistas seguem regras próprias.
+A coluna em trânsito inclui missões Supply e pode mudar antes da entrega. Após recarregar, aguarde a avaliação diária.
+
+**EN** · Pass the CSV path from world statistics. This read-only report uses the latest available days,
+replaces replayed days and skips a partial trailing row. Hunger days count days with any hungry town.
+The 15/30-day columns compare aggregate stock to demand on those days. They cannot establish reachability.
+Recorded supply dispatches omit some emergency relief and do not prove delivery.
+
+Check search, filters, scrolling, map jumps and both languages in Census → Food supply. The last decision
+belongs to the **sender**. Emergency relief needs 30 food days, six workers, a ten-day cooldown and a target
+below eight days within less than 35 tiles, in the same faction or covered by an eligible treaty. It attempts
+to send two porters and 30% of stock. Trade, corridors and specialists use separate rules. Inbound Supply
+loads can change en route. After loading, wait for the next daily assessment.
+
 ## Demografia experimental / Experimental demography
 
 **PT-BR** · Em Configurações do mod, a referência inicial afeta a geração fundadora. O limite mundial
