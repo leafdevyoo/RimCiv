@@ -17,6 +17,7 @@
 # Isolated RimCiv builds, test profiles and local backups
 /test-build-*/
 /test-runs/
+/RimCiv-*.zip
 
 # Operating system
 Thumbs.db

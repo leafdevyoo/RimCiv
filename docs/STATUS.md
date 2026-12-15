@@ -1,5 +1,10 @@
 # RimCiv — continuidade / handoff
 
+## 2026-12-15 · Integração / Integration
+
+- **PT-BR** · Base de testes `36a7075` e main `24c8688`. Os dois ZIPs da 1.6 saíram do índice. A beta continua disponível em `beta-comunidade`, onde conferimos o arquivo de download. A integração preserva a DLL pública da beta. Sem novas simulações. Próxima etapa após a integração é avaliar as propostas demográficas do autor.
+- **EN** · Test baseline `36a7075` and main `24c8688`. Both 1.6 ZIPs were untracked. We verified the download archive on `beta-comunidade`. Integration retains the public beta DLL. No new simulations were run. Next, review the author's demographic proposals after integration.
+
 ## Distribuição local / Local test package
 
 - **PT-BR** · ZIP experimental para RimWorld 1.7 em `test-runs/RimCiv-1.7-ai-test.zip`, fora do Git. A DLL instalada e a do ZIP têm o mesmo SHA-256. Use uma única cópia do RimCiv com Harmony antes do Core e RimCiv depois dos DLCs. Comece uma campanha de teste separada. A beta pública permanece na 1.6.
