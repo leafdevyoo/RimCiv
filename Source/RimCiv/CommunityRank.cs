@@ -190,6 +190,7 @@ public partial class Community
         WorldStats.Add(Faction, WorldStats.TributesSent);
         Band band = Band.Depart(BandMission.Tribute, porters, this, capital.parent, 0f);
         LoadTribute(band, spareFood, band.FreeCapacity);
+        DecisionLog.Record(this, "dispatch", "Tribute", band, band.food);
     }
 
     private float SpareFoodFor(Community capital)

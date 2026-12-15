@@ -107,6 +107,7 @@ if ($waylith) {
 } else {
     $arguments += " -logfile `"$log`" -popupwindow -screen-width 1024 -screen-height 720"
 }
+$startedAt = [DateTime]::UtcNow
 $process = Start-Process -FilePath $exe -WorkingDirectory $game -ArgumentList $arguments -WindowStyle Hidden -PassThru
 Write-Output "Started pid $($process.Id), log: $log"
 if ($TimeoutMinutes -le 0) { $TimeoutMinutes = if ($Load) { 3 + $LoadDays } else { 3 + $Days } }
@@ -124,6 +125,9 @@ try {
         Copy-Item -LiteralPath $playerLog -Destination $log
     }
 }
+if (Select-String -LiteralPath $log -Pattern 'Decision log disabled until reload' -Quiet) {
+    throw "RimCiv decision logging failed: $log"
+}
 if ($process.ExitCode -ne 0) { throw "RimWorld exit code $($process.ExitCode)" }
 if (Select-String -LiteralPath $log -Pattern ' (ERROR|FATAL) |Reached max messages limit|^Exception|^Error ' -Quiet) {
     throw "Game log contains errors: $log"
@@ -138,6 +142,10 @@ if ((!$Load -or $LoadDays -gt 0) -and ($lines -notcontains 'done' -or $lines -no
     throw "Incomplete run: $report"
 }
 if (!$Load -or $LoadDays -gt 0) {
+    $decisions = Get-ChildItem -LiteralPath "$DataDir\RimCiv" -Filter 'decisions-*.csv' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+    if (!$decisions -or $decisions.Length -eq 0 -or $decisions.LastWriteTimeUtc -lt $startedAt) { throw "Missing community decisions." }
+    $lastDecision = Get-Content -LiteralPath $decisions.FullName -Encoding UTF8 -Tail 1
+    if ($lastDecision -notmatch '^[a-f0-9]{12},[0-9]+,[0-9]+,') { throw "Invalid decision record." }
     $stats = Get-ChildItem -LiteralPath "$DataDir\RimCiv" -Filter 'stats-*.csv' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
     if (!$stats) { throw "Missing daily statistics." }
     $rows = @(Import-Csv -LiteralPath $stats.FullName -Encoding UTF8)

@@ -46,6 +46,7 @@ public partial class Community
         lastSupplyTick = Find.TickManager.TicksGame;
         Band band = Band.Depart(BandMission.Supply, porters, this, recipient.parent, TakeFood(load));
         band.tradeGood = staple;
+        DecisionLog.Record(this, "dispatch", "Corridor", band, band.food);
         WorldStats.Add(Faction, WorldStats.SupplyFoodSent, band.food);
         CivUtility.SupplyFoodSent += band.food;
         return true;

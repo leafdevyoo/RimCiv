@@ -47,6 +47,9 @@ public partial class Community
         float reserve = ReserveFoodDays;
         if (peaceDays < 5f || hungryDays > 0 || projected > capacity || days < reserve || wellbeing < 0.45f)
         {
+            string reason = peaceDays < 5f ? "ConflictOrMap" : hungryDays > 0 ? "Hunger" :
+                projected > capacity ? "Capacity" : days < reserve ? "Reserve" : "Wellbeing";
+            DecisionLog.Record(this, "immigration", reason, projected: projected, capacity: capacity, days: days);
             immigrationProsperity *= 0.65f;
             return;
         }
@@ -60,10 +63,12 @@ public partial class Community
         immigrationProsperity = Mathf.Lerp(immigrationProsperity, quality,
             quality > immigrationProsperity ? 0.06f : 0.25f);
 
-        if (!Rand.Chance(PeakArrivalChance * rate * immigrationProsperity * quality)
-            || !CivUtility.World.CanHaveMorePeople) return;
-
-        Pawn adult = PopulationFactory.GenerateImmigrant(Faction);
+        float chance = PeakArrivalChance * rate * immigrationProsperity * quality;
+        bool rolled = Rand.Chance(chance);
+        bool allowed = rolled && CivUtility.World.CanHaveMorePeople;
+        Pawn adult = allowed ? PopulationFactory.GenerateImmigrant(Faction) : null;
+        DecisionLog.Record(this, "immigration", !rolled ? "NoRoll" : !allowed ? "WorldLimit" :
+            adult == null ? "GenerationFailed" : "Arrived", projected: projected, capacity: capacity, days: days, chance: chance);
         if (adult == null) return;
         residents.Add(adult);
         immigrationProsperity *= 0.2f;

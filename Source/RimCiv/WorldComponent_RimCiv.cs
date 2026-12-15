@@ -102,8 +102,11 @@ public class WorldComponent_RimCiv : WorldComponent
         Messages.Message("RimCiv.BlockedBirth".Translate(), MessageTypeDefOf.NeutralEvent);
     }
 
+    internal readonly DecisionLog Decisions = new DecisionLog();
+
     public override void ExposeData()
     {
+        if (Scribe.mode == LoadSaveMode.Saving) Decisions.Flush();
         Scribe_Values.Look(ref lastLimitNotice, "lastLimitNotice", -GenDate.TicksPerDay * 10);
         Scribe_Collections.Look(ref treaties, "treaties", LookMode.Deep);
         Scribe_Collections.Look(ref chronicle, "chronicle", LookMode.Value);
@@ -270,6 +273,7 @@ public class WorldComponent_RimCiv : WorldComponent
         Community.DailyImmigration();
         recentClashes.RemoveAll(c => c.expires <= Find.TickManager.TicksGame);
         WorldStats.EndOfDay();
+        Decisions.Flush();
     }
 
     public TechLevel TechOf(Faction faction) => EraOf(faction, out _);

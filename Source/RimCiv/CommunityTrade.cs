@@ -85,6 +85,7 @@ public partial class Community
         {
             food -= units * nutrition;
             band.cargo.Add(staple, units);
+            DecisionLog.Record(this, "dispatch", "FoodTrade", band, units * nutrition);
             WorldStats.Add(Faction, WorldStats.FoodSold, units * nutrition);
         }
         WorldStats.Add(Faction, WorldStats.FoodTrades);

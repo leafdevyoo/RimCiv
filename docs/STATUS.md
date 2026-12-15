@@ -1,5 +1,14 @@
 # RimCiv — continuidade / handoff
 
+## 2026-12-15 · Coleta de decisões / Decision logging
+
+- **PT-BR** · Base `0332362` na branch `diagnostico-economia-1.7`. A configuração existente de estatísticas também grava `decisions-<semente>.csv` por dia e ao salvar. Socorro, expansão, imigração, cargas, entregas e trocas. [Campos e análise](AI-TEST-1.7.md). Builds 1.6 e 1.7 limpas. 1.6 apenas compilada. Backup fora de Mods. DLL 1.7 instalada idêntica à de `test-runs/RimCiv-1.7-coleta.zip`.
+- **EN** · Base `0332362`. Existing statistics switch also writes a daily and save-time decision CSV for relief, expansion, immigration, dispatch, delivery and barter. [Fields and analysis](AI-TEST-1.7.md). Clean builds for both versions, 1.6 build only. Backup outside Mods. Installed 1.7 DLL matches the ZIP above.
+- ZIP SHA-256 `7ED056A4510510565BEE3C652199B1D4B7BE8CE038412CD471AA05EECDF4BE21`
+- DLL SHA-256 `8FFC7BA19D4E701662D61B7BF63DFBED92D213A2C7E38F0C546D0B211AC6B376`
+- **PT-BR** · `test-runs/coleta1` em cópia de brotherhood do dia 30, mais dez dias (10902 TPS), recarga 664/664, mais três (8749 TPS), 659/659. Nenhum erro nos logs. 3910 linhas válidas em 476523 bytes. 38 viagens ligadas a entrega ou troca, cinco cruzando a recarga. Sete sem conclusão observada e duas chegadas sem saída registrada. Dos 1275 exames de socorro, 1025 pararam por reserva, 114 por trabalhadores e 136 por destino. Houve 199 avaliações locais abaixo de oito dias, não necessariamente pedidos explícitos. O envio emergencial não ocorreu naturalmente. O relatório passou em casos sintéticos de recarga, retorno no tempo, destino divergente e escrita parcial. Próximo passo é examinar outra semente, validar a interface e comparar reservas e alcance antes de mudar regras.
+- **EN** · Disposable brotherhood day 30 copy, ten days (10902 TPS), reload 664/664, three more (8749 TPS), final 659/659. No logged errors. 3910 valid records in 476523 bytes. 38 matched trips including five across reload, seven open and two arrivals without observed dispatch. Of 1275 relief checks, 1025 stopped on stocks, 114 on labor and 136 on destinations. 199 observations below eight days, not necessarily requests. No natural emergency dispatch observed. Synthetic checks covered reloads, rewinds, wrong destination and partial writes. Next, examine another seed, visually test the panel and compare reserves and range before policy changes.
+
 ## 2026-12-15 · Diagnóstico de abastecimento / Food supply diagnostics
 
 - **PT-BR** · `main` e `teste-ia-1.7` publicadas em `6ca57c8`. Nova branch `diagnostico-economia-1.7`. Censo → Abastecimento mostra estoque em dias, reserva, fome, nutrição em missões Supply e o primeiro motivo real que interrompeu o último envio emergencial ou o destino e quantidade despachada. Busca por cidade/facção, filtro e salto ao mapa. A decisão fica somente em memória e aguarda a próxima avaliação ao carregar. Não altera a política da IA nem menus nativos.

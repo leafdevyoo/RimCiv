@@ -32,7 +32,7 @@
   <RimCiv.Settings.Roads>Facções constroem estradas</RimCiv.Settings.Roads>
   <RimCiv.Settings.RoadsTip>As vilas mandam pequenas turmas de gente real para construir estradas nas rotas mais usadas, um trecho por vez, depois de cuidar de comida, defesa e fundação de bases. Primeiro trilhas, depois estradas de terra, e de pedra onde o movimento é grande. Usam as estradas do próprio jogo, então mods de estrada as enxergam.</RimCiv.Settings.RoadsTip>
   <RimCiv.Settings.RecordStats>Gravar estatísticas do mundo (para equilíbrio)</RimCiv.Settings.RecordStats>
-  <RimCiv.Settings.RecordStatsTip>Uma vez por dia, grava uma linha por facção em RimCiv\stats-[semente do mundo]-demography.csv, ao lado da pasta Saves: população, nascimentos e mortes, comida, coleta, produção das oficinas, comércio, guerras, estradas, rebanhos, capital e pesquisa. Desligado por padrão.</RimCiv.Settings.RecordStatsTip>
+  <RimCiv.Settings.RecordStatsTip>Uma vez por dia, grava uma linha por facção em RimCiv\stats-[semente do mundo]-demography.csv, ao lado da pasta Saves: população, nascimentos e mortes, comida, coleta, produção das oficinas, comércio, guerras, estradas, rebanhos, capital e pesquisa. Desligado por padrão. Também registra decisões de socorro, expansão, imigração e transporte em decisions-[semente].csv. Os arquivos crescem durante a campanha.</RimCiv.Settings.RecordStatsTip>
   <RimCiv.Mission.RoadWork>construindo estrada</RimCiv.Mission.RoadWork>
   <RimCiv.Tab.TemperamentSuffix>, {0}</RimCiv.Tab.TemperamentSuffix>
   <RimCiv.Temperament.Raider>saqueadores</RimCiv.Temperament.Raider>

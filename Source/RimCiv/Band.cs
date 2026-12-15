@@ -586,7 +586,10 @@ public partial class Band : WorldObject
         Community customer = target?.GetComponent<Community>();
         if (customer != null && customer.Active)
         {
+            float carried = DecisionLog.EdibleNutrition(cargo);
             customer.BarterWith(cargo, Faction);
+            if (carried > 0f)
+                DecisionLog.Record(customer, "barter", "NetFood", this, carried - DecisionLog.EdibleNutrition(cargo));
             GoHome();
             return;
         }
@@ -710,6 +713,7 @@ public partial class Band : WorldObject
         Community community = target?.GetComponent<Community>();
         if (community != null)
         {
+            DecisionLog.Record(community, "delivery", mission.ToString(), this, food);
             community.food += food;
             community.NoteImport(food);
             if (mission == BandMission.Tribute)

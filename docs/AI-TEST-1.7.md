@@ -2,6 +2,42 @@
 
 Base da beta comunitária `ea4d9b4`. Consulte [STATUS.md](STATUS.md) para ver os testes da branch `teste-ia-1.7`. Gere um ZIP novo para testar o código atual. A DLL pública da 1.6 continua na versão da beta.
 
+## Coleta local / Local decision log
+
+**PT-BR** · Ative **Gravar estatísticas do mundo** antes da campanha. Em `RimCiv` ao lado de `Saves`,
+o CSV por facção continua igual. `decisions-<semente>.csv` recebe lotes ao final do dia e ao salvar.
+Desativar antes da gravação pode descartar o lote pendente. Os arquivos crescem com o mundo.
+A coleta não inclui nomes de pawns. Registra nomes de comunidades e facções, inclusive os personalizados.
+Use uma semente distinta por campanha para evitar misturar históricos.
+
+**EN** · Enable world statistics before playing. The faction CSV is unchanged. A second file,
+`RimCiv/decisions-<seed>.csv` next to Saves, appends batches at day end and on save.
+Turning recording off before a flush can discard the pending batch. Files grow with the simulation.
+Town and faction names, including custom ones, are recorded. Pawn names are omitted. Use distinct seeds.
+
+`python tools/decision_report.py "decisions-brotherhood.csv"`
+
+| Evento / event | Interpretação / interpretation |
+|---|---|
+| relief | Primeira barreira ao envio emergencial ou Sent. Dados anteriores à partida. / First emergency dispatch blocker or Sent. Pre-departure snapshot. |
+| expansion | Primeiro impedimento, sorteio ou partida. Partida não confirma fundação. / First blocker, roll or departure. Departure does not establish founding. |
+| immigration | Capacidade e comida projetadas após a chegada e migrantes a caminho. Chance somente se elegível. / Projected capacity and food including inbound people. Chance only for eligible towns. |
+| dispatch | Saída de especialista, entreposto, rota entre aldeias, tributo ou comércio alimentar após carregar. / Loaded specialist, corridor, hamlet supply, tribute or food sale departure. |
+| delivery | Nutrição efetivamente transferida em Supply ou Tribute. Estoque de destino antes da entrega. / Actual Supply or Tribute nutrition transferred. Pre-delivery destination stock. |
+| barter | Diferença líquida de nutrição comestível na carga de mercadores que chegaram com comida. / Net edible nutrition removed from merchant cargo arriving with food. |
+
+`needsRelief` indica menos de oito dias de estoque na avaliação, sem presumir pedido formal.
+`NoRoll` indica sorteio sem sucesso. Somente decisões executadas geram linhas. O relatório agrupa
+por sessão de jogo, cruza grupo e extremos da viagem em ordem de ticks e descarta ligações pendentes
+ao voltar no tempo. Uma viagem aberta não comprova perda. Separar repetições antes de somar dias.
+Não cobre todos os tipos de caravana, entregas diretas ao mapa do jogador ou todos os motivos de retorno.
+
+`needsRelief` flags fewer than eight days of food at evaluation, not an explicit request.
+`NoRoll` means an unsuccessful roll. Only executed checks produce rows. The report separates sessions
+and matches group and endpoint IDs on a forward timeline. Rewinds clear open matches.
+Unmatched dispatches do not establish losses. Separate replays before summing days.
+Some caravans, player map deliveries and return causes are outside this log.
+
 ## Diagnóstico de abastecimento / Food supply diagnostics
 
 `python tools/economy_report.py "stats-brotherhood-demography.csv" --days 120`

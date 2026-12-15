@@ -32,7 +32,7 @@
   <RimCiv.Settings.Roads>Factions build roads</RimCiv.Settings.Roads>
   <RimCiv.Settings.RoadsTip>Towns send small crews of real people to build roads along their busiest routes, a stretch at a time, after food, defence and founding new settlements are taken care of. Paths first, then dirt roads, then stone roads where traffic is heavy. They use the game's own roads, so road mods see them.</RimCiv.Settings.RoadsTip>
   <RimCiv.Settings.RecordStats>Record world statistics (for balancing)</RimCiv.Settings.RecordStats>
-  <RimCiv.Settings.RecordStatsTip>Once a day, writes one line per faction to RimCiv\stats-[world seed]-demography.csv, next to your Saves folder: population, births and deaths, food, gathering, workshop output, trade, wars, roads, herds, capital and research. Off by default.</RimCiv.Settings.RecordStatsTip>
+  <RimCiv.Settings.RecordStatsTip>Once a day, writes one line per faction to RimCiv\stats-[world seed]-demography.csv, next to your Saves folder: population, births and deaths, food, gathering, workshop output, trade, wars, roads, herds, capital and research. Off by default. Also logs relief, expansion, immigration and shipments to decisions-[seed].csv. Files grow over the course of a campaign.</RimCiv.Settings.RecordStatsTip>
   <RimCiv.Mission.RoadWork>building a road</RimCiv.Mission.RoadWork>
   <RimCiv.Tab.TemperamentSuffix>, {0}</RimCiv.Tab.TemperamentSuffix>
   <RimCiv.Temperament.Raider>raiders</RimCiv.Temperament.Raider>

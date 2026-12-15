@@ -198,7 +198,10 @@ public partial class Community : WorldObjectComp
             return;
         }
         if (!IsHamlet) PlanCorridorSupply();
-        SendSupplies();
+        DecisionLog.Snapshot? before = DecisionLog.Capture(this);
+        Band relief = SendSupplies();
+        if (before.HasValue)
+            DecisionLog.Record(this, "relief", LastRelief.Result.ToString(), relief, relief?.food, before);
         if (IsHamlet)
         {
             WarnIfStarving();
@@ -213,7 +216,9 @@ public partial class Community : WorldObjectComp
             SendTribute();
             DriftToCapital();
             MigrateIfPressed();
-            FoundNewSettlement();
+            DecisionLog.Snapshot? origin = DecisionLog.Capture(this);
+            string expansion = FoundNewSettlement();
+            DecisionLog.Record(this, "expansion", expansion, before: origin);
             WageWar();
             SendMerchants();
             SendFoodTraders();
@@ -452,24 +457,24 @@ public partial class Community : WorldObjectComp
         return true;
     }
 
-    private void SendSupplies()
+    private Band SendSupplies()
     {
         float days = FoodDays;
         if (days < 30f)
         {
             LastRelief = new ReliefDecision(ReliefResult.Reserve, days);
-            return;
+            return null;
         }
         int workers = Workers.Count();
         if (workers < 6)
         {
             LastRelief = new ReliefDecision(ReliefResult.Workers, workers);
-            return;
+            return null;
         }
         if (!CooledDown(lastSupplyTick, 10f))
         {
             LastRelief = new ReliefDecision(ReliefResult.Waiting);
-            return;
+            return null;
         }
         Community hungry = CivUtility.Communities
             .Where(c => c != this && c.seeded && c.FoodDays < 8f && CivUtility.WillingToSupply(Faction, c.Faction)
@@ -479,55 +484,59 @@ public partial class Community : WorldObjectComp
         if (hungry == null)
         {
             LastRelief = new ReliefDecision(ReliefResult.NoTarget);
-            return;
+            return null;
         }
         List<Pawn> porters = TakeAdults(2);
         if (porters.Count == 0)
         {
             LastRelief = new ReliefDecision(ReliefResult.NoPorters);
-            return;
+            return null;
         }
         lastSupplyTick = Find.TickManager.TicksGame;
         float sent = TakeFood(food * 0.3f);
-        Band.Depart(BandMission.Supply, porters, this, hungry.parent, sent);
+        Band band = Band.Depart(BandMission.Supply, porters, this, hungry.parent, sent);
         LastRelief = new ReliefDecision(ReliefResult.Sent, sent, hungry.parent.Label);
+        return band;
     }
 
     /// <summary>
     /// A new settlement is a group of people who pack up and walk. It needs a parent that can
     /// spare them, stores to feed them, and land worth settling; money alone does nothing.
     /// </summary>
-    private void FoundNewSettlement()
+    private string FoundNewSettlement()
     {
         float rate = RimCivMod.Settings.expansionRate;
-        if (rate <= 0f || Population < 9 || Workers.Count() < 6 || FoodDays < 15f || Wealth < 300f
-            || !CooledDown(lastSettlerTick, 30f) || Population < Capacity * 0.5f
-            || !Rand.Chance(0.03f * rate * Temperament.Of(Faction).expansion * (SeatWanted(out _) ? SeatUrgency : 1f)))
-        {
-            return;
-        }
+        if (rate <= 0f) return "Disabled";
+        if (Population < 9) return "Population";
+        if (Workers.Count() < 6) return "Workers";
+        if (FoodDays < 15f) return "Food";
+        if (Wealth < 300f) return "Wealth";
+        if (!CooledDown(lastSettlerTick, 30f)) return "Cooldown";
+        if (Population < Capacity * 0.5f) return "RoomAtHome";
+        if (!Rand.Chance(0.03f * rate * Temperament.Of(Faction).expansion * (SeatWanted(out _) ? SeatUrgency : 1f)))
+            return "NoRoll";
         int leaving = Mathf.Clamp(Population / 3, 3, 6);
         while (leaving >= 3 && !CanFoundWith(leaving)) leaving--;
-        if (leaving < 3) return;
+        if (leaving < 3) return "CannotSpareSettlers";
         if (CivUtility.SettlementsOf(Faction) >= 20)
         {
-            return;
+            return "FactionLimit";
         }
         if (TryFoundSeat(leaving))
         {
-            return;
+            return "SeatDeparted";
         }
         if (!ExpansionPlan.TryChoose(this, leaving, out PlanetTile site, out ExpansionGoal goal, out int _, out WorldObject partner))
         {
             NoteNoSite();
-            return;
+            return "NoSite";
         }
         lastSettlerTick = Find.TickManager.TicksGame;
         List<Pawn> settlers = TakeAdults(leaving);
         if (settlers.Count < 3)
         {
             AddResidents(settlers);
-            return;
+            return "TooFewSettlers";
         }
         Band band = Band.Depart(BandMission.Settle, settlers, this, null, TakeFood(ExpansionPlan.Provisions(settlers.Count)));
         band.foundsFoodTown = goal == ExpansionGoal.Food;
@@ -535,6 +544,7 @@ public partial class Community : WorldObjectComp
         band.SetDestination(site);
         stock.MoveShareTo(band.cargo, 0.3f);
         CivUtility.World.Chronicle("RimCiv.Chronicle.Settlers".Translate(Faction.Name, parent.Label, settlers.Count, ("RimCiv.Goal." + goal).Translate()));
+        return "Departed";
     }
 
     private const float SeatUrgency = 3f;

@@ -118,6 +118,7 @@ public partial class Community
         band.food = TakeFood(units * nutritionEach);
         band.foodDef = staple;
         band.tradeGood = staple;
+        DecisionLog.Record(this, "dispatch", "Specialist", band, band.food);
         WorldStats.Add(Faction, WorldStats.SupplyFoodSent, band.food);
         CivUtility.SupplyFoodSent += band.food;
     }
@@ -187,6 +188,7 @@ public partial class Community
         float units = Mathf.Min(spare / nutritionEach, band.FreeCapacity * 0.9f / Mathf.Max(staple.GetStatValueAbstract(StatDefOf.Mass), 0.01f));
         band.food = TakeFood(units * nutritionEach);
         band.foodDef = staple;
+        if (mission == BandMission.Supply) DecisionLog.Record(this, "dispatch", "Hamlet", band, band.food);
         CivUtility.SupplyFoodSent += band.food;
     }
 
