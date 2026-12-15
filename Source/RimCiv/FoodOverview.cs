@@ -7,7 +7,7 @@ using Verse;
 
 namespace RimCiv;
 
-internal enum ReliefResult { Pending, Reserve, Workers, Waiting, NoTarget, NoPorters, Sent }
+internal enum ReliefResult { Pending, Reserve, Workers, Waiting, NoTarget, OutOfRange, Unreachable, Covered, NoPorters, Sent }
 
 // Session-only observation. Never rerun a decision or consume RNG when drawing the census.
 internal readonly struct ReliefDecision
@@ -66,7 +66,7 @@ internal sealed class FoodOverview
         incoming.Clear();
         foreach (Band band in Find.WorldObjects.AllWorldObjects.OfType<Band>())
         {
-            if (band.mission != BandMission.Supply || band.target == null) continue;
+            if (!Community.IsFoodShipment(band)) continue;
             Community target = band.target.GetComponent<Community>();
             if (target == null) continue;
             incoming.TryGetValue(target, out float amount);

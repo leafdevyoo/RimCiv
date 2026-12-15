@@ -52,7 +52,7 @@ internal sealed class DecisionLog
         }
 
         public override string ToString() => FormattableString.Invariant(
-            $"{people},{workers},{food:0.###},{need:0.###},{days:0.###},{reserve:0.###},{hungry},{(days < 8f ? 1 : 0)}");
+            $"{people},{workers},{food:0.###},{need:0.###},{days:0.###},{reserve:0.###},{hungry},{(days < Community.ReliefDays ? 1 : 0)}");
     }
 
     internal static void Record(Community town, string action, string result, Band band = null,

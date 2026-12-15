@@ -332,7 +332,7 @@ You can have a caravan at the hamlet when they arrive, which means a real battle
   <RimCiv.Food.Open>Food supply</RimCiv.Food.Open>
   <RimCiv.Food.Back>Back to census</RimCiv.Food.Back>
   <RimCiv.Food.Shortages>Hunger or below seasonal reserve</RimCiv.Food.Shortages>
-  <RimCiv.Food.Hint>Search by town or faction. Click a row to locate it. Incoming nutrition covers supply missions only. The last decision concerns sending emergency relief, not receiving it.</RimCiv.Food.Hint>
+  <RimCiv.Food.Hint>Search towns or factions. Click to locate. Incoming nutrition includes direct supplies and tributes. Decisions concern outgoing emergency relief.</RimCiv.Food.Hint>
   <RimCiv.Food.Town>Town · Faction</RimCiv.Food.Town>
   <RimCiv.Food.Days>Days / target</RimCiv.Food.Days>
   <RimCiv.Food.Hunger>Hungry (d)</RimCiv.Food.Hunger>
@@ -340,11 +340,14 @@ You can have a caravan at the hamlet when they arrive, which means a real battle
   <RimCiv.Food.Decision>Last relief decision</RimCiv.Food.Decision>
   <RimCiv.Food.Empty>No matches</RimCiv.Food.Empty>
   <RimCiv.Food.Pending>Awaiting evaluation</RimCiv.Food.Pending>
-  <RimCiv.Food.Reserve>Food: {0} of 30 days</RimCiv.Food.Reserve>
-  <RimCiv.Food.Workers>Workers: {0} of 6</RimCiv.Food.Workers>
+  <RimCiv.Food.Reserve>No seasonal surplus ({0} days in stock)</RimCiv.Food.Reserve>
+  <RimCiv.Food.Workers>Available laborers: {0} of 6</RimCiv.Food.Workers>
   <RimCiv.Food.Waiting>Within 10-day cooldown</RimCiv.Food.Waiting>
   <RimCiv.Food.NoTarget>No eligible town within range</RimCiv.Food.NoTarget>
-  <RimCiv.Food.NoPorters>No available porters</RimCiv.Food.NoPorters>
+  <RimCiv.Food.NoPorters>No porters or carrying capacity</RimCiv.Food.NoPorters>
   <RimCiv.Food.Sent>Sent {0} to {1}</RimCiv.Food.Sent>
   <RimCiv.Food.Age>{0} h ago</RimCiv.Food.Age>
+  <RimCiv.Food.OutOfRange>Only targets beyond reach</RimCiv.Food.OutOfRange>
+  <RimCiv.Food.Unreachable>No viable route</RimCiv.Food.Unreachable>
+  <RimCiv.Food.Covered>Less than one nutrition needed after incoming food</RimCiv.Food.Covered>
 </LanguageData>

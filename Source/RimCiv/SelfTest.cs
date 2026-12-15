@@ -105,6 +105,7 @@ public static class SelfTest
         try
         {
             ConfigureDemography();
+            CheckRelief();
             Log.Message(Line($"start: {days} days, {CivUtility.Communities.Count} communities, world pop {CivUtility.WorldPopulation}"));
             Census("day0");
             CheckHomelands();
@@ -272,6 +273,7 @@ public static class SelfTest
         try
         {
             ConfigureDemography();
+            CheckRelief();
             int loaded = CountPeople();
             if (GenCommandLine.TryGetCommandLineArg("rimcivexpected", out string argExpected)
                 && int.TryParse(argExpected, out int expected) && loaded != expected)
@@ -899,6 +901,25 @@ public static class SelfTest
         rallied = lead.MarchOn(target, lead.ArmyAvailable);
         var coming = Find.WorldObjects.AllWorldObjects.OfType<Band>().Where(b => b.mission == BandMission.Rally && b.Faction == lead.Faction).ToList();
         Log.Message(Line($"rally march: {rallied?.pawns.Count} at the muster, {coming.Sum(b => b.pawns.Count)} walking in from {coming.Count} places, marches in {rallied?.DaysToArrive:0.0} days"));
+    }
+
+    private static void CheckRelief()
+    {
+        if (Community.ReliefDeficit(5f, 10f, 30f) != 0f || Community.ReliefDeficit(5f, 10f, 12f) != 18f ||
+            Community.SupplyLoad(3f, 20f, 50f, 1f, 1f) != 3f ||
+            Community.SupplyLoad(50f, 2f, 50f, 1f, 1f) != 2f ||
+            Community.SupplyLoad(50f, 20f, 10f, 0.5f, 2f) != 2.5f ||
+            Community.SupplyLoad(50f, 20f, 10f, 1f, 0f) != 0f)
+            throw new InvalidOperationException("Food shipment exceeded available surplus, need or capacity");
+        Log.Message(Line("RELIEF reserve, incoming, shortage and mass checks OK"));
+    }
+
+    internal static void CheckShipment(Band band, float spare, float wanted)
+    {
+        if (!running) return;
+        if (band.food <= 0f || band.food > spare + 0.001f || band.food > wanted + 0.001f ||
+            band.LoadMass > band.CarryCapacity + 0.001f)
+            throw new InvalidOperationException("Invalid supply load");
     }
 
     private static void CheckStrategy()

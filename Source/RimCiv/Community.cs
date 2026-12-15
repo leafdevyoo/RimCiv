@@ -457,48 +457,6 @@ public partial class Community : WorldObjectComp
         return true;
     }
 
-    private Band SendSupplies()
-    {
-        float days = FoodDays;
-        if (days < 30f)
-        {
-            LastRelief = new ReliefDecision(ReliefResult.Reserve, days);
-            return null;
-        }
-        int workers = Workers.Count();
-        if (workers < 6)
-        {
-            LastRelief = new ReliefDecision(ReliefResult.Workers, workers);
-            return null;
-        }
-        if (!CooledDown(lastSupplyTick, 10f))
-        {
-            LastRelief = new ReliefDecision(ReliefResult.Waiting);
-            return null;
-        }
-        Community hungry = CivUtility.Communities
-            .Where(c => c != this && c.seeded && c.FoodDays < 8f && CivUtility.WillingToSupply(Faction, c.Faction)
-                        && Find.WorldGrid.ApproxDistanceInTiles(Tile, c.Tile) < 35f)
-            .OrderBy(c => c.FoodDays)
-            .FirstOrDefault();
-        if (hungry == null)
-        {
-            LastRelief = new ReliefDecision(ReliefResult.NoTarget);
-            return null;
-        }
-        List<Pawn> porters = TakeAdults(2);
-        if (porters.Count == 0)
-        {
-            LastRelief = new ReliefDecision(ReliefResult.NoPorters);
-            return null;
-        }
-        lastSupplyTick = Find.TickManager.TicksGame;
-        float sent = TakeFood(food * 0.3f);
-        Band band = Band.Depart(BandMission.Supply, porters, this, hungry.parent, sent);
-        LastRelief = new ReliefDecision(ReliefResult.Sent, sent, hungry.parent.Label);
-        return band;
-    }
-
     /// <summary>
     /// A new settlement is a group of people who pack up and walk. It needs a parent that can
     /// spare them, stores to feed them, and land worth settling; money alone does nothing.

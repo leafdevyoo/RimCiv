@@ -49,10 +49,12 @@ estoque e consumo agregados nesses dias. Isso não comprova que exista um fornec
 `recordedSupplySent` soma o campo histórico de despachos, que não cobre todo socorro emergencial nem atesta entregas.
 
 No Censo → Abastecimento, confira a busca, filtro, rolagem, salto ao mapa e textos em ambas as línguas.
-A última decisão é do **doador**. Exige 30 dias de comida, seis trabalhadores, intervalo de dez dias e
-destino com menos de oito dias, distância inferior a 35 tiles e mesma facção ou acordo compatível.
-Tenta enviar dois carregadores e 30% do estoque. Comércio, entrepostos e especialistas seguem regras próprias.
-A coluna em trânsito inclui missões Supply e pode mudar antes da entrega. Após recarregar, aguarde a avaliação diária.
+A última decisão é do **doador**. Socorro requer excedente sobre a reserva sazonal, seis trabalhadores
+fora da guarnição e intervalo de dez dias. Procura falta abaixo de oito dias na mesma camada, a menos
+de 35 tiles, com rota e facção ou tratado compatível. Até dois carregadores levam o menor valor entre
+a falta descontadas as cargas em trânsito, o excedente e a capacidade de transporte. O mínimo é uma
+unidade de nutrição. A coluna em trânsito inclui Supply e Tribute diretos, sujeitos a perdas.
+Após recarregar, aguarde a avaliação diária. Comércio, entrepostos e especialistas têm regras próprias.
 
 **EN** · Pass the CSV path from world statistics. This read-only report uses the latest available days,
 replaces replayed days and skips a partial trailing row. Hunger days count days with any hungry town.
@@ -60,10 +62,12 @@ The 15/30-day columns compare aggregate stock to demand on those days. They cann
 Recorded supply dispatches omit some emergency relief and do not prove delivery.
 
 Check search, filters, scrolling, map jumps and both languages in Census → Food supply. The last decision
-belongs to the **sender**. Emergency relief needs 30 food days, six workers, a ten-day cooldown and a target
-below eight days within less than 35 tiles, in the same faction or covered by an eligible treaty. It attempts
-to send two porters and 30% of stock. Trade, corridors and specialists use separate rules. Inbound Supply
-loads can change en route. After loading, wait for the next daily assessment.
+belongs to the **sender**. Relief requires surplus above seasonal reserves, six non-garrison workers
+and a ten-day cooldown. It looks for a reachable town below eight days, on the same layer, less than
+35 tiles away, in the same faction or with an eligible treaty. Up to two porters take the smallest of
+the remaining shortfall, surplus and carrying capacity. Minimum load is one nutrition. Inbound includes
+direct Supply and Tribute loads, which can suffer losses. Allow a daily check after reloading.
+Trade, corridors and specialists have their own rules.
 
 ## Demografia experimental / Experimental demography
 

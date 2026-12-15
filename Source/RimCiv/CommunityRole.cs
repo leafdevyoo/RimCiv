@@ -98,7 +98,9 @@ public partial class Community
         float spare = food - DailyNeed * ReserveFoodDays;
         Community hungry = CivUtility.Communities
             .Where(c => c != this && c.Faction == Faction && c.IsSpecialist && c.FoodDays < FeedTargetDays
-                        && Find.WorldGrid.ApproxDistanceInTiles(Tile, c.Tile) <= FeedRange * WorldScale.Factor && !CivUtility.Communities.Any(o => o.SupplyBound == c))
+                        && Tile.Layer == c.Tile.Layer && Find.WorldGrid.ApproxDistanceInTiles(Tile, c.Tile) <= FeedRange * WorldScale.Factor
+                        && !Find.WorldObjects.AllWorldObjects.OfType<Band>().Any(b => IsFoodShipment(b) && b.target == c.parent)
+                        && Find.WorldReachability.CanReach(Tile, c.Tile))
             .OrderBy(c => c.FoodDays)
             .FirstOrDefault();
         if (hungry == null || spare < hungry.DailyNeed * 5f)
@@ -122,10 +124,6 @@ public partial class Community
         WorldStats.Add(Faction, WorldStats.SupplyFoodSent, band.food);
         CivUtility.SupplyFoodSent += band.food;
     }
-
-    /// <summary>The community a supply band from here is walking to right now, if any.</summary>
-    private Community SupplyBound => Find.WorldObjects.AllWorldObjects.OfType<Band>()
-        .FirstOrDefault(b => b.mission == BandMission.Supply && b.home == parent)?.target?.GetComponent<Community>();
 
     /// <summary>What a specialist pays the porters who brought its food: its own ore or timber, by value.</summary>
     public void PayForFood(Band porters, float foodValue)

@@ -1,5 +1,10 @@
 # RimCiv — continuidade / handoff
 
+## 2026-12-15 · Socorro por excedente / Surplus relief
+
+- **PT-BR** · Base `5db48b4` incorporada por avanço direto local de `teste-ia-1.7`. Socorro e corredor compartilham carregamento. Socorro protege a reserva sazonal, desconta comida direta a caminho, verifica trabalhadores civis, rota e capacidade. Diagnóstico separa distância, trajeto e necessidade coberta. Builds 1.6 e 1.7 e três testes Python passaram. Na cópia 1.7 `econ-relief` de brotherhood, dez dias espontâneos, 980 avaliações, três envios, três cobertas e 49 fora do alcance (26 na Cancer Pests). Auditorias e recarga de 665 habitantes OK. Envios não comprovam entrega. Sem teste em jogo 1.6. Próxima ação é verificar materiais e receitas nas definições carregadas.
+- **EN** · Base `5db48b4` via local fast-forward on `teste-ia-1.7`. Relief and corridor share loading. Relief protects seasonal reserves, counts direct inbound food and checks civilian labor, reachability and capacity. Separate distance, route and covered diagnostics. Both builds and three Python tests passed. The isolated 1.7 brotherhood replay `econ-relief` ran ten natural days, 980 checks, three dispatches, three covered and 49 outside range (26 in Cancer Pests). Audits and reload of 665 people passed. Dispatch does not prove delivery. No 1.6 runtime test. Next check materials and recipes in loaded definitions.
+
 ## 2026-12-15 · Economia e mods / Economy and mods
 
 - **PT-BR** · Base `ca1510d`. [Auditoria bilíngue](ECONOMY-MODS.md) do fluxo econômico, especialização, expansão, pesquisa e conteúdo externo. Conferidos código, 13 dias anteriores de `coleta1` e exemplos XML locais. Em 13 avaliações por vila, Wason e Henmequa tinham zero dias de comida enquanto Pest Port tinha mais de 34. Distância no instante da busca desconhecida. Há reconhecimento parcial de conteúdo e processos fora de RecipeDef. Sem mudanças no jogo ou validação de compatibilidade. Próxima ação sugerida é medir definições finais e exclusões em perfil descartável, sem produção nova.

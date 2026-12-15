@@ -62,6 +62,7 @@ def analyze(path):
         row = dict(session=group[0], faction=group[1], affectedTowns=len(affected[group]),
                    bracketedSearches=len(overlaps[group]))
         for key in ("checks", "below8", "hungry", "Reserve", "Workers", "Waiting",
+                    "OutOfRange", "Unreachable", "Covered",
                     "NoTarget", "NoPorters", "Sent", "alreadyBelowReserve", "riskAt30pct"):
             row[key] = c[key]
         summary.append(row)
