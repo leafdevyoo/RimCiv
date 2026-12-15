@@ -1,5 +1,19 @@
 # RimCiv — continuidade / handoff
 
+## Distribuição local / Local test package
+
+- **PT-BR** · ZIP experimental para RimWorld 1.7 em `test-runs/RimCiv-1.7-ai-test.zip`, fora do Git. A DLL instalada e a do ZIP têm o mesmo SHA-256. Use uma única cópia do RimCiv com Harmony antes do Core e RimCiv depois dos DLCs. Comece uma campanha de teste separada. A beta pública permanece na 1.6.
+- **EN** · The Git-ignored path above contains the experimental 1.7 ZIP. Installed and packaged DLLs have matching SHA-256 hashes. Use one copy, load Harmony before Core and RimCiv after the official DLCs, and start a separate test game. The public beta stays on 1.6.
+- ZIP SHA-256 `23B67920BD0362C9AD64126B6C9F5CF1511F65CAB11BE1639F9D7CC939396AC4`
+- DLL SHA-256 `4279EC4306A3ECD6E9DDF0C6DB6B66587F844E2DD58EFB09C1D5D587B416DFDC`
+- Backup inicial / Initial backup · `test-runs/layers/backup`
+
+## Próxima etapa / Next step
+
+Verificar manualmente Censo, Exército, mapa, textos, controles e ritmo de jogo em uma campanha de teste nova. Acompanhar vilas pequenas e abastecimento no inverno em outras sementes. As execuções sem interface não validam a experiência visual. Não foi testada a migração de campanhas da 1.6.
+
+Check Census, Army, world map, translations, controls and pacing manually in a new test game. Compare small settlements and winter supply across more seeds. Headless runs do not validate visuals. Migration of 1.6 campaigns remains untested.
+
 ## 2026-12-14 · Retomada / Baseline
 
 **PT-BR** · Base remota `teste-ia-1.7` em `0a5820b`, anterior `beta-comunidade` em `ea4d9b4`. Cópia local limpa ao iniciar. A beta jogável inclui população, produção, especialização, logística, pesquisa, guerras, diplomacia, aldeias, Censo, Exército, mapa e CSV. O ramo experimental acrescenta estimativa de força e perdas, proteção de trabalhadores e comida, custo de viagem na expansão e ajuste de pesquisa em crises.
@@ -29,7 +43,7 @@ RimWorld 1.7.5028 rev893 · Harmony 3 RC11 · Core + Royalty, Ideology, Biotech,
 
 - **PT-BR** · [O roteiro de teste](AI-TEST-1.7.md) descreve a execução da 1.7 sem interface e o modo `-Observe`. O runner preserva os logs, confere o processo, compara a população após a recarga e verifica as linhas diárias no CSV. As verificações incluem a proteção da origem, provisões e cautela após perdas. O teste observa dias de comida na chegada de colonos. Mantenha os arquivos de teste e backups em `test-runs/`, ignorado pelo Git.
 - **EN** · [The test guide](AI-TEST-1.7.md) covers headless 1.7 runs and `-Observe`. The runner preserves logs, checks the process, compares population after reload and checks daily CSV coverage. Tests cover home reserves, provisions, loss sensitivity and logging the food settlers bring. Local test profiles and backups stay in the Git-ignored `test-runs/`.
-- **Mods** · Harmony Mod 3.0.5.0 / library 3.0.0 RC11. 65 pacotes locais distintos, três declaram 1.7 (Harmony, IsoRim17 e RimCiv experimental). Perfil pessoal apenas com Core e cinco DLCs. A lista salva da 1.6 contém outros 56 mods além de Harmony e conteúdo oficial. Rim War está instalado e fora dessa lista. / 65 distinct local packages, three declaring 1.7. Personal profile uses Core and five DLCs. The saved 1.6 list adds 56 mods beyond Harmony and official content. Rim War is installed but excluded from that list.
+- **Mods** · [Harmony Mod 3.0.5.0 / library 3.0.0 RC11](https://github.com/pardeike/HarmonyRimWorld/releases/tag/v3.0.5.0). 65 pacotes locais distintos. Três declaravam 1.7 no início (Harmony, IsoRim17 e RimCiv experimental) e dez após as atualizações. Perfil pessoal apenas com Core e cinco DLCs. A lista salva da 1.6 contém outros 56 mods além de Harmony e conteúdo oficial. Rim War está instalado e fora dessa lista. / 65 distinct local packages, three declaring 1.7 initially and ten after updates. Personal profile uses Core and five DLCs. The saved 1.6 list adds 56 mods beyond Harmony and official content. Rim War is installed but excluded from that list.
 
 ### Observação / Observation · `test-runs/observe30/profile`
 
@@ -38,7 +52,37 @@ Mundo / world `rick` · 30% · Core + 5 DLCs + Harmony + RimCiv. Os dados abaixo
 | Dias / days | Pessoas / people | Nascimentos / births | Óbitos (combate) / deaths (battle) | Fundações / founded | Abandonos / collapsed | Fome no fim / hungry towns at end | TPS | Save (bytes) |
 |---|---|---|---|---|---|---|---|---|
 | 0–30 | 734 → 763 | 40 | 11 (10) | 3 | 0 | 2 | 3330 | 28006249 |
+| 30–60 | 763 → 760 | 33 | 36 (15) | 7 | 4 | 5 | 3513 | 27085142 |
+| 60–120 | 760 → 755 | 67 | 72 (41) | 4 | 1 | 5 | 4398 | 27501775 |
 
 - **PT-BR** · 30 dias em 540 s. 39 origens elegíveis passaram pelas verificações de reservas, distância e recrutamento. Nenhum erro no log, avisos de UnityStubs e do motor ao sair. As 8 auditorias fecharam. Recarga com 730 residentes e 33 pessoas em trânsito, total 763 preservado. Houve avisos de rituais ocultos na recarga. A próxima etapa é avançar a partir desse save. A partir do dia 30 a DLL também registra a comida ao fundar uma vila.
 - **EN** · 30 days in 540 s. Checks covered 39 eligible sources, home reserves, travel and recruitment. No logged errors. UnityStubs and shutdown warnings. All eight audits balanced. Reload preserved 730 residents and 33 travellers, 763 in all. Hidden ritual warnings on load. Continue from this save. The build from day 30 also records food at founding.
 - **Save anterior / Legacy test** · A cópia do teste roteirizado de `0a5820b` recarregou com 753/753. No XML já faltava `Human82202`, uma referência de parentesco de um personagem da Traders Guild. O aviso não apareceu no novo mundo ao dia 30. / Reloading the previous scripted test preserved 753/753. The old XML already lacked the target of a Traders Guild pawn's parent reference. This warning did not recur in the new world's day 30 reload.
+- **Dia 60** · Mais 30 dias em 512 s, sem erros registrados. Auditoria 723 residentes + 37 em trânsito. As sete fundações desse período chegaram com 18,33 a 19,35 dias de comida. Houve uma campanha militar da IA. Dos quatro lugares abandonados, Nuselonikaeum e Raeve já estavam sem comida no dia 30. Todos os quatro residentes de Thiroven e cinco dos sete de Nuselonikaeum foram localizados em outras comunidades pelos IDs. A causa de cada abandono não foi isolada.
+- **Day 60** · Continued for 30 days in 512 s with no logged errors. Audit counted 723 residents and 37 travellers. Seven settlements started with 18.33–19.35 days of food. One NPC campaign began. Two of the four abandoned towns were already out of food on day 30. Matching IDs located all four former Thiroven residents and five of seven Nuselonikaeum residents in other communities. Individual causes of abandonment remain uncertain.
+- **Dia 120** · 25 auditorias corretas, contando as recargas dos dias 30, 60 e 120. A população fechou em 734 + 140 nascimentos − 119 mortes = 755 (706 residentes e 49 em trânsito). O censo passou de 92 para 100 comunidades, com 14 fundações, cinco abandonos e uma perda em combate. No dia 67, após o saque, Kemebwug ficou sem habitantes. Houve cinco campanhas da IA e um ataque contra o jogador. Na gravação, cinco avisos de memórias sociais de um prisioneiro apontavam para dois animais descartados. O save reabriu. A rotina diária passou a remover de prisioneiros apenas memórias sociais cujo personagem de referência foi descartado pelo jogo.
+- **Day 120** · 25 balanced audits including three reloads. 734 + 140 births − 119 deaths = 755 (706 residents and 49 travellers). The census grew from 92 to 100 communities with 14 foundings, five abandonments and one settlement lost in battle (Kemebwug, day 67). There were five NPC campaigns and one raid against the player. Five save warnings concerned a captive's memories of two discarded animals. The save reloaded. Daily captive updates now remove social memories only when the referenced pawn has been discarded.
+
+### Repetição com a correção / Retest · `test-runs/verify-captive`
+
+- **PT-BR** · A DLL final repetiu os dias 61–120 em outra cópia do save do dia 60. Durou 793 s (4.540 TPS), 75 nascimentos, 59 mortes, nove fundações e dois abandonos. Ao salvar e recarregar, 720 residentes + 56 em trânsito = 776, com 105 comunidades. Save de 28.797.573 bytes. Sem erros de execução ou avisos das cinco referências descartadas. O prisioneiro continuou no arquivo. Os resultados variaram entre as duas execuções do mesmo ponto de partida. Não é possível atribuir a diferença demográfica à correção.
+- **EN** · The final DLL replayed days 61–120 from a separate day 60 copy. 793 s (4,540 TPS), 75 births, 59 deaths, nine foundings and two abandonments. Saving and reloading preserved 720 residents and 56 travellers (776 total), with 105 communities. Save size 28,797,573 bytes. No runtime errors or warnings for the five discarded references. The captive remained in the save. Runs diverged from the same starting point, so the demographic difference cannot be attributed to the fix.
+
+### Compatibilidade / Compatibility
+
+O primeiro teste com os 56 mods adicionais concluiu o dia e salvou, mas falhou com seis erros de inicialização. As cópias antigas foram preservadas em `RimCiv-Backups/20261214-mods1` fora de `Mods`. O SteamCMD baixou as atualizações do Workshop. A lista pessoal não foi editada.
+
+The first test with 56 extra mods saved after one day but failed with six startup errors. SteamCMD downloaded the Workshop updates below. Original packages remain outside Mods in the backup above. The player's mod list was left intact.
+
+| Pacote / Package | Workshop ID | Motivo / Reason |
+|---|---|---|
+| Argonic Core | [2944251509](https://steamcommunity.com/sharedfiles/filedetails/?id=2944251509) | Erro / Error |
+| Vanilla Factions Expanded – Medieval 2 | [3444347874](https://steamcommunity.com/sharedfiles/filedetails/?id=3444347874) | Erro / Error |
+| Vanilla Races Expanded – Phytokin | [2927323805](https://steamcommunity.com/sharedfiles/filedetails/?id=2927323805) | Erro / Error |
+| Vanilla Races Expanded – Sanguophage | [2963116383](https://steamcommunity.com/sharedfiles/filedetails/?id=2963116383) | Erro / Error |
+| Vanilla Races Expanded – Saurid | [2880990495](https://steamcommunity.com/sharedfiles/filedetails/?id=2880990495) | Erro / Error |
+| Vanilla Traits Expanded | [2296404655](https://steamcommunity.com/sharedfiles/filedetails/?id=2296404655) | Erro / Error |
+| Vanilla Expanded Framework | [2023507013](https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013) | Dependência compartilhada / Shared dependency |
+
+- **PT-BR** · Após as atualizações a mesma lista de 64 entradas passou em um dia de teste com 803/803 pessoas e zero erros. Ainda há avisos do motor e do Map Mode Framework ao procurar GeologicalLandforms e ReGrowthCore. Logs locais em `test-runs/mods-1.7/test.log` e `test-runs/mods-1.7-updated/test.log`. Esse teste cobre inicialização, um dia e gravação. Ainda falta avaliar campanhas longas com esses mods.
+- **EN** · The same 64 entries passed a one-day test after updates, with 803/803 people and zero errors. Engine warnings and Map Mode Framework notices for GeologicalLandforms and ReGrowthCore remain. This checks startup, one day and saving. Long campaigns with these extra mods remain untested.

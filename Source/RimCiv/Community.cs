@@ -185,6 +185,7 @@ public partial class Community : WorldObjectComp
         {
             pawn.TickMothballed(GenDate.TicksPerDay);
         }
+        UpdateCaptiveMemories();
         DoDailyWork();
         Consume();
         Mortality();

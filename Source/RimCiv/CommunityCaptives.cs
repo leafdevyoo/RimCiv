@@ -26,6 +26,23 @@ public partial class Community
             "RimCiv.Letter.CaptiveDesc".Translate(pawn.LabelShort, parent.Label, Faction.NameColored, RansomFor(pawn)), LetterDefOf.NegativeEvent, parent);
     }
 
+    // Off-map captives are held outside WorldPawns. Once an animal or pawn is
+    // discarded, their social memories can still point at the unsavable object.
+    private void UpdateCaptiveMemories()
+    {
+        foreach (Pawn captive in captives)
+        {
+            var memories = captive.needs?.mood?.thoughts?.memories;
+            if (memories == null) continue;
+            for (int i = memories.Memories.Count - 1; i >= 0; i--)
+            {
+                var memory = memories.Memories[i];
+                if (memory is Thought_MemorySocial && memory.otherPawn?.Discarded == true)
+                    memories.RemoveMemory(memory);
+            }
+        }
+    }
+
     /// <summary>Once the ransom has been paid, the captive walks home under escort.</summary>
     public void Ransom(Pawn captive, Map home)
     {
