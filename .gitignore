@@ -14,6 +14,10 @@
 *.tmp
 *.cache
 
+# Isolated RimCiv builds, test profiles and local backups
+/test-build-*/
+/test-runs/
+
 # Operating system
 Thumbs.db
 .DS_Store
