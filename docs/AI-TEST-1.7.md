@@ -2,6 +2,50 @@
 
 Base da beta comunitária `ea4d9b4`. Consulte [STATUS.md](STATUS.md) para ver os testes da branch `teste-ia-1.7`. Gere um ZIP novo para testar o código atual. A DLL pública da 1.6 continua na versão da beta.
 
+## Demografia experimental / Experimental demography
+
+**PT-BR** · Em Configurações do mod, a referência inicial afeta a geração fundadora. O limite mundial
+vem ligado (12 por comunidade). Desligar pode elevar o uso de memória, aumentar o save e reduzir TPS.
+Reativar preserva todos. O primeiro nascimento bloqueado em cada intervalo de dez dias gera um aviso.
+O Censo inclui viajantes e ausentes. As opções do mod valem também para campanhas existentes.
+
+A intensidade padrão da imigração externa é 100%. Zero desliga, 300% triplica as chances. Aldeias do jogador
+exigem adesão, colônias jogáveis ficam fora. A simulação avalia comunidades habitadas uma vez por dia.
+Após reservar lugar e comida para migrantes internos a caminho e um novo adulto, a comunidade precisa
+manter sua reserva sazonal, ter bem-estar de pelo menos 45% e estar sem fome. Conflito registrado até
+cinco tiles na mesma camada ou mapa local aberto bloqueia a chegada por cinco dias. A pontuação de paz
+se recupera em 30 dias. Nenhum bônus por perdas, riqueza do jogador ou guerra em outra região.
+
+A qualidade local pondera paz (30%), alimento (25%), bem-estar (20%), estoque por habitante (15%) e
+vagas (10%). A prosperidade salva começa em zero e cobre 6% da distância até uma qualidade melhor por
+dia ou 25% até uma pior. Em crise ou sem vagas cai 35%. A chance diária é 1,8% × intensidade × prosperidade
+× qualidade, limitada a uma chegada por comunidade por dia. Uma chegada reduz a prosperidade em 80%.
+Esses parâmetros são experimentais. A entrada externa cria um adulto da facção sem equipamento inicial.
+A migração entre comunidades movimenta habitantes existentes.
+
+**EN** · The initial reference controls founding generation. The optional world cap defaults to 12 times
+the current number of settlements, including travelers and absentees. Disabling it can increase memory
+and save size and lower TPS. Re-enabling it keeps everyone. Blocked births notify at most once per ten days.
+Mod settings apply to existing worlds too. External immigration defaults to 100% (0 disables, 300% triples
+the rate). Player hamlets are opt-in. Playable colonies are excluded.
+
+Once per day, occupied towns reserve capacity and seasonal food for inbound migrants and one additional
+adult. Hunger, wellbeing below 45%, a local map in use or a recorded clash within five tiles on the same
+layer in the last five days prevent arrivals. Peace recovers over 30 days. Local quality weighs peace (30%),
+food (25%), wellbeing (20%), per-person stock value (15%) and room (10%). Saved prosperity starts at zero,
+moves 6% toward a higher score or 25% toward a lower one daily and drops by 35% when ineligible.
+Daily probability is 1.8% × rate × prosperity × quality. One successful arrival creates one unequipped adult
+of the faction and reduces prosperity by 80%. No scaling with player progress or casualties.
+Internal migration moves existing people. All tuning is experimental.
+
+- `-Unlimited` desliga o limite nesta execução / disables the cap for this run.
+- `-CapPerTown 4` testa um limite baixo / tests a low cap.
+- `-NoImmigration` desliga imigração externa / disables external immigration.
+- `stats-*-demography.csv` separa os novos dados dos arquivos anteriores / keeps new rows separate from old schemas.
+  `externalImmigrants` conta entradas externas, `internalArrivals` chegadas em missão Migrate,
+  `immigrationEligibleTowns` elegibilidade local antes do limite global e `birthsBlockedByCap` sorteios
+  de nascimento barrados / external arrivals, Migrate arrivals, local eligibility before the cap, and blocked birth rolls.
+
 ## Mudanças
 - Ataques NPC contra assentamentos: estimativa de poder com os mesmos fatores do combate simulado (habilidades, armamento, armadura, tecnologia, muralhas e ajuda já presente). Cautela aumenta após perdas; temperamento ainda influencia. Não é previsão garantida de vitória nem substitui combate em mapa.
 - Recrutamento conta adultos elegíveis, preserva mão de obra e aumenta reserva no inverno.

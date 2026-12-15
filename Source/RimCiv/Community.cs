@@ -82,6 +82,7 @@ public partial class Community : WorldObjectComp
         Scribe_Values.Look(ref lastWarTick, "lastWarTick", -999999);
         Scribe_Values.Look(ref lastSupplyTick, "lastSupplyTick", -999999);
         Scribe_Values.Look(ref lastConvoyTick, "lastConvoyTick", -999999);
+        ExposeImmigration();
         ExposeWork();
         ExposeGarrison();
         ExposeWalls();
@@ -303,6 +304,7 @@ public partial class Community : WorldObjectComp
             }
             if (!CivUtility.World.CanHaveMorePeople)
             {
+                WorldStats.Add(Faction, WorldStats.BlockedBirths);
                 CivUtility.World.NotifyBlockedBirth();
                 continue;
             }

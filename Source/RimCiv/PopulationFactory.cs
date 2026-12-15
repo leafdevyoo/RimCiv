@@ -8,8 +8,7 @@ using Verse;
 namespace RimCiv;
 
 /// <summary>
-/// The only places people are ever created: the founding generation of a world that
-/// already existed before the mod ran, and childbirth. Nothing else may call the generator.
+/// Creates founders, children and single external immigrants. Internal migration transfers existing pawns.
 /// </summary>
 public static class PopulationFactory
 {
@@ -46,6 +45,23 @@ public static class PopulationFactory
     {
         return Generate(new PawnGenerationRequest(PickKind(faction), faction, PawnGenerationContext.NonPlayer,
             forceGenerateNewPawn: true, canGeneratePawnRelations: false, inhabitant: true, allowAddictions: false));
+    }
+
+    internal static Pawn GenerateImmigrant(Faction faction)
+    {
+        PawnKindDef kind = PickKind(faction);
+        if (kind == null || !kind.RaceProps.Humanlike || kind.factionLeader) return null;
+        Pawn immigrant = Generate(new PawnGenerationRequest(kind, faction, PawnGenerationContext.NonPlayer,
+            forceGenerateNewPawn: true, canGeneratePawnRelations: false, inhabitant: true,
+            allowFood: false, allowAddictions: false, forceNoGear: true,
+            developmentalStages: DevelopmentalStage.Adult, biologicalAgeRange: new FloatRange(18f, 55f)));
+        if (immigrant == null) return null;
+        // Some pawn kinds can still acquire apparel despite forceNoGear. Only strip the
+        // newly generated pawn, before the community can issue anything from its stores.
+        immigrant.equipment?.DestroyAllEquipment();
+        immigrant.apparel?.DestroyAll();
+        immigrant.inventory?.DestroyAll();
+        return immigrant;
     }
 
     public static bool RollIsChild() => ModsConfig.BiotechActive && Rand.Chance(ChildShare);

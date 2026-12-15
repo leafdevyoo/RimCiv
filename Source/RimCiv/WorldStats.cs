@@ -17,6 +17,10 @@ namespace RimCiv;
 /// </summary>
 public static class WorldStats
 {
+    public const string Immigrants = "externalImmigrants";
+    public const string Eligible = "immigrationEligibleTowns";
+    public const string InternalArrivals = "internalArrivals";
+    public const string BlockedBirths = "birthsBlockedByCap";
     public const string Births = "births";
     public const string Deaths = "deaths";
     public const string BattleDeaths = "battleDeaths";
@@ -56,7 +60,8 @@ public static class WorldStats
         Births, Deaths, BattleDeaths, FoodMade, Wood, Stone, OreValue, ItemsMade, ItemsValue, Firearms, ArmorMade,
         WeaponsIssued, ArmorWorn, TributesSent, TributeFood, TributeGoods, CaravanStops, CaravanGoods, MerchantsSent,
         BarterValue, WarsStarted, Battles, RaidsOnPlayer, Founded, Collapsed, RoadStretches, AnimalsBorn, AnimalsTamed,
-        AnimalsSlaughtered, FoodTrades, FoodSold, SupplyFoodSent, SupplyGoodsBack
+        AnimalsSlaughtered, FoodTrades, FoodSold, SupplyFoodSent, SupplyGoodsBack,
+        Immigrants, Eligible, InternalArrivals, BlockedBirths
     };
 
     private static readonly string[] Snapshot =
@@ -90,7 +95,7 @@ public static class WorldStats
         get
         {
             string seed = GenText.SanitizeFilename(Find.World?.info?.seedString ?? "world");
-            return Path.Combine(GenFilePaths.SaveDataFolderPath, "RimCiv", "stats-" + seed + ".csv");
+            return Path.Combine(GenFilePaths.SaveDataFolderPath, "RimCiv", "stats-" + seed + "-demography.csv");
         }
     }
 

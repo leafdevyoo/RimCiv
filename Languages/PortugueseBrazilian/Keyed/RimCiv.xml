@@ -9,8 +9,11 @@
   <RimCiv.Settings.Warning>Crescimento ilimitado pode aumentar muito os saves e o consumo de memória e reduzir os TPS.</RimCiv.Settings.Warning>
   <RimCiv.Unlimited>Ilimitado</RimCiv.Unlimited>
   <RimCiv.BlockedBirth>O limite populacional mundial impediu um nascimento. Aumente ou desative o limite nas configurações do RimCiv.</RimCiv.BlockedBirth>
+  <RimCiv.Settings.Immigration>Imigração externa: {0}</RimCiv.Settings.Immigration>
+  <RimCiv.Settings.ImmigrationTip>Comunidades pacíficas com reservas e moradia podem atrair um adulto. Zero desativa para todos.</RimCiv.Settings.ImmigrationTip>
+  <RimCiv.Settings.HamletImmigration>Permitir imigração externa nas suas aldeias</RimCiv.Settings.HamletImmigration>
   <RimCiv.Settings.PopCap>Limite de população mundial: {0} por assentamento</RimCiv.Settings.PopCap>
-  <RimCiv.Settings.PopCapTip>Os nascimentos param quando o mundo chega a este número vezes o número de assentamentos, então mundos maiores têm mais espaço. A terra continua limitando cada assentamento. Cada pessoa adiciona cerca de 21 KB ao save.</RimCiv.Settings.PopCapTip>
+  <RimCiv.Settings.PopCapTip>Multiplique este valor pelo número atual de comunidades. O limite inclui viajantes e ausentes. Quando atingido, impede nascimentos e chegadas externas sem remover ninguém.</RimCiv.Settings.PopCapTip>
   <RimCiv.Settings.WorldStart>Começo de um mundo novo</RimCiv.Settings.WorldStart>
   <RimCiv.Settings.WorldStartTip>Só vale para mundos criados depois da escolha. Um mundo já em andamento mantém sua gente; depois do começo, todos nascem ou se mudam.</RimCiv.Settings.WorldStartTip>
   <RimCiv.Settings.WorldStart.Sparse>Escasso: vilas pequenas, espaço para crescer</RimCiv.Settings.WorldStart.Sparse>
@@ -29,7 +32,7 @@
   <RimCiv.Settings.Roads>Facções constroem estradas</RimCiv.Settings.Roads>
   <RimCiv.Settings.RoadsTip>As vilas mandam pequenas turmas de gente real para construir estradas nas rotas mais usadas, um trecho por vez, depois de cuidar de comida, defesa e fundação de bases. Primeiro trilhas, depois estradas de terra, e de pedra onde o movimento é grande. Usam as estradas do próprio jogo, então mods de estrada as enxergam.</RimCiv.Settings.RoadsTip>
   <RimCiv.Settings.RecordStats>Gravar estatísticas do mundo (para equilíbrio)</RimCiv.Settings.RecordStats>
-  <RimCiv.Settings.RecordStatsTip>Uma vez por dia, grava uma linha por facção em RimCiv\stats-[semente do mundo].csv, ao lado da pasta Saves: população, nascimentos e mortes, comida, coleta, produção das oficinas, comércio, guerras, estradas, rebanhos, capital e pesquisa. Desligado por padrão.</RimCiv.Settings.RecordStatsTip>
+  <RimCiv.Settings.RecordStatsTip>Uma vez por dia, grava uma linha por facção em RimCiv\stats-[semente do mundo]-demography.csv, ao lado da pasta Saves: população, nascimentos e mortes, comida, coleta, produção das oficinas, comércio, guerras, estradas, rebanhos, capital e pesquisa. Desligado por padrão.</RimCiv.Settings.RecordStatsTip>
   <RimCiv.Mission.RoadWork>construindo estrada</RimCiv.Mission.RoadWork>
   <RimCiv.Tab.TemperamentSuffix>, {0}</RimCiv.Tab.TemperamentSuffix>
   <RimCiv.Temperament.Raider>saqueadores</RimCiv.Temperament.Raider>
@@ -325,4 +328,5 @@ Você pode ter uma caravana na aldeia quando eles chegarem, o que significa uma 
   <RimCiv.Place.Fields>Campos de {0}</RimCiv.Place.Fields>
   <RimCiv.Mission.PactPayment>pagamento de tratado</RimCiv.Mission.PactPayment>
   <RimCiv.Offer.Received>{0} entregou o pagamento do tratado: {1} de prata.</RimCiv.Offer.Received>
+  <RimCiv.Immigrant>{0} chegou de fora das comunidades simuladas e se estabeleceu em {1}.</RimCiv.Immigrant>
 </LanguageData>

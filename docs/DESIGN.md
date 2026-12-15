@@ -2,8 +2,9 @@
 
 Mod para RimWorld 1.6. Inspirado em Rim War e Economics & Demography, com uma regra que eles não têm:
 
-> **Toda pessoa no mundo é um `Pawn` real. Gente só aparece por nascimento (ou na geração fundadora de
-> um mundo que já existia). Sair de um lugar significa deixar de estar lá.**
+> **Cada pessoa é um `Pawn` real.** Depois da geração fundadora, a população cresce por nascimentos
+> e, quando habilitada, imigração externa de adultos. A migração interna sempre transfere pessoas existentes.
+> O crescimento independe do desempenho do jogador. Perdas militares não geram reposições.
 
 ## Por que não usar o modelo do Rim War
 
@@ -12,7 +13,7 @@ Lido no código do Rim War 1.6:
 | Rim War | Problema | RimCiv |
 |---|---|---|
 | Um colono vale `Rand.Range(0.4, 0.6) * 500` pontos | Números sorteados viram uma base | Colonos são 4 a 6 adultos que saem da população da base de origem |
-| Bases ganham de 2 a 3 pontos por dia vezes multiplicadores, até 100 | Cresce independente de haver gente ou terra | Cresce só com nascimentos, limitados pela comida e pela capacidade da terra |
+| Bases ganham de 2 a 3 pontos por dia vezes multiplicadores, até 100 | Cresce independente de haver gente ou terra | Nascimentos e imigração externa opcional dependem das condições de vida |
 | Guerra e comércio trocam pontos | Ninguém morre de verdade | Baixas são mortes dos pawns envolvidos |
 
 E na produção do Vanilla Outposts: uma fazenda rende `45 / growDays * yield` por ponto de skill a cada
@@ -31,8 +32,12 @@ mod pode entrar em um save existente.
   Num mundo Povoado de 50%, 48 pessoas migravam no primeiro dia, contra 72 no segundo dia antes disso.
 - Cada `Pawn` ocupa cerca de 21 KB no save (medido em um save real com 1306 moradores). O limite do mundo
   é 12 pessoas por assentamento existente, ajustável de 4 a 40: um limite fixo travava mundos grandes, porque
-  um mundo com 249 bases já nascia acima de 1200 e ninguém nascia. A geração fundadora usa 60% desse número
-  por base, com no máximo 18, próximo do número de defensores que uma base do vanilla já tem.
+  um mundo com 249 bases já nascia acima de 1200 e ninguém nascia. O limite pode ser desligado e reativado
+  em campanha. Conta residentes, grupos em trânsito (exceto libertados) e ausentes, como a auditoria.
+  O parâmetro inicial é independente e herda a configuração antiga na primeira leitura.
+- A [imigração externa](AI-TEST-1.7.md) considera reserva sazonal após a chegada, moradia, capacidade,
+  riqueza por pessoa, bem-estar e paz local. O novo adulto chega sem kit. A IA e a economia decidem seu futuro.
+  O jogador precisa habilitar a opção específica para receber imigrantes em aldeias.
 
 ## Terra (`TileProfile`)
 
@@ -480,7 +485,7 @@ dividem o intervalo entre obras e as viagens exigidas. O Censo mostra o temperam
 ## Estatísticas do mundo (`WorldStats`)
 
 Opção desligada por padrão. No fim de cada dia de jogo, grava uma linha por facção em
-`RimCiv/stats-<semente>.csv`, na pasta de dados do jogo (ao lado de `Saves`). Colunas de retrato: bases, população,
+`RimCiv/stats-<semente>-demography.csv`, na pasta de dados do jogo (ao lado de `Saves`). Colunas de retrato: bases, população,
 adultos, crianças, combatentes, armados, com armadura, consumo e estoque de comida, dias de comida, bases com fome,
 riqueza, animais, população, nível e construção da capital, comida importada, era, pesquisa do dia e total,
 temperamento. Contadores do dia: nascimentos, mortes (e em batalha), comida produzida, madeira, pedra, valor de

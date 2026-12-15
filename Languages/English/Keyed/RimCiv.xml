@@ -9,8 +9,11 @@
   <RimCiv.Settings.Warning>Unlimited growth can substantially increase save size and memory use and reduce TPS.</RimCiv.Settings.Warning>
   <RimCiv.Unlimited>Unlimited</RimCiv.Unlimited>
   <RimCiv.BlockedBirth>The world population limit prevented a birth. Raise or disable the limit in RimCiv settings.</RimCiv.BlockedBirth>
+  <RimCiv.Settings.Immigration>External immigration: {0}</RimCiv.Settings.Immigration>
+  <RimCiv.Settings.ImmigrationTip>Peaceful settlements with food and housing may attract an adult. Set to zero to disable for everyone.</RimCiv.Settings.ImmigrationTip>
+  <RimCiv.Settings.HamletImmigration>Allow external immigration in your hamlets</RimCiv.Settings.HamletImmigration>
   <RimCiv.Settings.PopCap>World population limit: {0} per settlement</RimCiv.Settings.PopCap>
-  <RimCiv.Settings.PopCapTip>Births stop once the world holds this many people times its number of settlements, so bigger worlds get more room. The land still limits each settlement. Each person adds about 21 KB to the save file.</RimCiv.Settings.PopCapTip>
+  <RimCiv.Settings.PopCapTip>The cap equals this value times the current settlement count. It includes travelers and temporarily absent people. When full, it blocks births and external arrivals without removing anyone.</RimCiv.Settings.PopCapTip>
   <RimCiv.Settings.WorldStart>How full a new world starts</RimCiv.Settings.WorldStart>
   <RimCiv.Settings.WorldStartTip>Only for worlds created after you choose. A world already in play keeps its people; after the start, everyone is born or moves in.</RimCiv.Settings.WorldStartTip>
   <RimCiv.Settings.WorldStart.Sparse>Sparse: small villages, room to grow</RimCiv.Settings.WorldStart.Sparse>
@@ -29,7 +32,7 @@
   <RimCiv.Settings.Roads>Factions build roads</RimCiv.Settings.Roads>
   <RimCiv.Settings.RoadsTip>Towns send small crews of real people to build roads along their busiest routes, a stretch at a time, after food, defence and founding new settlements are taken care of. Paths first, then dirt roads, then stone roads where traffic is heavy. They use the game's own roads, so road mods see them.</RimCiv.Settings.RoadsTip>
   <RimCiv.Settings.RecordStats>Record world statistics (for balancing)</RimCiv.Settings.RecordStats>
-  <RimCiv.Settings.RecordStatsTip>Once a day, writes one line per faction to RimCiv\stats-[world seed].csv, next to your Saves folder: population, births and deaths, food, gathering, workshop output, trade, wars, roads, herds, capital and research. Off by default.</RimCiv.Settings.RecordStatsTip>
+  <RimCiv.Settings.RecordStatsTip>Once a day, writes one line per faction to RimCiv\stats-[world seed]-demography.csv, next to your Saves folder: population, births and deaths, food, gathering, workshop output, trade, wars, roads, herds, capital and research. Off by default.</RimCiv.Settings.RecordStatsTip>
   <RimCiv.Mission.RoadWork>building a road</RimCiv.Mission.RoadWork>
   <RimCiv.Tab.TemperamentSuffix>, {0}</RimCiv.Tab.TemperamentSuffix>
   <RimCiv.Temperament.Raider>raiders</RimCiv.Temperament.Raider>
@@ -325,4 +328,5 @@ You can have a caravan at the hamlet when they arrive, which means a real battle
   <RimCiv.Place.Fields>{0} Fields</RimCiv.Place.Fields>
   <RimCiv.Mission.PactPayment>treaty payment</RimCiv.Mission.PactPayment>
   <RimCiv.Offer.Received>{0} delivered the treaty payment: {1} silver.</RimCiv.Offer.Received>
+  <RimCiv.Immigrant>{0} settled in {1} after arriving from outside the simulated settlements.</RimCiv.Immigrant>
 </LanguageData>

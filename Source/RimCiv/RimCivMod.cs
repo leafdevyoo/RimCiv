@@ -57,6 +57,8 @@ public class RimCivSettings : ModSettings
     public int peoplePerSettlement = 12;
     public int initialPeople = 12;
     public bool limitGrowth = true;
+    public float immigrationRate = 1f;
+    public bool hamletImmigration;
     public bool realDefenders = true;
     public bool realRaids = true;
     public bool worldRaidsOnly;
@@ -82,6 +84,8 @@ public class RimCivSettings : ModSettings
         else
             Scribe_Values.Look(ref initialPeople, "initialPeople", 12, forceSave: true);
         Scribe_Values.Look(ref limitGrowth, "limitGrowth", true);
+        Scribe_Values.Look(ref immigrationRate, "immigrationRate", 1f);
+        Scribe_Values.Look(ref hamletImmigration, "hamletImmigration");
         Scribe_Values.Look(ref realDefenders, "realDefenders", true);
         Scribe_Values.Look(ref realRaids, "realRaids", true);
         Scribe_Values.Look(ref worldRaidsOnly, "worldRaidsOnly");
@@ -141,6 +145,9 @@ public class RimCivMod : Mod
             list.Label("RimCiv.Settings.Warning".Translate());
         else
             Settings.peoplePerSettlement = (int)list.SliderLabeled("RimCiv.Settings.PopCap".Translate(Settings.peoplePerSettlement), Settings.peoplePerSettlement, 4f, 40f, 0.5f, "RimCiv.Settings.PopCapTip".Translate());
+        Settings.immigrationRate = list.SliderLabeled("RimCiv.Settings.Immigration".Translate(Settings.immigrationRate.ToStringPercent()),
+            Settings.immigrationRate, 0f, 3f, 0.5f, "RimCiv.Settings.ImmigrationTip".Translate());
+        list.CheckboxLabeled("RimCiv.Settings.HamletImmigration".Translate(), ref Settings.hamletImmigration);
         list.CheckboxLabeled("RimCiv.Settings.RealDefenders".Translate(), ref Settings.realDefenders);
         list.CheckboxLabeled("RimCiv.Settings.RealRaids".Translate(), ref Settings.realRaids);
         list.CheckboxLabeled("RimCiv.Settings.WorldRaidsOnly".Translate(), ref Settings.worldRaidsOnly, "RimCiv.Settings.WorldRaidsOnlyTip".Translate());

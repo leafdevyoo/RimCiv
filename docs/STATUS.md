@@ -1,5 +1,35 @@
 # RimCiv — continuidade / handoff
 
+## 2026-12-15 · Pacote para campanha / Campaign build
+
+- **PT-BR** · ZIP local `test-runs/RimCiv-1.7-demografia.zip`. DLL instalada idêntica à empacotada. Backup prévio fora de Mods. Base `c46994b` mais imigração. Em `demo-arrivals` uma chegada falhou na auditoria e o save mostrou um acessório de cabeça. A fábrica agora limpa itens apenas do adulto recém-gerado antes da admissão. Os 120 dias abaixo foram observados antes desta correção. Na versão final, cópias do dia 30 com 667 pessoas passaram nos dois testes de 1.7 abaixo. Compilação 1.6 e 1.7 limpa.
+- **EN** · Local ZIP above matches the installed DLL, with backup outside Mods. Base `c46994b` plus immigration. One arrival failed validation in `demo-arrivals` and a headwrap was visible in the save. The factory now clears gear only from the freshly generated adult before admission. The 120-day run below predates this fix. Both versions built cleanly. Two copies of day 30 with 667 people passed the following final 1.7 checks.
+- ZIP SHA-256 `F9197E6EA76C36EAB20C4F98730983413ECA91FAA4116A6C24F26E6C3B700031`
+- DLL SHA-256 `3B12B4536B2D675B28D4FAAAB7D9C866287CA0C70BC352AE759F9512B09D1620`
+- **PT-BR** · `demo-clean` sem limite, 15 dias, 19 nascimentos, 3 chegadas externas verificadas sem itens e 35 mortes, recarga 654/654, 10222 TPS. `demo-clean-cap` com 4 por comunidade, cinco dias, quatro tentativas de nascimento barradas, nenhuma entrada externa, 13 mortes, 654/654, 8353 TPS. O teto inicial de 392 preservou as 667 pessoas. No teste anterior `demo-lowcap` foram seis bloqueios e a recarga preservou 653/653.
+- **EN** · Uncapped `demo-clean`, 15 days, 19 births, three verified unequipped arrivals, 35 deaths, reload 654/654, 10222 TPS. At four per town, `demo-clean-cap` kept 667 despite a 392 cap, blocked four births, zero arrivals, 13 deaths, 654/654 after five days, 8353 TPS. Previous `demo-lowcap` blocked six births and reloaded at 653/653.
+- **PT-BR** · `demo-mods` falhou na conferência da lista antiga. O jogo removeu cinco IDs ausentes. Com 59 das 64 entradas, um dia terminou em 814/814, 2703 TPS, save de 40033837 bytes e zero erros no log. Avisos de Map Mode Framework e motor. Próxima etapa é verificar visualmente configurações, Censo e avisos em campanha descartável, comparar mais sementes e controles sem imigração e observar fome prolongada.
+- **EN** · `demo-mods` failed the old list check. The game removed five unavailable IDs. With 59 of 64 entries one day finished at 814/814, 2703 TPS, 40033837 bytes saved and zero log errors. Map Mode Framework and engine warnings remain. Next, check settings, census and notices visually in a disposable game, compare more seeds and immigration-off controls, and track prolonged hunger.
+- IDs ausentes / missing IDs · `dakkpasserida.animareplant`, `ykara.elstrages.epoe`, `mehni.pickupandhaul`, `jaeger972.factionterritories`, `mitasamodel.outfitted`.
+
+## 2026-12-15 · Imigração / Immigration
+
+- **PT-BR** · Base `c46994b`. Um adulto externo por chegada, intensidade de 0 a 300% (100% padrão, aldeias do jogador desligadas), prosperidade e paz locais persistentes. Sem bônus por perdas ou progresso do jogador. Ver [regras e opções](AI-TEST-1.7.md). O novo CSV separa entradas, nascimentos e bloqueios. Nova geração e compilação 1.6/1.7 sem erros ou avisos. A 1.6 só foi compilada.
+- **EN** · Base `c46994b`. One adult per external arrival, 0–300% rate (default 100%, player hamlets off), saved local prosperity and peace. No scaling with casualties or player progress. See [rules and controls](AI-TEST-1.7.md). Separate CSV counters for arrivals, births and blocked attempts. Both builds clean. 1.6 build only.
+
+### brotherhood · 30% · 1.7 · `test-runs/demo-natural`
+
+Observação sem eventos forçados, limite padrão até o dia 60, desligado até 120 e reativado na recarga. Cada linha cobre um intervalo. Memória gerenciada no fim, TPS do laço de teste. / Observation without scripted events, default cap through day 60, off through 120 and restored on reload. Interval counts, managed memory at end and test loop TPS.
+
+| Dias / days | Pessoas / people | Nasc. / births | Externos / external | Óbitos (combate) / deaths (battle) | Fundações / founded | Abandonos / collapsed | Fome final / hungry towns | TPS | MiB | Save bytes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0–30 | 699 → 667 | 25 | 10 | 67 (60) | 8 | 8 | 6 | 9290 | 456 | 18985995 |
+| 30–60 | 667 → 639 | 27 | 12 | 67 (25) | 6 | 10 | 8 | 11215 | 434 | 17547212 |
+| 60–120 | 639 → 650 | 50 | 21 | 60 (27) | 8 | 8 | 5 | 12301 | 630 | 17684735 |
+
+- **PT-BR** · 25 auditorias corretas com recargas aos 30/60/120. 699 + 102 + 43 − 194 = 650 (599 residentes + 51 viajantes). O CSV do último fechamento diário registrou 597 residentes, dois a menos que a auditoria ao salvar. 98 → 91 comunidades, 64 envios de comércio de comida, 11 de mercadores, cinco campanhas, nenhuma incursão contra o jogador. Pesquisa agregada no CSV 11759 → 16500 → 24051. Nenhum nascimento bloqueado. Glelok recebeu 12 imigrantes sem registro diário de fome. Wukuesh Pack ficou com um residente, sem imigração, após 47 mortes fora de combate. Dia 60 com seis residentes em quatro comunidades e 19 a 26 dias de fome no XML. Não isolamos as causas das mortes. Sem erros no log, avisos de rituais, UnityStubs e encerramento. Uma semente e períodos diferentes não isolam efeitos do limite. A versão posterior acrescenta auditoria de chegada, opções de teste, dicas e contagem das evacuações em `internalArrivals`.
+- **EN** · 25 balanced audits including 30/60/120 reloads. 699 + 102 + 43 − 194 = 650 (599 residents and 51 traveling). Last daily CSV had 597 residents, two fewer than the save audit. 98 → 91 towns, 64 food trade dispatches, 11 merchants, five campaigns and no raids on the player. Aggregate research at checkpoints 11759 → 16500 → 24051. No births blocked. Glelok gained 12 immigrants without recorded hunger. Wukuesh Pack ended with one resident and no arrivals after 47 noncombat deaths. Its four towns had six residents and 19–26 hunger days at day 60. Specific death causes remain unknown. No logged errors, ritual, UnityStubs and shutdown warnings. A single seed with different periods cannot isolate cap effects. The subsequent build adds arrival checks, test switches, tooltips and evacuation counts in `internalArrivals`.
+
 ## 2026-12-15 · Limite / Population cap
 
 - **PT-BR** · Base `6fedb11`. Referência inicial separada, limite opcional por nascimento contando viajantes e ausentes, aviso a cada dez dias no máximo. Builds 1.6 e 1.7 sem erros ou avisos. Em `test-runs/demo-cap1` (1.7), dia 1 sem limite 714 pessoas, recarga com limite 714 (124 em trânsito), dia 2 com nove mortes em combate e 705 pessoas, 3183 e 3037 TPS. Sem erros, avisos do motor. Sem nascimentos bloqueados observados. Próxima etapa é a imigração.
@@ -13,7 +43,7 @@
 - **PT-BR** · Base de testes `36a7075` e main `24c8688`. Os dois ZIPs da 1.6 saíram do índice. A beta continua disponível em `beta-comunidade`, onde conferimos o arquivo de download. A integração preserva a DLL pública da beta. Sem novas simulações. Próxima etapa após a integração é avaliar as propostas demográficas do autor.
 - **EN** · Test baseline `36a7075` and main `24c8688`. Both 1.6 ZIPs were untracked. We verified the download archive on `beta-comunidade`. Integration retains the public beta DLL. No new simulations were run. Next, review the author's demographic proposals after integration.
 
-## Distribuição local / Local test package
+## Distribuição anterior / Previous test package
 
 - **PT-BR** · ZIP experimental para RimWorld 1.7 em `test-runs/RimCiv-1.7-ai-test.zip`, fora do Git. A DLL instalada e a do ZIP têm o mesmo SHA-256. Use uma única cópia do RimCiv com Harmony antes do Core e RimCiv depois dos DLCs. Comece uma campanha de teste separada. A beta pública permanece na 1.6.
 - **EN** · The Git-ignored path above contains the experimental 1.7 ZIP. Installed and packaged DLLs have matching SHA-256 hashes. Use one copy, load Harmony before Core and RimCiv after the official DLCs, and start a separate test game. The public beta stays on 1.6.

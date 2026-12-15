@@ -4,6 +4,8 @@ param(
     [string]$DataDir,
     [ValidateRange(1, 10000)][int]$Days = 30,
     [switch]$Unlimited,
+    [ValidateRange(4,40)][int]$CapPerTown,
+    [switch]$NoImmigration,
     [switch]$Observe,    # skip scripted interventions, export daily faction statistics
     [string[]]$ExtraMods = @(),
     [string]$ModsFrom,  # read an existing ModsConfig.xml or saved .rml list
@@ -90,7 +92,10 @@ if ($requested -contains 'torann.rimwar' -or $requested -contains 'helldan.econo
     throw "The list contains Rim War or Economics & Demography, incompatible with RimCiv."
 }
 
+if ($Unlimited -and $CapPerTown) { throw "Choose either Unlimited or CapPerTown." }
 if ($Unlimited) { $mode += " -rimcivunlimited" }
+if ($CapPerTown) { $mode += " -rimcivcap=$CapPerTown" }
+if ($NoImmigration) { $mode += " -rimcivnoimmigration" }
 $arguments = "$mode `"-savedatafolder=$DataDir`""
 if ($waylith) {
     # Waylith rotates a global Player.log even with an isolated save folder.
@@ -140,7 +145,7 @@ if (!$Load -or $LoadDays -gt 0) {
     $daysLogged = @($current.day | Select-Object -Unique).Count
     $expectedDays = if ($Load) { $LoadDays } else { $Days }
     if ($daysLogged -ne $expectedDays) { throw "Expected $expectedDays days of statistics, found $daysLogged." }
-    $summary = foreach ($key in 'births','deaths','battleDeaths','warsStarted','raidsOnPlayer','settlementsFounded','settlementsCollapsed') {
+    $summary = foreach ($key in 'births','externalImmigrants','internalArrivals','birthsBlockedByCap','deaths','battleDeaths','warsStarted','raidsOnPlayer','settlementsFounded','settlementsCollapsed') {
         "$key=$(($current | Measure-Object -Property $key -Sum).Sum)"
     }
     Write-Output "NPCs over $daysLogged days: $($summary -join ', ')"

@@ -74,12 +74,37 @@ public static class SelfTest
         LongEventHandler.ExecuteWhenFinished(() => Run(days));
     }
 
+    private static void ConfigureDemography()
+    {
+        var settings = RimCivMod.Settings;
+        settings.recordStats = true;
+        settings.limitGrowth = !GenCommandLine.CommandLineArgPassed("rimcivunlimited");
+        if (GenCommandLine.TryGetCommandLineArg("rimcivcap", out string arg) && int.TryParse(arg, out int cap))
+            settings.peoplePerSettlement = Mathf.Clamp(cap, 4, 40);
+        if (GenCommandLine.CommandLineArgPassed("rimcivnoimmigration")) settings.immigrationRate = 0f;
+        Log.Message(Line($"DEMOGRAPHY limit={settings.limitGrowth} perTown={settings.peoplePerSettlement} immigration={settings.immigrationRate}"));
+    }
+
+    public static void ReportImmigrant(Community town, Pawn pawn)
+    {
+        if (!running) return;
+        if (pawn.Dead || !pawn.ageTracker.Adult || pawn.Faction != town.Faction ||
+            town.hungryDays > 0 || town.FoodDays < town.ReserveFoodDays || town.Population > town.Capacity ||
+            (RimCivMod.Settings.limitGrowth && CivUtility.World.CountedPopulation > CivUtility.WorldPopulationCap) ||
+            pawn.equipment?.Primary != null || pawn.apparel?.WornApparelCount > 0 ||
+            pawn.inventory?.innerContainer.Count > 0)
+            throw new InvalidOperationException($"Invalid arrival {pawn.ThingID} in {town.parent.Label} " +
+                $"adult={pawn.ageTracker.Adult} factionMatch={pawn.Faction == town.Faction} pop={town.Population}/{town.Capacity} " +
+                $"food={town.FoodDays}/{town.ReserveFoodDays} hungry={town.hungryDays} " +
+                $"gear={pawn.equipment?.Primary?.def.defName} clothes={pawn.apparel?.WornApparelCount} items={pawn.inventory?.innerContainer.Count}");
+        Log.Message(Line($"IMMIGRANT {pawn.ThingID} town={town.parent.Label} residents={town.Population} capacity={town.Capacity} foodDays={town.FoodDays:0.0}"));
+    }
+
     private static void Run(int days)
     {
         try
         {
-            RimCivMod.Settings.recordStats = true;
-            RimCivMod.Settings.limitGrowth = !GenCommandLine.CommandLineArgPassed("rimcivunlimited");
+            ConfigureDemography();
             Log.Message(Line($"start: {days} days, {CivUtility.Communities.Count} communities, world pop {CivUtility.WorldPopulation}"));
             Census("day0");
             CheckHomelands();
@@ -246,8 +271,7 @@ public static class SelfTest
     {
         try
         {
-            RimCivMod.Settings.recordStats = true;
-            RimCivMod.Settings.limitGrowth = !GenCommandLine.CommandLineArgPassed("rimcivunlimited");
+            ConfigureDemography();
             int loaded = CountPeople();
             if (GenCommandLine.TryGetCommandLineArg("rimcivexpected", out string argExpected)
                 && int.TryParse(argExpected, out int expected) && loaded != expected)
@@ -283,7 +307,7 @@ public static class SelfTest
         if (observeOnly)
         {
             Census("end");
-            Log.Message(Line($"born or created while running: {CivUtility.PeopleCreated}, limit {CivUtility.WorldPopulationCap}"));
+            Log.Message(Line($"born or created while running: {CivUtility.PeopleCreated}, limit {(RimCivMod.Settings.limitGrowth ? CivUtility.WorldPopulationCap.ToString() : "off")}"));
             SaveAndQuit();
             return;
         }

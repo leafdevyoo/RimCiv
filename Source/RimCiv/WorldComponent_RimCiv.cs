@@ -267,6 +267,7 @@ public class WorldComponent_RimCiv : WorldComponent
         pressure.Daily();
         homeFront.Daily();
         traffic.Daily();
+        Community.DailyImmigration();
         recentClashes.RemoveAll(c => c.expires <= Find.TickManager.TicksGame);
         WorldStats.EndOfDay();
     }

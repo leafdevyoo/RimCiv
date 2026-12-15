@@ -667,6 +667,8 @@ public partial class Band : WorldObject
             GoHome();
             return;
         }
+        if (mission == BandMission.Migrate)
+            WorldStats.Add(community.Faction, WorldStats.InternalArrivals, pawns.Count);
         community.AddResidents(pawns);
         community.food += food;
         cargo.MoveAllTo(community.stock);
