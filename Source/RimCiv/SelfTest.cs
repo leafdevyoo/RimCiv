@@ -41,7 +41,8 @@ public static class SelfTest
     private static TreatyDef envoyTreaty;
     private static float envoyStoreBefore;
     private static bool visitorCalled;
-    private static bool loadedRun;
+    private static bool observeOnly;
+    private static int startingPopulation;
 
     static SelfTest()
     {
@@ -77,9 +78,17 @@ public static class SelfTest
     {
         try
         {
+            RimCivMod.Settings.recordStats = true;
             Log.Message(Line($"start: {days} days, {CivUtility.Communities.Count} communities, world pop {CivUtility.WorldPopulation}"));
             Census("day0");
             CheckHomelands();
+            CheckStrategy();
+            if (GenCommandLine.CommandLineArgPassed("rimcivobserve"))
+            {
+                Log.Message(Line("Observing world without scripted events"));
+                StartClock(days, observe: true);
+                return;
+            }
             CheckWorkshops();
             CheckRoads();
             CheckRoles();
@@ -104,14 +113,20 @@ public static class SelfTest
             CheckPressure();
             CheckHomeFront();
 
-            totalDays = days;
-            clock = Stopwatch.StartNew();
-            running = true;
+            StartClock(days, observe: false);
         }
         catch (Exception ex)
         {
             Fail(ex);
         }
+    }
+
+    private static void StartClock(int days, bool observe)
+    {
+        observeOnly = observe;
+        totalDays = days;
+        clock = Stopwatch.StartNew();
+        running = true;
     }
 
     /// <summary>
@@ -189,15 +204,15 @@ public static class SelfTest
             {
                 Find.TickManager.DoSingleTick();
                 ticksRun++;
-                if (ticksRun % (GenDate.TicksPerHour * 2) == 0 && ticksRun <= GenDate.TicksPerDay)
+                if (!observeOnly && ticksRun % (GenDate.TicksPerHour * 2) == 0 && ticksRun <= GenDate.TicksPerDay)
                 {
                     ReportBattlefield(ticksRun / GenDate.TicksPerHour);
                 }
-                if (ticksRun == GenDate.TicksPerHour * 2)
+                if (!observeOnly && ticksRun == GenDate.TicksPerHour * 2)
                 {
                     FinishEnvoys();
                 }
-                if (ticksRun == GenDate.TicksPerHour * 8)
+                if (!observeOnly && ticksRun == GenDate.TicksPerHour * 8)
                 {
                     ReportVisitorTalk();
                 }
@@ -206,8 +221,8 @@ public static class SelfTest
                     continue;
                 }
                 int day = ticksRun / GenDate.TicksPerDay;
-                ReportFoundings(day);
-                if (day % Mathf.Max(1, totalDays / 6) == 0)
+                if (!observeOnly) ReportFoundings(day);
+                if (day == totalDays || day % Mathf.Max(1, totalDays / 6) == 0)
                 {
                     Census("day" + day);
                 }
@@ -230,8 +245,17 @@ public static class SelfTest
     {
         try
         {
+            RimCivMod.Settings.recordStats = true;
+            int loaded = CountPeople();
+            if (GenCommandLine.TryGetCommandLineArg("rimcivexpected", out string argExpected)
+                && int.TryParse(argExpected, out int expected) && loaded != expected)
+            {
+                throw new InvalidOperationException($"Population changed on reload: expected {expected}, found {loaded}");
+            }
+            // Session counters start over on load. Keep the saved population separate from births.
+            startingPopulation = loaded;
             Census("loaded");
-            Community sample = CivUtility.Communities.First();
+            Community sample = CivUtility.Communities.First(c => c.Population > 0);
             Log.Message(Line($"road links after load: {RoadLinks()}"));
             Line($"offers after load: {string.Join(", ", Find.LetterStack.LettersListForReading.OfType<ChoiceLetter_PactOffer>().Select(l => l.relatedFaction?.Name + ":" + l.treaty?.defName + ":" + l.price))}");
             Line($"reloaded {sample.parent.Label}: {sample.Population} people, first {sample.residents.First().Name}");
@@ -239,11 +263,7 @@ public static class SelfTest
             // -rimcivdays=N keeps a loaded save running, to watch a real world over time.
             if (GenCommandLine.TryGetCommandLineArg("rimcivdays", out string arg) && int.TryParse(arg, out int days) && days > 0)
             {
-                CivUtility.PeopleCreated = 0;
-                totalDays = days;
-                clock = Stopwatch.StartNew();
-                loadedRun = true;
-                running = true;
+                StartClock(days, observe: true);
                 return;
             }
             Application.Quit();
@@ -256,13 +276,13 @@ public static class SelfTest
 
     private static void Finish()
     {
-        Log.Message(Line($"simulated {totalDays} days in {clock.Elapsed.TotalSeconds:0}s"));
+        Log.Message(Line($"simulated {totalDays} days in {clock.Elapsed.TotalSeconds:0}s ({ticksRun / clock.Elapsed.TotalSeconds:0} TPS)"));
         ReportRoads();
-        if (loadedRun)
+        if (observeOnly)
         {
             Census("end");
             Log.Message(Line($"born or created while running: {CivUtility.PeopleCreated}, limit {CivUtility.WorldPopulationCap}"));
-            Application.Quit();
+            SaveAndQuit();
             return;
         }
         CheckSettlementAttack();
@@ -276,6 +296,11 @@ public static class SelfTest
         Log.Message(Line($"attack freed: spawned={checkedPrisoner?.Spawned}, prisoner={checkedPrisoner?.IsPrisoner}, faction={checkedPrisoner?.Faction?.Name}"));
         Log.Message(Line("letters: " + string.Join(" | ", Find.LetterStack.LettersListForReading.Select(l => l.Label.ToString()))));
         Log.Message(Line("chronicle:\n  " + string.Join("\n  ", CivUtility.World.chronicle)));
+        SaveAndQuit();
+    }
+
+    private static void SaveAndQuit()
+    {
         GameDataSaveLoader.SaveGame("rimciv_selftest");
         Log.Message(Line("saved"));
         Log.Message(Line("done"));
@@ -595,6 +620,19 @@ public static class SelfTest
         }
     }
 
+    internal static void ReportSettlerArrival(Community town)
+    {
+        if (running)
+            Line($"SETTLED {town.parent.Label}: people={town.Population} food={town.food:0.00} nutrition, {town.FoodDays:0.00} days at arrival");
+    }
+
+    private static int CountPeople()
+    {
+        CivUtility.RefreshCommunities();
+        return CivUtility.WorldPopulation + CivUtility.World.AwayCount + Find.WorldObjects.AllWorldObjects
+            .OfType<Band>().Where(b => b.mission != BandMission.Freed).Sum(b => b.pawns.Count);
+    }
+
     private static void Census(string label)
     {
         foreach (var group in CivUtility.Communities.GroupBy(c => c.Faction))
@@ -609,12 +647,12 @@ public static class SelfTest
         int inBands = bands.Where(b => b.mission != BandMission.Freed).Sum(b => b.pawns.Count);
         int colonists = hamletColonists;
         int accounted = CivUtility.WorldPopulation + inBands + CivUtility.World.AwayCount;
-        int expected = CivUtility.PeopleCreated - CivUtility.PeopleDied - CivUtility.PeopleLeft + colonists;
+        int expected = startingPopulation + CivUtility.PeopleCreated - CivUtility.PeopleDied - CivUtility.PeopleLeft + colonists;
         if (expected != accounted)
         {
             ReportDuplicates(label, bands);
         }
-        Log.Message(Line($"{label} AUDIT created={CivUtility.PeopleCreated} died={CivUtility.PeopleDied} left={CivUtility.PeopleLeft} joined={colonists} expected={expected} accounted={accounted} (communities {CivUtility.WorldPopulation}, bands {inBands}, away {CivUtility.World.AwayCount}) {(expected == accounted ? "OK" : "MISMATCH")}"));
+        Log.Message(Line($"{label} AUDIT initial={startingPopulation} created={CivUtility.PeopleCreated} died={CivUtility.PeopleDied} left={CivUtility.PeopleLeft} joined={colonists} expected={expected} accounted={accounted} (communities {CivUtility.WorldPopulation}, bands {inBands}, away {CivUtility.World.AwayCount}) {(expected == accounted ? "OK" : "MISMATCH")}"));
         var towns = CivUtility.Communities.Where(c => !c.IsHamlet && !c.IsCapital).ToList();
         var seats = CivUtility.Communities.Where(c => c.IsCapital).ToList();
         int factionsWithTowns = CivUtility.Communities.Where(c => !c.IsHamlet).Select(c => c.Faction).Distinct().Count();
@@ -834,6 +872,34 @@ public static class SelfTest
         Log.Message(Line($"rally march: {rallied?.pawns.Count} at the muster, {coming.Sum(b => b.pawns.Count)} walking in from {coming.Count} places, marches in {rallied?.DaysToArrive:0.0} days"));
     }
 
+    private static void CheckStrategy()
+    {
+        if (FactionStrategy.Caution(1f, 1f) <= FactionStrategy.Caution(1f, 0f))
+            throw new InvalidOperationException("Recent losses did not increase caution");
+
+        int sources = 0;
+        float packedDays = ExpansionPlan.Provisions(3) / (3 * Community.AdultNutritionPerDay);
+        int tooFar = Mathf.CeilToInt(packedDays / Band.EstimatedTravelDays(1)) + 1;
+        foreach (Community origin in CivUtility.Communities.Where(c => !c.IsHamlet && c.CanFoundWith(3)))
+        {
+            if (ExpansionPlan.CanSupport(origin, origin.Tile, 3, tooFar))
+                throw new InvalidOperationException("Settlers approved without enough food for travel");
+            float stock = origin.food;
+            try
+            {
+                origin.food = ExpansionPlan.Provisions(3);
+                if (origin.CanFoundWith(3))
+                    throw new InvalidOperationException("Settlers would leave the community without food");
+                origin.food = 0f;
+                if (origin.OwnWarband > 0)
+                    throw new InvalidOperationException("Unprovisioned march approved");
+            }
+            finally { origin.food = stock; }
+            sources++;
+        }
+        Log.Message(Line($"STRATEGY loss caution OK; checked home reserves, travel food and recruitment for {sources} eligible sources"));
+    }
+
     /// <summary>What each faction wants, and where its best-placed settlement would send settlers.</summary>
     private static void CheckExpansion()
     {
@@ -1020,7 +1086,7 @@ public static class SelfTest
         while (speaker.skills.GetSkill(SkillDefOf.Social).TotallyDisabled)
         {
             Log.Message(Line($"envoy: generated {speaker.LabelShort}, who can't talk; trying another"));
-            speaker.Discard();
+            Find.WorldPawns.PassToWorld(speaker, PawnDiscardDecideMode.Discard);
             speaker = PawnGenerator.GeneratePawn(PawnKindDefOf.Colonist, Faction.OfPlayer);
         }
         Pawn packAnimal = PawnGenerator.GeneratePawn(PawnKindDef.Named("Muffalo"), Faction.OfPlayer);

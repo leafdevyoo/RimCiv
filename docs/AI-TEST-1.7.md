@@ -1,6 +1,6 @@
 # IA experimental — 1.6 e 1.7 (2026-12-14)
 
-Base: ea4d9b40019ee1433b6b39d6dae01af6c0cccc31 (beta-comunidade). Branch de código, sem DLL nova compilada. Os ZIPs e a DLL antigos nesta branch não contêm as mudanças abaixo.
+Base da beta comunitária `ea4d9b4`. Consulte [STATUS.md](STATUS.md) para ver os testes da branch `teste-ia-1.7`. Gere um ZIP novo para testar o código atual. A DLL pública da 1.6 continua na versão da beta.
 
 ## Mudanças
 - Ataques NPC contra assentamentos: estimativa de poder com os mesmos fatores do combate simulado (habilidades, armamento, armadura, tecnologia, muralhas e ajuda já presente). Cautela aumenta após perdas; temperamento ainda influencia. Não é previsão garantida de vitória nem substitui combate em mapa.
@@ -8,6 +8,9 @@ Base: ea4d9b40019ee1433b6b39d6dae01af6c0cccc31 (beta-comunidade). Branch de cód
 - Expedições de fundação preservam trabalhadores e comida no assentamento de origem; descontam tempo estimado de viagem da comida dos colonos.
 - Necessidade alimentar da facção é ponderada pelo consumo real.
 - Pesquisa perde prioridade proporcionalmente à escassez local. As políticas do jogador não mudam.
+- As especializações consideram o estoque necessário para cobrir o consumo de cada assentamento durante a reserva sazonal. A busca de terras verifica a mão de obra e a reserva da origem antes de percorrer os locais.
+- Colonos consomem provisões ao viajar, inclusive no descanso noturno. Se o estoque acabar antes de chegar, voltam. O CSV registra a fundação quando o assentamento é criado.
+- A formação de territórios em terra exclui bases orbitais. O jogo decide a posição das bases espaciais.
 
 ## Compilação
 Instale SDK .NET 10 para 1.7 e use Harmony 3 da instalação 1.7; para 1.6 mantenha DLLs e Harmony correspondentes. O projeto usa net10.0 e UnityStubs/Waylith na 1.7, net48 e UnityEngine na 1.6. Script gera ZIP local novo sem copiar DLL antiga ou bibliotecas do jogo. About.xml público permanece 1.6; o ZIP local recebe indicação experimental para a versão escolhida.
@@ -18,7 +21,26 @@ Exemplo (PowerShell, ajuste caminhos):
 ```
 Referências: https://rimworldwiki.com/wiki/Modding_Tutorials/RimWorld_1.7_Mod_Updates e https://github.com/pardeike/HarmonyRimWorld.
 
-## Checklist (ainda não executado)
+## Testes em perfil isolado
+
+Feche o jogo, guarde o mod anterior fora de `Mods` e instale somente a pasta `RimCiv` do ZIP. Não abra campanhas pessoais. Ajuste os caminhos. Cada teste novo começa em uma pasta vazia ou nova. O exemplo observa o mesmo mundo por 30, 60 e 120 dias acumulados e recarrega o último save.
+
+```powershell
+$game = 'C:\Games\RimWorld'
+$data = Join-Path $PWD "test-runs\world-$(Get-Date -Format yyyyMMdd-HHmmss)"
+.\tools\selftest.ps1 -RimWorldDir $game -DataDir $data -Observe -Days 30
+.\tools\selftest.ps1 -RimWorldDir $game -DataDir $data -Load -LoadDays 30
+.\tools\selftest.ps1 -RimWorldDir $game -DataDir $data -Load -LoadDays 60
+.\tools\selftest.ps1 -RimWorldDir $game -DataDir $data -Load
+```
+
+- `-Observe` mantém o jogo e a IA sem os eventos forçados do autoteste. Sem essa opção, um mundo novo recebe cenários de integração que alteram recursos, população, pesquisa e conflitos. Use um perfil diferente por modo.
+- `-Load` usa a configuração desse teste, arquiva os arquivos anteriores em `before-*` e compara a contagem com a última auditoria final. `-LoadDays` informa dias **adicionais** e substitui o save de teste ao concluir. Os rótulos `dayN` recomeçam a cada execução. O CSV mantém o dia do mundo.
+- Na 1.7 o script usa `RimWorld.exe -headless`. Waylith grava o log global em `Logs/Player.log`, mesmo com dados separados. O script preserva os logs anteriores e confere o PID antes de copiar o atual para `test.log`. Na 1.6 usa `RimWorldWin64.exe`.
+- Confira `rimciv_selftest.txt`, `test.log`, `RimCiv/stats-*.csv` e `Saves/rimciv_selftest.rws`. A auditoria soma a população inicial, criações e entradas e subtrai mortes e saídas. O resultado deve coincidir com residentes, grupos em trânsito e pessoas ausentes. Verifique avisos mesmo quando o script terminar com sucesso.
+- Para testar outros mods depois do teste isolado, use `-ModsFrom` com uma lista salva `.rml` ou `ModsConfig.xml` em **novo perfil**. O script lê a lista sem editá-la. Não combine RimCiv com Rim War ou Economics & Demography.
+
+## Checklist de validação
 1. Compilar nas duas versões; verificar erros de API, startup, Harmony e aba Censo/Exército, mapa, texturas e botões.
 2. Cópia de campanha 1.6: carregar no 1.7, avançar dia, salvar e recarregar. Começar mundo novo também.
 3. Testar aldeia com poucos adultos e muitos dependentes; garantir que não envia colonos sacrificando reservas.
@@ -26,8 +48,16 @@ Referências: https://rimworldwiki.com/wiki/Modding_Tutorials/RimWorld_1.7_Mod_U
 5. Comparar facção com fome e capital abastecida: produção, pesquisa, muralhas. Verificar se crescimento não ficou travado.
 6. Testar fundação em desertos e longas rotas; verificar comida na partida e chegada. Verificar cidades regionais.
 7. Comparar 60 dias e um ano com mesma seed e configurações: população, mortos, fome, colapsos, guerras, assentamentos e pesquisa. Ativar CSV. Usar cópia do save.
-8. Executar self-tests existentes e rever expectativas que dependiam de expedições antigas. O runner selftest.ps1 atual é específico da 1.6.
+8. Executar os cenários de integração e conferir o consumo nas expedições. Separar as medições de equilíbrio feitas com `-Observe`.
 9. Testar raids do storyteller e guerra contra jogador separadamente: lógica de alvo por poder vale para NPC contra assentamento, não prevê combate da colônia do jogador.
 10. Se houver regressão, enviar Player.log e CSV e manter beta-comunidade intacta.
 
-Limites: rota estimada, não simulação exata de abastecimento; sem garantia de vitória ou ausência de fome. A política não altera formato do save. Parâmetros iniciais de equilíbrio, não valores definitivos.
+O plano de viagem estima a rota. Os colonos gastam comida pelo tempo efetivo de viagem. Ainda pode haver fome e derrotas. O formato do save foi preservado. Os parâmetros de equilíbrio continuam experimentais.
+
+## English · Experimental AI and validation
+
+Build the current branch with the first PowerShell example and the matching game and Harmony DLLs. Use .NET 10 and Harmony 3 for 1.7, net48 and the matching Unity references for 1.6. Close the game, back up the previous mod outside `Mods` and install one copy from the new ZIP. Keep personal saves separate. See [STATUS.md](STATUS.md) for measured results.
+
+NPC strategy considers combat strength, recent losses, eligible adults, seasonal food needs and labor at home. Food shortages reduce research time. Settlers consume real provisions while travelling and return if they run out. Ground territory calculations exclude orbital settlements.
+
+The four commands above observe a new world through days 30, 60 and 120 and check the final reload. `-LoadDays` adds days to the latest test save. Each reload archives the previous files, compares the population against the prior audit and starts a new session. Check `test.log`, `rimciv_selftest.txt`, daily CSVs and save size. The 1.7 runner uses headless mode and archives Waylith logs. Running without `-Observe` on a new profile injects scenarios for integration checks. Keep those results separate from balance data. Use `-ModsFrom` with a saved mod list in a new profile after isolated testing. Check UI, world map and player interactions manually.

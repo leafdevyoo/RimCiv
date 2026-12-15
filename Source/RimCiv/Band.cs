@@ -755,6 +755,7 @@ public partial class Band : WorldObject
         }
         cargo.MoveAllTo(community.stock);
         pawns = new List<Pawn>();
+        SelfTest.ReportSettlerArrival(community);
         CivUtility.World.Chronicle("RimCiv.Chronicle.Founded".Translate(Faction.Name, settlement.Label, community.Population));
         Destroy();
     }

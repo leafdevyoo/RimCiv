@@ -24,3 +24,21 @@ RimWorld 1.7.5028 rev893 · Harmony 3 RC11 · Core + Royalty, Ideology, Biotech,
 - **PT-BR** · A seleção de especializações pesa a reserva sazonal pelo consumo diário de cada comunidade. A expansão confere a origem uma vez por busca e usa a mesma quantidade de provisões no plano e na partida. Os colonos descontam a comida pelo tempo real de viagem e voltam se ela acabar. O contador de fundações só sobe ao criar a vila. O descarte de animais passa pelo gerenciamento de pawns do jogo. Não houve mudança de formato de save.
 - **EN** · Town roles weigh seasonal needs by daily consumption. Expansion checks the source once per site search and uses the same provisions for planning and departure. Settlers eat during actual travel and turn back if supplies run out. Only successful foundings count. The game manages discarded animals. No save schema changes.
 - **Build** · SDK 10.0.401, 1.7.5028 rev893 (net10.0) e / and 1.6.4630 rev466 (net48), 0 errors, 0 warnings after NuGet restore. A 1.6 foi apenas compilada / 1.6 build only.
+
+### Automação / Automation
+
+- **PT-BR** · [O roteiro de teste](AI-TEST-1.7.md) descreve a execução da 1.7 sem interface e o modo `-Observe`. O runner preserva os logs, confere o processo, compara a população após a recarga e verifica as linhas diárias no CSV. As verificações incluem a proteção da origem, provisões e cautela após perdas. O teste observa dias de comida na chegada de colonos. Mantenha os arquivos de teste e backups em `test-runs/`, ignorado pelo Git.
+- **EN** · [The test guide](AI-TEST-1.7.md) covers headless 1.7 runs and `-Observe`. The runner preserves logs, checks the process, compares population after reload and checks daily CSV coverage. Tests cover home reserves, provisions, loss sensitivity and logging the food settlers bring. Local test profiles and backups stay in the Git-ignored `test-runs/`.
+- **Mods** · Harmony Mod 3.0.5.0 / library 3.0.0 RC11. 65 pacotes locais distintos, três declaram 1.7 (Harmony, IsoRim17 e RimCiv experimental). Perfil pessoal apenas com Core e cinco DLCs. A lista salva da 1.6 contém outros 56 mods além de Harmony e conteúdo oficial. Rim War está instalado e fora dessa lista. / 65 distinct local packages, three declaring 1.7. Personal profile uses Core and five DLCs. The saved 1.6 list adds 56 mods beyond Harmony and official content. Rim War is installed but excluded from that list.
+
+### Observação / Observation · `test-runs/observe30/profile`
+
+Mundo / world `rick` · 30% · Core + 5 DLCs + Harmony + RimCiv. Os dados abaixo são de um mundo novo, separado dos testes roteirizados. / New world, separate from the scripted test. Cada linha cobre um intervalo / Each row covers one interval.
+
+| Dias / days | Pessoas / people | Nascimentos / births | Óbitos (combate) / deaths (battle) | Fundações / founded | Abandonos / collapsed | Fome no fim / hungry towns at end | TPS | Save (bytes) |
+|---|---|---|---|---|---|---|---|---|
+| 0–30 | 734 → 763 | 40 | 11 (10) | 3 | 0 | 2 | 3330 | 28006249 |
+
+- **PT-BR** · 30 dias em 540 s. 39 origens elegíveis passaram pelas verificações de reservas, distância e recrutamento. Nenhum erro no log, avisos de UnityStubs e do motor ao sair. As 8 auditorias fecharam. Recarga com 730 residentes e 33 pessoas em trânsito, total 763 preservado. Houve avisos de rituais ocultos na recarga. A próxima etapa é avançar a partir desse save. A partir do dia 30 a DLL também registra a comida ao fundar uma vila.
+- **EN** · 30 days in 540 s. Checks covered 39 eligible sources, home reserves, travel and recruitment. No logged errors. UnityStubs and shutdown warnings. All eight audits balanced. Reload preserved 730 residents and 33 travellers, 763 in all. Hidden ritual warnings on load. Continue from this save. The build from day 30 also records food at founding.
+- **Save anterior / Legacy test** · A cópia do teste roteirizado de `0a5820b` recarregou com 753/753. No XML já faltava `Human82202`, uma referência de parentesco de um personagem da Traders Guild. O aviso não apareceu no novo mundo ao dia 30. / Reloading the previous scripted test preserved 753/753. The old XML already lacked the target of a Traders Guild pawn's parent reference. This warning did not recur in the new world's day 30 reload.

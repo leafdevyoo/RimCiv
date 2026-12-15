@@ -688,8 +688,7 @@ acesso por outra thread, e o que seria seguro mover é menos de 0,1% do tick. O 
 ## Como testar
 
 ```powershell
-.\tools\deploy.ps1
-.\tools\selftest.ps1 -DataDir C:\temp\rimciv-test -Days 30
+.\tools\selftest.ps1 -RimWorldDir C:\Games\RimWorld -Days 30
 ```
 
 `-rimcivshot` (com `-quicktest`) cria um mundo, centraliza uma capital no mapa-múndi com o zoom afastado, salva
@@ -697,5 +696,6 @@ acesso por outra thread, e o que seria seguro mover é menos de 0,1% do tick. O 
 
 O autoteste roda dentro do jogo real, em uma pasta de dados descartável, e escreve os resultados em
 `rimciv_selftest.txt`. O script fecha o jogo se passar do limite (3 minutos mais 1 por dia de jogo, ou
-`-TimeoutMinutes`). Uma simulação custa cerca de 30 segundos por dia de jogo. Ele inclui uma auditoria: `criados - mortos + entradas` precisa ser igual a todo mundo
-que existe em comunidades, bandos e fora de casa.
+`-TimeoutMinutes`). O tempo depende do mundo e do computador. Na auditoria, `população inicial + criados + entradas - mortos - saídas` precisa ser igual a todo mundo
+que existe em comunidades, bandos e fora de casa. Para observar sem cenários forçados, use `-Observe`.
+Consulte o [guia de compilação, instalação e recarga](AI-TEST-1.7.md).
