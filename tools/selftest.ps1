@@ -146,6 +146,13 @@ if (!$Load -or $LoadDays -gt 0) {
     if (!$decisions -or $decisions.Length -eq 0 -or $decisions.LastWriteTimeUtc -lt $startedAt) { throw "Missing community decisions." }
     $lastDecision = Get-Content -LiteralPath $decisions.FullName -Encoding UTF8 -Tail 1
     if ($lastDecision -notmatch '^[a-f0-9]{12},[0-9]+,[0-9]+,') { throw "Invalid decision record." }
+    $catalog = Get-Item -LiteralPath (Join-Path $decisions.DirectoryName ($decisions.Name -replace '^decisions-', 'economy-'))
+    if ($catalog.LastWriteTimeUtc -lt $startedAt) { throw "Stale economic catalog." }
+    $defs = @(Import-Csv -LiteralPath $catalog.FullName -Encoding UTF8)
+    if (!$defs.Count -or !$defs[0].defName -or !$defs[0].classification) { throw "Invalid economic catalog." }
+    $candidates = @($defs | Where-Object { $_.kind -eq 'recipe' -and $_.classification -eq 'candidate' })
+    $unresolved = @($defs | Where-Object { $_.classification -like 'unresolved-*' })
+    Write-Output "Economic catalog: $($defs.Count) rows, $($candidates.Count) candidate recipes, $($unresolved.Count) unresolved"
     $stats = Get-ChildItem -LiteralPath "$DataDir\RimCiv" -Filter 'stats-*.csv' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
     if (!$stats) { throw "Missing daily statistics." }
     $rows = @(Import-Csv -LiteralPath $stats.FullName -Encoding UTF8)

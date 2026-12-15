@@ -2,6 +2,12 @@
 
 [Português](#pt-br) · [English](#english) · Base `87646f7`, análise / review `ca1510d` · 2026-12-15
 
+> **PT-BR** · Auditoria histórica da base indicada acima. Para o comportamento atual, consulte
+> [catálogo e socorro](AI-TEST-1.7.md) e [validação](STATUS.md).
+>
+> **EN** · Historical audit of the baseline above. See [catalog and relief](AI-TEST-1.7.md)
+> and [validation](STATUS.md) for current behavior.
+
 ## PT-BR
 
 **Conclusão.** A IA já escolhe especializações e locais de expansão, mas raramente consegue ligar uma falta específica à produção, compra e entrega do ingrediente certo. Antes de ampliar o catálogo, convém medir qual necessidade ficou sem atendimento e por quê. As mudanças abaixo são propostas para avaliação do autor.

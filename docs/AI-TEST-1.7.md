@@ -38,6 +38,49 @@ and matches group and endpoint IDs on a forward timeline. Rewinds clear open mat
 Unmatched dispatches do not establish losses. Separate replays before summing days.
 Some caravans, player map deliveries and return causes are outside this log.
 
+## Catálogo econômico / Economic catalog
+
+`python tools/catalog_report.py "economy-axe.csv" --decisions "decisions-axe.csv"`
+
+**PT-BR** · Use os arquivos da mesma campanha e troque `axe` pela semente. Ao fechar o primeiro dia com
+estatísticas ativas, o jogo cria ou substitui `RimCiv/economy-<semente>.csv` naquela sessão. O relatório
+lista o pacote de origem informado pelo jogo, tipo, identificador, classificação e detalhe. Patches de
+outros mods podem ter alterado os dados. Com `--decisions`, o resumo inclui apenas a última sessão
+presente no arquivo de decisões. Sem essa opção é possível analisar só o catálogo.
+
+- `raw` pode pagar os básicos por valor. `manufactured` conta como bem de oficina. `protected` fica
+  fora desse pagamento genérico. Uma receita explícita ainda pode pedir um item protegido.
+- Culturas dependem de solo, fertilidade e estação. A domesticação depende de animais selvagens
+  com frequência positiva no bioma. Um depósito candidato ainda depende da geologia local.
+- `candidate` em uma receita indica custo, lote, era e trabalho representáveis. A oficina precisa de
+  trabalhadores aptos, materiais e tempo. `equipmentPath` indica a análise separada de equipamentos.
+  O arquivo detalha outras exclusões. Só entram receitas com produtos explícitos.
+- `workshopStart` indica a receita paga. `workshopFinish` indica o produto de um lote concluído,
+  inclusive após recarga. Os contadores são de eventos. Para unidades produzidas, confira `itemsMade`
+  no CSV por facção, que inclui os demais trabalhos. `workshopMining` e `workshopCargo` indicam,
+  respectivamente, extração com prioridade e carregamento do insumo. A entrega pode falhar.
+- `starts` usa o pacote da receita. `completions`, `mining` e `loads` usam o pacote do item.
+  `(unmatched)` indica identificador ausente no catálogo atual. Os resultados não certificam mods.
+
+**EN** · Use files from the same campaign and replace `axe` with the seed. At the first daily close with
+statistics enabled in each session the game creates or replaces `RimCiv/economy-<seed>.csv`. Rows contain
+the game's source package, kind, definition name, classification and detail. Patches may come from other
+mods. With `--decisions`, the summary uses only the latest session in that file. Omit it for catalog only.
+
+- `raw` can fund staple goods by value. `manufactured` counts toward workshop stock. `protected` is
+  excluded from generic payment. An explicit recipe can still require a protected item.
+- Crops depend on soil, fertility and season. Taming requires positive wild animal frequency in that
+  biome. Candidate deposits still depend on local geology.
+- Recipe `candidate` indicates representable cost, batch, era and work. Skilled labor, inputs and
+  time remain necessary. `equipmentPath` indicates separate equipment handling. See individual rows
+  for other exclusions. Only bills with explicit products are listed.
+- `workshopStart` records the paid recipe. `workshopFinish` records the completed batch's product,
+  including after reload. Counts are events. For units see faction `itemsMade`, which includes other
+  workshop jobs. `workshopMining` and `workshopCargo` record prioritized extraction and loading.
+  Delivery can still fail.
+- `starts` uses recipe ownership. `completions`, `mining` and `loads` use item ownership.
+  `(unmatched)` means the current catalog lacks that definition. Results do not certify mods.
+
 ## Diagnóstico de abastecimento / Food supply diagnostics
 
 `python tools/economy_report.py "stats-brotherhood-demography.csv" --days 120`
